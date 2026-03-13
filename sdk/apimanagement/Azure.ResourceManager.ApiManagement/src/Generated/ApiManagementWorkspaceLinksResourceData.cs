@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of the API Management WorkspaceLinks. </param>
         /// <param name="eTag"> ETag of the resource. </param>
-        internal ApiManagementWorkspaceLinksResourceData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, ApiManagementWorkspaceLinksProperties properties, ETag? eTag) : base(id, name, resourceType, systemData)
+        internal ApiManagementWorkspaceLinksResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, ApiManagementWorkspaceLinksProperties properties, ETag? eTag) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;

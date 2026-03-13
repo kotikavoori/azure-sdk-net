@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using Azure.ResourceManager.ApiManagement;
 
 namespace Azure.ResourceManager.ApiManagement.Models
@@ -109,7 +110,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Gateway URL of the API Management service in the Default Region. </summary>
-        public string GatewayRegionalUri
+        public Uri GatewayRegionalUri
         {
             get
             {
@@ -167,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Public Static Load Balanced IP addresses of the API Management service in Primary region. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PublicIPAddresses
+        public IReadOnlyList<IPAddress> PublicIPAddresses
         {
             get
             {
@@ -180,7 +181,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Private Static Load Balanced IP addresses of the API Management service in Primary region which is deployed in an Internal Virtual Network. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PrivateIPAddresses
+        public IReadOnlyList<IPAddress> PrivateIPAddresses
         {
             get
             {

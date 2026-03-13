@@ -74,15 +74,15 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 throw new FormatException($"The model {nameof(ContentTypeContractProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Id))
+            if (Optional.IsDefined(ContentTypeIdentifier))
             {
                 writer.WritePropertyName("id"u8);
-                writer.WriteStringValue(Id);
+                writer.WriteStringValue(ContentTypeIdentifier);
             }
-            if (Optional.IsDefined(Name))
+            if (Optional.IsDefined(ContentTypeName))
             {
                 writer.WritePropertyName("name"u8);
-                writer.WriteStringValue(Name);
+                writer.WriteStringValue(ContentTypeName);
             }
             if (Optional.IsDefined(Description))
             {
@@ -148,8 +148,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            string id = default;
-            string name = default;
+            string contentTypeIdentifier = default;
+            string contentTypeName = default;
             string description = default;
             BinaryData schema = default;
             string version = default;
@@ -158,12 +158,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    id = prop.Value.GetString();
+                    contentTypeIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
                 {
-                    name = prop.Value.GetString();
+                    contentTypeName = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -191,8 +191,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
             }
             return new ContentTypeContractProperties(
-                id,
-                name,
+                contentTypeIdentifier,
+                contentTypeName,
                 description,
                 schema,
                 version,

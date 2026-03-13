@@ -8,7 +8,9 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.ApiManagement;
 
 namespace Azure.ResourceManager.ApiManagement.Models
@@ -87,7 +89,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             if (options.Format != "W" && Optional.IsDefined(Address))
             {
                 writer.WritePropertyName("address"u8);
-                writer.WriteStringValue(Address);
+                writer.WriteStringValue(Address.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(ResourceId))
             {
@@ -163,8 +165,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             string @type = default;
             string id = default;
-            string address = default;
-            string resourceId = default;
+            IPAddress address = default;
+            ResourceIdentifier resourceId = default;
             IReadOnlyList<string> nextHopIds = default;
             IReadOnlyList<ConnectivityIssue> issues = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -182,12 +184,20 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
                 if (prop.NameEquals("address"u8))
                 {
-                    address = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    address = IPAddress.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceId"u8))
                 {
-                    resourceId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    resourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("nextHopIds"u8))

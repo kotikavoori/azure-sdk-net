@@ -8,6 +8,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.Json;
 using Azure.ResourceManager.ApiManagement;
 
@@ -102,12 +103,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
             if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Uri);
+                writer.WriteStringValue(Uri.AbsoluteUri);
             }
             if (Optional.IsDefined(IpAddress))
             {
                 writer.WritePropertyName("ipAddress"u8);
-                writer.WriteStringValue(IpAddress);
+                writer.WriteStringValue(IpAddress.ToString());
             }
             if (Optional.IsDefined(BackendResponseCode))
             {
@@ -211,8 +212,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
             string productId = default;
             string userId = default;
             string @method = default;
-            string uri = default;
-            string ipAddress = default;
+            Uri uri = default;
+            IPAddress ipAddress = default;
             string backendResponseCode = default;
             int? responseCode = default;
             int? responseSize = default;
@@ -254,12 +255,20 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
                 if (prop.NameEquals("url"u8))
                 {
-                    uri = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("ipAddress"u8))
                 {
-                    ipAddress = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    ipAddress = IPAddress.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("backendResponseCode"u8))

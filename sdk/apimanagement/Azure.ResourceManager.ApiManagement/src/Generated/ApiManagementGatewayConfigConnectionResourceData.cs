@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of the API Management gateway config connection. </param>
         /// <param name="eTag"> ETag of the resource. </param>
-        internal ApiManagementGatewayConfigConnectionResourceData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, GatewayConfigConnectionBaseProperties properties, ETag? eTag) : base(id, name, resourceType, systemData)
+        internal ApiManagementGatewayConfigConnectionResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, GatewayConfigConnectionBaseProperties properties, ETag? eTag) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;

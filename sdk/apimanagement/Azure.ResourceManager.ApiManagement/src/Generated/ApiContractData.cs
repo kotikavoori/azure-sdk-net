@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> API entity contract properties. </param>
-        internal ApiContractData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, ApiContractProperties properties) : base(id, name, resourceType, systemData)
+        internal ApiContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, ApiContractProperties properties) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> A URL to the Terms of Service for the API. MUST be in the format of a URL. </summary>
-        public string TermsOfServiceUri
+        public Uri TermsOfServiceUri
         {
             get
             {

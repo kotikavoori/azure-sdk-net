@@ -7,6 +7,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
+using Azure.Core;
 using Azure.ResourceManager.ApiManagement;
 
 namespace Azure.ResourceManager.ApiManagement.Models
@@ -32,7 +34,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="nextHopIds"> List of next hop identifiers. </param>
         /// <param name="issues"> List of issues. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectivityHop(string @type, string id, string address, string resourceId, IReadOnlyList<string> nextHopIds, IReadOnlyList<ConnectivityIssue> issues, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConnectivityHop(string @type, string id, IPAddress address, ResourceIdentifier resourceId, IReadOnlyList<string> nextHopIds, IReadOnlyList<ConnectivityIssue> issues, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Id = id;
@@ -50,10 +52,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public string Id { get; }
 
         /// <summary> The IP address of the hop. </summary>
-        public string Address { get; }
+        public IPAddress Address { get; }
 
         /// <summary> The ID of the resource corresponding to this hop. </summary>
-        public string ResourceId { get; }
+        public ResourceIdentifier ResourceId { get; }
 
         /// <summary> List of next hop identifiers. </summary>
         public IReadOnlyList<string> NextHopIds { get; }

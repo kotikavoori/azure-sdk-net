@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="OperationResultContractProperties"/>. </summary>
-        /// <param name="id"> Operation result identifier. </param>
+        /// <param name="operationResultIdentifier"> Operation result identifier. </param>
         /// <param name="status"> Status of an async operation. </param>
         /// <param name="started"> Start time of an async operation. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard. </param>
         /// <param name="updated"> Last update time of an async operation. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard. </param>
@@ -32,9 +32,9 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="error"> Error Body Contract. </param>
         /// <param name="actionLog"> This property if only provided as part of the TenantConfiguration_Validate operation. It contains the log the entities which will be updated/created/deleted as part of the TenantConfiguration_Deploy operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationResultContractProperties(string id, AsyncOperationStatus? status, DateTimeOffset? started, DateTimeOffset? updated, string resultInfo, ErrorResponseBody error, IReadOnlyList<OperationResultLogItemContract> actionLog, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OperationResultContractProperties(string operationResultIdentifier, AsyncOperationStatus? status, DateTimeOffset? started, DateTimeOffset? updated, string resultInfo, ErrorResponseBody error, IReadOnlyList<OperationResultLogItemContract> actionLog, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Id = id;
+            OperationResultIdentifier = operationResultIdentifier;
             Status = status;
             Started = started;
             Updated = updated;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Operation result identifier. </summary>
-        public string Id { get; }
+        public string OperationResultIdentifier { get; }
 
         /// <summary> Status of an async operation. </summary>
         public AsyncOperationStatus? Status { get; }

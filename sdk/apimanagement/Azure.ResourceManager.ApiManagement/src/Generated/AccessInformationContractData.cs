@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> AccessInformation entity contract properties. </param>
-        internal AccessInformationContractData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, AccessInformationContractProperties properties) : base(id, name, resourceType, systemData)
+        internal AccessInformationContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, AccessInformationContractProperties properties) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;
@@ -41,11 +41,11 @@ namespace Azure.ResourceManager.ApiManagement
         internal AccessInformationContractProperties Properties { get; }
 
         /// <summary> Access Information type ('access' or 'gitAccess'). </summary>
-        public string Id
+        public string AccessInfoType
         {
             get
             {
-                return Properties.Id;
+                return Properties.AccessInfoType;
             }
         }
 

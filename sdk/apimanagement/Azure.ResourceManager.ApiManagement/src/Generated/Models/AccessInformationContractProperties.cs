@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AccessInformationContractProperties"/>. </summary>
-        /// <param name="id"> Access Information type ('access' or 'gitAccess'). </param>
+        /// <param name="accessInfoType"> Access Information type ('access' or 'gitAccess'). </param>
         /// <param name="principalId"> Principal (User) Identifier. </param>
         /// <param name="enabled"> Determines whether direct access is enabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AccessInformationContractProperties(string id, string principalId, bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AccessInformationContractProperties(string accessInfoType, string principalId, bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Id = id;
+            AccessInfoType = accessInfoType;
             PrincipalId = principalId;
             Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Access Information type ('access' or 'gitAccess'). </summary>
-        public string Id { get; }
+        public string AccessInfoType { get; }
 
         /// <summary> Principal (User) Identifier. </summary>
         public string PrincipalId { get; }

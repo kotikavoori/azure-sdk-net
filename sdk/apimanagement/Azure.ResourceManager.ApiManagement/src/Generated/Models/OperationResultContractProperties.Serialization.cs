@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 throw new FormatException($"The model {nameof(OperationResultContractProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Id))
+            if (Optional.IsDefined(OperationResultIdentifier))
             {
                 writer.WritePropertyName("id"u8);
-                writer.WriteStringValue(Id);
+                writer.WriteStringValue(OperationResultIdentifier);
             }
             if (Optional.IsDefined(Status))
             {
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            string id = default;
+            string operationResultIdentifier = default;
             AsyncOperationStatus? status = default;
             DateTimeOffset? started = default;
             DateTimeOffset? updated = default;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    id = prop.Value.GetString();
+                    operationResultIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
             }
             return new OperationResultContractProperties(
-                id,
+                operationResultIdentifier,
                 status,
                 started,
                 updated,

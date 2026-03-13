@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 
 namespace Azure.ResourceManager.ApiManagement.Models
 {
@@ -41,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="requestId"> Request Identifier. </param>
         /// <param name="requestSize"> The size of this request.. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RequestReportRecordContract(string apiId, string operationId, string productId, string userId, string @method, string uri, string ipAddress, string backendResponseCode, int? responseCode, int? responseSize, DateTimeOffset? timestamp, string cache, double? apiTime, double? serviceTime, string apiRegion, string subscriptionId, string requestId, int? requestSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RequestReportRecordContract(string apiId, string operationId, string productId, string userId, string @method, Uri uri, IPAddress ipAddress, string backendResponseCode, int? responseCode, int? responseSize, DateTimeOffset? timestamp, string cache, double? apiTime, double? serviceTime, string apiRegion, string subscriptionId, string requestId, int? requestSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ApiId = apiId;
             OperationId = operationId;
@@ -80,10 +81,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public string Method { get; }
 
         /// <summary> The full URL associated with this request. </summary>
-        public string Uri { get; }
+        public Uri Uri { get; }
 
         /// <summary> The client IP address associated with this request. </summary>
-        public string IpAddress { get; }
+        public IPAddress IpAddress { get; }
 
         /// <summary> The HTTP status code received by the gateway as a result of forwarding this request to the backend. </summary>
         public string BackendResponseCode { get; }

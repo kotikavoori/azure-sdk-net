@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of the content type. </param>
-        internal ContentTypeContractData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, ContentTypeContractProperties properties) : base(id, name, resourceType, systemData)
+        internal ContentTypeContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, ContentTypeContractProperties properties) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;
@@ -41,11 +41,11 @@ namespace Azure.ResourceManager.ApiManagement
         internal ContentTypeContractProperties Properties { get; set; }
 
         /// <summary> Content type identifier. </summary>
-        public string Id
+        public string ContentTypeIdentifier
         {
             get
             {
-                return Properties is null ? default : Properties.Id;
+                return Properties is null ? default : Properties.ContentTypeIdentifier;
             }
             set
             {
@@ -53,16 +53,16 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     Properties = new ContentTypeContractProperties();
                 }
-                Properties.Id = value;
+                Properties.ContentTypeIdentifier = value;
             }
         }
 
         /// <summary> Content type name. Must be 1 to 250 characters long. </summary>
-        public string Name
+        public string ContentTypeName
         {
             get
             {
-                return Properties is null ? default : Properties.Name;
+                return Properties is null ? default : Properties.ContentTypeName;
             }
             set
             {
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     Properties = new ContentTypeContractProperties();
                 }
-                Properties.Name = value;
+                Properties.ContentTypeName = value;
             }
         }
 

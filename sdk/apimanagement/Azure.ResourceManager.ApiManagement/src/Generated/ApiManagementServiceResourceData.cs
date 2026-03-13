@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.ApiManagement.Models;
@@ -50,7 +51,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="identity"> Managed service identity of the Api Management service. </param>
         /// <param name="eTag"> ETag of the resource. </param>
         /// <param name="zones"> The availability zones. </param>
-        internal ApiManagementServiceResourceData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, IDictionary<string, string> tags, AzureLocation location, ApiManagementServiceProperties properties, ApiManagementServiceSkuProperties sku, ApiManagementServiceIdentity identity, ETag? eTag, IList<string> zones) : base(id, name, resourceType, systemData, tags, location)
+        internal ApiManagementServiceResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, IDictionary<string, string> tags, AzureLocation location, ApiManagementServiceProperties properties, ApiManagementServiceSkuProperties sku, ApiManagementServiceIdentity identity, ETag? eTag, IList<string> zones) : base(id, name, resourceType, systemData, tags, location)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;
@@ -129,7 +130,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Gateway URL of the API Management service in the Default Region. </summary>
-        public string GatewayRegionalUri
+        public Uri GatewayRegionalUri
         {
             get
             {
@@ -187,7 +188,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Public Static Load Balanced IP addresses of the API Management service in Primary region. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PublicIPAddresses
+        public IReadOnlyList<IPAddress> PublicIPAddresses
         {
             get
             {
@@ -200,7 +201,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Private Static Load Balanced IP addresses of the API Management service in Primary region which is deployed in an Internal Virtual Network. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PrivateIPAddresses
+        public IReadOnlyList<IPAddress> PrivateIPAddresses
         {
             get
             {

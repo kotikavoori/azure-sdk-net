@@ -23,16 +23,16 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ContentTypeContractProperties"/>. </summary>
-        /// <param name="id"> Content type identifier. </param>
-        /// <param name="name"> Content type name. Must be 1 to 250 characters long. </param>
+        /// <param name="contentTypeIdentifier"> Content type identifier. </param>
+        /// <param name="contentTypeName"> Content type name. Must be 1 to 250 characters long. </param>
         /// <param name="description"> Content type description. </param>
         /// <param name="schema"> Content type schema. </param>
         /// <param name="version"> Content type version. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContentTypeContractProperties(string id, string name, string description, BinaryData schema, string version, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContentTypeContractProperties(string contentTypeIdentifier, string contentTypeName, string description, BinaryData schema, string version, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Id = id;
-            Name = name;
+            ContentTypeIdentifier = contentTypeIdentifier;
+            ContentTypeName = contentTypeName;
             Description = description;
             Schema = schema;
             Version = version;
@@ -40,10 +40,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Content type identifier. </summary>
-        public string Id { get; set; }
+        public string ContentTypeIdentifier { get; set; }
 
         /// <summary> Content type name. Must be 1 to 250 characters long. </summary>
-        public string Name { get; set; }
+        public string ContentTypeName { get; set; }
 
         /// <summary> Content type description. </summary>
         public string Description { get; set; }

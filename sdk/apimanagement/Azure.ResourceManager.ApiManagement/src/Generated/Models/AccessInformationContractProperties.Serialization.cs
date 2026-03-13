@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 throw new FormatException($"The model {nameof(AccessInformationContractProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Id))
+            if (Optional.IsDefined(AccessInfoType))
             {
                 writer.WritePropertyName("id"u8);
-                writer.WriteStringValue(Id);
+                writer.WriteStringValue(AccessInfoType);
             }
             if (Optional.IsDefined(PrincipalId))
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            string id = default;
+            string accessInfoType = default;
             string principalId = default;
             bool? enabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    id = prop.Value.GetString();
+                    accessInfoType = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("principalId"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new AccessInformationContractProperties(id, principalId, enabled, additionalBinaryDataProperties);
+            return new AccessInformationContractProperties(accessInfoType, principalId, enabled, additionalBinaryDataProperties);
         }
     }
 }

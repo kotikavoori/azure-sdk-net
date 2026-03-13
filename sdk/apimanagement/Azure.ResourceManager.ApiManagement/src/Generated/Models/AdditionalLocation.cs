@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using Azure.ResourceManager.ApiManagement;
 
 namespace Azure.ResourceManager.ApiManagement.Models
@@ -29,8 +30,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
             Location = location;
             Sku = sku;
             Zones = new ChangeTrackingList<string>();
-            PublicIPAddresses = new ChangeTrackingList<string>();
-            PrivateIPAddresses = new ChangeTrackingList<string>();
+            PublicIPAddresses = new ChangeTrackingList<IPAddress>();
+            PrivateIPAddresses = new ChangeTrackingList<IPAddress>();
             OutboundPublicIPAddresses = new ChangeTrackingList<string>();
         }
 
@@ -48,7 +49,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="disableGateway"> Property only valid for an Api Management service deployed in multiple locations. This can be used to disable the gateway in this additional location. </param>
         /// <param name="platformVersion"> Compute Platform Version running the service. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdditionalLocation(string location, ApiManagementServiceSkuProperties sku, IList<string> zones, IReadOnlyList<string> publicIPAddresses, IReadOnlyList<string> privateIPAddresses, string publicIpAddressId, VirtualNetworkConfiguration virtualNetworkConfiguration, string gatewayRegionalUri, ApiManagementNatGatewayState? natGatewayState, IReadOnlyList<string> outboundPublicIPAddresses, bool? disableGateway, PlatformVersion? platformVersion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AdditionalLocation(string location, ApiManagementServiceSkuProperties sku, IList<string> zones, IReadOnlyList<IPAddress> publicIPAddresses, IReadOnlyList<IPAddress> privateIPAddresses, string publicIpAddressId, VirtualNetworkConfiguration virtualNetworkConfiguration, Uri gatewayRegionalUri, ApiManagementNatGatewayState? natGatewayState, IReadOnlyList<string> outboundPublicIPAddresses, bool? disableGateway, PlatformVersion? platformVersion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Location = location;
             Sku = sku;
@@ -75,10 +76,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public IList<string> Zones { get; }
 
         /// <summary> Public Static Load Balanced IP addresses of the API Management service in the additional location. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PublicIPAddresses { get; }
+        public IReadOnlyList<IPAddress> PublicIPAddresses { get; }
 
         /// <summary> Private Static Load Balanced IP addresses of the API Management service which is deployed in an Internal Virtual Network in a particular additional location. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PrivateIPAddresses { get; }
+        public IReadOnlyList<IPAddress> PrivateIPAddresses { get; }
 
         /// <summary> Public Standard SKU IP V4 based IP address to be associated with Virtual Network deployed service in the location. Supported only for Premium SKU being deployed in Virtual Network. </summary>
         public string PublicIpAddressId { get; set; }
@@ -87,7 +88,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public VirtualNetworkConfiguration VirtualNetworkConfiguration { get; set; }
 
         /// <summary> Gateway URL of the API Management service in the Region. </summary>
-        public string GatewayRegionalUri { get; }
+        public Uri GatewayRegionalUri { get; }
 
         /// <summary> Property can be used to enable NAT Gateway for this API Management service. </summary>
         public ApiManagementNatGatewayState? NatGatewayState { get; set; }

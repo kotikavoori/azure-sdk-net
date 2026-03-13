@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using Azure.ResourceManager.ApiManagement;
 
 namespace Azure.ResourceManager.ApiManagement.Models
@@ -21,8 +22,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public ApiManagementServiceBaseProperties()
         {
             HostnameConfigurations = new ChangeTrackingList<HostnameConfiguration>();
-            PublicIPAddresses = new ChangeTrackingList<string>();
-            PrivateIPAddresses = new ChangeTrackingList<string>();
+            PublicIPAddresses = new ChangeTrackingList<IPAddress>();
+            PrivateIPAddresses = new ChangeTrackingList<IPAddress>();
             AdditionalLocations = new ChangeTrackingList<AdditionalLocation>();
             CustomProperties = new ChangeTrackingDictionary<string, string>();
             Certificates = new ChangeTrackingList<CertificateConfiguration>();
@@ -65,7 +66,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="releaseChannel"> Release Channel of this API Management service. </param>
         /// <param name="zoneRedundant"> Zone Redundant Requirement when creating StandardV2 and PremiumV2. If this flag is set to True, will return a APIM service with Zone redundant or fail the request if any underneath component cannot be zone redundant. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiManagementServiceBaseProperties(string notificationSenderEmail, string provisioningState, string targetProvisioningState, DateTimeOffset? createdAtUtc, string gatewayUri, string gatewayRegionalUri, string portalUri, string managementApiUri, string scmUri, string developerPortalUri, IList<HostnameConfiguration> hostnameConfigurations, IReadOnlyList<string> publicIPAddresses, IReadOnlyList<string> privateIPAddresses, string publicIpAddressId, PublicNetworkAccess? publicNetworkAccess, ConfigurationApi configurationApi, VirtualNetworkConfiguration virtualNetworkConfiguration, IList<AdditionalLocation> additionalLocations, IDictionary<string, string> customProperties, IList<CertificateConfiguration> certificates, bool? enableClientCertificate, ApiManagementNatGatewayState? natGatewayState, IReadOnlyList<string> outboundPublicIPAddresses, bool? disableGateway, VirtualNetworkType? virtualNetworkType, ApiVersionConstraint apiVersionConstraint, bool? restore, IList<RemotePrivateEndpointConnectionWrapper> privateEndpointConnections, PlatformVersion? platformVersion, LegacyPortalStatus? legacyPortalStatus, DeveloperPortalStatus? developerPortalStatus, ReleaseChannel? releaseChannel, bool? zoneRedundant, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiManagementServiceBaseProperties(string notificationSenderEmail, string provisioningState, string targetProvisioningState, DateTimeOffset? createdAtUtc, string gatewayUri, Uri gatewayRegionalUri, string portalUri, string managementApiUri, string scmUri, string developerPortalUri, IList<HostnameConfiguration> hostnameConfigurations, IReadOnlyList<IPAddress> publicIPAddresses, IReadOnlyList<IPAddress> privateIPAddresses, string publicIpAddressId, PublicNetworkAccess? publicNetworkAccess, ConfigurationApi configurationApi, VirtualNetworkConfiguration virtualNetworkConfiguration, IList<AdditionalLocation> additionalLocations, IDictionary<string, string> customProperties, IList<CertificateConfiguration> certificates, bool? enableClientCertificate, ApiManagementNatGatewayState? natGatewayState, IReadOnlyList<string> outboundPublicIPAddresses, bool? disableGateway, VirtualNetworkType? virtualNetworkType, ApiVersionConstraint apiVersionConstraint, bool? restore, IList<RemotePrivateEndpointConnectionWrapper> privateEndpointConnections, PlatformVersion? platformVersion, LegacyPortalStatus? legacyPortalStatus, DeveloperPortalStatus? developerPortalStatus, ReleaseChannel? releaseChannel, bool? zoneRedundant, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NotificationSenderEmail = notificationSenderEmail;
             ProvisioningState = provisioningState;
@@ -119,7 +120,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public string GatewayUri { get; }
 
         /// <summary> Gateway URL of the API Management service in the Default Region. </summary>
-        public string GatewayRegionalUri { get; }
+        public Uri GatewayRegionalUri { get; }
 
         /// <summary> Publisher portal endpoint Url of the API Management service. </summary>
         public string PortalUri { get; }
@@ -137,10 +138,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public IList<HostnameConfiguration> HostnameConfigurations { get; } = new ChangeTrackingList<HostnameConfiguration>();
 
         /// <summary> Public Static Load Balanced IP addresses of the API Management service in Primary region. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PublicIPAddresses { get; } = new ChangeTrackingList<string>();
+        public IReadOnlyList<IPAddress> PublicIPAddresses { get; } = new ChangeTrackingList<IPAddress>();
 
         /// <summary> Private Static Load Balanced IP addresses of the API Management service in Primary region which is deployed in an Internal Virtual Network. Available only for Basic, Standard, Premium and Isolated SKU. </summary>
-        public IReadOnlyList<string> PrivateIPAddresses { get; } = new ChangeTrackingList<string>();
+        public IReadOnlyList<IPAddress> PrivateIPAddresses { get; } = new ChangeTrackingList<IPAddress>();
 
         /// <summary> Public Standard SKU IP V4 based IP address to be associated with Virtual Network deployed service in the region. Supported only for Developer and Premium SKU being deployed in Virtual Network. </summary>
         public string PublicIpAddressId { get; set; }

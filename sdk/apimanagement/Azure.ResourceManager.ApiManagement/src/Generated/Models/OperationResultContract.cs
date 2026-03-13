@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of the Operation Contract. </param>
-        internal OperationResultContract(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, OperationResultContractProperties properties) : base(id, name, resourceType, systemData)
+        internal OperationResultContract(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, OperationResultContractProperties properties) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;
@@ -40,11 +40,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
         internal OperationResultContractProperties Properties { get; }
 
         /// <summary> Operation result identifier. </summary>
-        public string Id
+        public string OperationResultIdentifier
         {
             get
             {
-                return Properties.Id;
+                return Properties.OperationResultIdentifier;
             }
         }
 

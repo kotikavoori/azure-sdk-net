@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Deleted API Management Service details. </param>
         /// <param name="location"> API Management Service Master Location. </param>
-        internal DeletedServiceContractData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, DeletedServiceContractProperties properties, string location) : base(id, name, resourceType, systemData)
+        internal DeletedServiceContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, DeletedServiceContractProperties properties, string location) : base(id, name, resourceType, systemData)
         {
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
             Properties = properties;

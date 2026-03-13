@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             string apiVersionDescription = default;
             string apiVersionSetId = default;
             bool? subscriptionRequired = default;
-            string termsOfServiceUri = default;
+            Uri termsOfServiceUri = default;
             ApiContactInformation contact = default;
             ApiLicenseInformation license = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -235,7 +235,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
                 if (prop.NameEquals("termsOfServiceUrl"u8))
                 {
-                    termsOfServiceUri = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    termsOfServiceUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("contact"u8))

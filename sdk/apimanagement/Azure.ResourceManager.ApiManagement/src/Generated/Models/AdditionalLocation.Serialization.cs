@@ -8,6 +8,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.Json;
 using Azure.ResourceManager.ApiManagement;
 
@@ -102,14 +103,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("publicIPAddresses"u8);
                 writer.WriteStartArray();
-                foreach (string item in PublicIPAddresses)
+                foreach (IPAddress item in PublicIPAddresses)
                 {
                     if (item == null)
                     {
                         writer.WriteNullValue();
                         continue;
                     }
-                    writer.WriteStringValue(item);
+                    writer.WriteStringValue(item.ToString());
                 }
                 writer.WriteEndArray();
             }
@@ -117,14 +118,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("privateIPAddresses"u8);
                 writer.WriteStartArray();
-                foreach (string item in PrivateIPAddresses)
+                foreach (IPAddress item in PrivateIPAddresses)
                 {
                     if (item == null)
                     {
                         writer.WriteNullValue();
                         continue;
                     }
-                    writer.WriteStringValue(item);
+                    writer.WriteStringValue(item.ToString());
                 }
                 writer.WriteEndArray();
             }
@@ -141,7 +142,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             if (options.Format != "W" && Optional.IsDefined(GatewayRegionalUri))
             {
                 writer.WritePropertyName("gatewayRegionalUrl"u8);
-                writer.WriteStringValue(GatewayRegionalUri);
+                writer.WriteStringValue(GatewayRegionalUri.AbsoluteUri);
             }
             if (Optional.IsDefined(NatGatewayState))
             {
@@ -218,11 +219,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
             string location = default;
             ApiManagementServiceSkuProperties sku = default;
             IList<string> zones = default;
-            IReadOnlyList<string> publicIPAddresses = default;
-            IReadOnlyList<string> privateIPAddresses = default;
+            IReadOnlyList<IPAddress> publicIPAddresses = default;
+            IReadOnlyList<IPAddress> privateIPAddresses = default;
             string publicIpAddressId = default;
             VirtualNetworkConfiguration virtualNetworkConfiguration = default;
-            string gatewayRegionalUri = default;
+            Uri gatewayRegionalUri = default;
             ApiManagementNatGatewayState? natGatewayState = default;
             IReadOnlyList<string> outboundPublicIPAddresses = default;
             bool? disableGateway = default;
@@ -267,7 +268,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<IPAddress> array = new List<IPAddress>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -276,7 +277,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                         }
                         else
                         {
-                            array.Add(item.GetString());
+                            array.Add(IPAddress.Parse(item.GetString()));
                         }
                     }
                     publicIPAddresses = array;
@@ -288,7 +289,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<IPAddress> array = new List<IPAddress>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -297,7 +298,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                         }
                         else
                         {
-                            array.Add(item.GetString());
+                            array.Add(IPAddress.Parse(item.GetString()));
                         }
                     }
                     privateIPAddresses = array;
@@ -319,7 +320,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
                 if (prop.NameEquals("gatewayRegionalUrl"u8))
                 {
-                    gatewayRegionalUri = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    gatewayRegionalUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("natGatewayState"u8))
@@ -379,8 +384,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 location,
                 sku,
                 zones ?? new ChangeTrackingList<string>(),
-                publicIPAddresses ?? new ChangeTrackingList<string>(),
-                privateIPAddresses ?? new ChangeTrackingList<string>(),
+                publicIPAddresses ?? new ChangeTrackingList<IPAddress>(),
+                privateIPAddresses ?? new ChangeTrackingList<IPAddress>(),
                 publicIpAddressId,
                 virtualNetworkConfiguration,
                 gatewayRegionalUri,

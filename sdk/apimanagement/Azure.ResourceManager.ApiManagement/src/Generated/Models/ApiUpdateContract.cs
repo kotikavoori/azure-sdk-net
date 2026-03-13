@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> A URL to the Terms of Service for the API. MUST be in the format of a URL. </summary>
-        public string TermsOfServiceUri
+        public Uri TermsOfServiceUri
         {
             get
             {
