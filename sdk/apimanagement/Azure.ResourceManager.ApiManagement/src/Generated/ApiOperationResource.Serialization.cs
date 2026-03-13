@@ -11,19 +11,29 @@ using System.Text.Json;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    public partial class ApiOperationResource : IJsonModel<ApiOperationData>
+    /// <summary></summary>
+    public partial class ApiOperationResource : IJsonModel<OperationContractData>
     {
-        private static ApiOperationData s_dataDeserializationInstance;
-        private static ApiOperationData DataDeserializationInstance => s_dataDeserializationInstance ??= new();
+        private static IJsonModel<OperationContractData> s_dataDeserializationInstance;
 
-        void IJsonModel<ApiOperationData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiOperationData>)Data).Write(writer, options);
+        private static IJsonModel<OperationContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new OperationContractData();
 
-        ApiOperationData IJsonModel<ApiOperationData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IJsonModel<ApiOperationData>)DataDeserializationInstance).Create(ref reader, options);
+        /// <param name="writer"> The writer to serialize the model to. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        void IJsonModel<OperationContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<OperationContractData>)Data).Write(writer, options);
 
-        BinaryData IPersistableModel<ApiOperationData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiOperationData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        /// <param name="reader"> The reader for deserializing the model. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        OperationContractData IJsonModel<OperationContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
-        ApiOperationData IPersistableModel<ApiOperationData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiOperationData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        /// <param name="options"> The client options for reading and writing models. </param>
+        BinaryData IPersistableModel<OperationContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<OperationContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
-        string IPersistableModel<ApiOperationData>.GetFormatFromOptions(ModelReaderWriterOptions options) => ((IPersistableModel<ApiOperationData>)DataDeserializationInstance).GetFormatFromOptions(options);
+        /// <param name="data"> The binary data to be processed. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        OperationContractData IPersistableModel<OperationContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<OperationContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+
+        /// <param name="options"> The client options for reading and writing models. </param>
+        string IPersistableModel<OperationContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

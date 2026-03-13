@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Upgraded to TypeSpec-based code generation using `@azure-typespec/http-client-csharp-mgmt` emitter.
+- Upgraded API version to `2025-03-01-preview`.
+
 ### Breaking Changes
 
 ### Bugs Fixed

@@ -11,19 +11,29 @@ using System.Text.Json;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    public partial class ApiReleaseResource : IJsonModel<ApiReleaseData>
+    /// <summary></summary>
+    public partial class ApiReleaseResource : IJsonModel<ApiReleaseContractData>
     {
-        private static ApiReleaseData s_dataDeserializationInstance;
-        private static ApiReleaseData DataDeserializationInstance => s_dataDeserializationInstance ??= new();
+        private static IJsonModel<ApiReleaseContractData> s_dataDeserializationInstance;
 
-        void IJsonModel<ApiReleaseData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiReleaseData>)Data).Write(writer, options);
+        private static IJsonModel<ApiReleaseContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ApiReleaseContractData();
 
-        ApiReleaseData IJsonModel<ApiReleaseData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IJsonModel<ApiReleaseData>)DataDeserializationInstance).Create(ref reader, options);
+        /// <param name="writer"> The writer to serialize the model to. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        void IJsonModel<ApiReleaseContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiReleaseContractData>)Data).Write(writer, options);
 
-        BinaryData IPersistableModel<ApiReleaseData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiReleaseData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        /// <param name="reader"> The reader for deserializing the model. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        ApiReleaseContractData IJsonModel<ApiReleaseContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
-        ApiReleaseData IPersistableModel<ApiReleaseData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiReleaseData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        /// <param name="options"> The client options for reading and writing models. </param>
+        BinaryData IPersistableModel<ApiReleaseContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiReleaseContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
-        string IPersistableModel<ApiReleaseData>.GetFormatFromOptions(ModelReaderWriterOptions options) => ((IPersistableModel<ApiReleaseData>)DataDeserializationInstance).GetFormatFromOptions(options);
+        /// <param name="data"> The binary data to be processed. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        ApiReleaseContractData IPersistableModel<ApiReleaseContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiReleaseContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+
+        /// <param name="options"> The client options for reading and writing models. </param>
+        string IPersistableModel<ApiReleaseContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }
