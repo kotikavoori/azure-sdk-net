@@ -6,512 +6,393 @@
 #nullable disable
 
 using Azure.Core;
+using Azure.ResourceManager;
+using Azure.ResourceManager.MachineLearning;
 
 namespace Azure.ResourceManager.MachineLearning.Mocking
 {
-    /// <summary> A class to add extension methods to ArmClient. </summary>
+    /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableMachineLearningArmClient : ArmResource
     {
-        /// <summary> Initializes a new instance of the <see cref="MockableMachineLearningArmClient"/> class for mocking. </summary>
+        /// <summary> Initializes a new instance of MockableMachineLearningArmClient for mocking. </summary>
         protected MockableMachineLearningArmClient()
         {
         }
 
-        /// <summary> Initializes a new instance of the <see cref="MockableMachineLearningArmClient"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="MockableMachineLearningArmClient"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MockableMachineLearningArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
 
-        internal MockableMachineLearningArmClient(ArmClient client) : this(client, ResourceIdentifier.Root)
-        {
-        }
-
-        private string GetApiVersionOrNull(ResourceType resourceType)
-        {
-            TryGetApiVersion(resourceType, out string apiVersion);
-            return apiVersion;
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningWorkspaceResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningWorkspaceResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningWorkspaceResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="WorkspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningWorkspaceResource"/> object. </returns>
-        public virtual MachineLearningWorkspaceResource GetMachineLearningWorkspaceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WorkspaceResource"/> object. </returns>
+        public virtual WorkspaceResource GetWorkspaceResource(ResourceIdentifier id)
         {
-            MachineLearningWorkspaceResource.ValidateResourceId(id);
-            return new MachineLearningWorkspaceResource(Client, id);
+            WorkspaceResource.ValidateResourceId(id);
+            return new WorkspaceResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningComputeResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningComputeResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningComputeResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="CodeContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningComputeResource"/> object. </returns>
-        public virtual MachineLearningComputeResource GetMachineLearningComputeResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CodeContainerResource"/> object. </returns>
+        public virtual CodeContainerResource GetCodeContainerResource(ResourceIdentifier id)
         {
-            MachineLearningComputeResource.ValidateResourceId(id);
-            return new MachineLearningComputeResource(Client, id);
+            CodeContainerResource.ValidateResourceId(id);
+            return new CodeContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningPrivateEndpointConnectionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningPrivateEndpointConnectionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual MachineLearningPrivateEndpointConnectionResource GetMachineLearningPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryResource"/> object. </returns>
+        public virtual RegistryResource GetRegistryResource(ResourceIdentifier id)
         {
-            MachineLearningPrivateEndpointConnectionResource.ValidateResourceId(id);
-            return new MachineLearningPrivateEndpointConnectionResource(Client, id);
+            RegistryResource.ValidateResourceId(id);
+            return new RegistryResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningWorkspaceConnectionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningWorkspaceConnectionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningWorkspaceConnectionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="CodeVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningWorkspaceConnectionResource"/> object. </returns>
-        public virtual MachineLearningWorkspaceConnectionResource GetMachineLearningWorkspaceConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CodeVersionResource"/> object. </returns>
+        public virtual CodeVersionResource GetCodeVersionResource(ResourceIdentifier id)
         {
-            MachineLearningWorkspaceConnectionResource.ValidateResourceId(id);
-            return new MachineLearningWorkspaceConnectionResource(Client, id);
+            CodeVersionResource.ValidateResourceId(id);
+            return new CodeVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningOutboundRuleBasicResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningOutboundRuleBasicResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningOutboundRuleBasicResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ComponentContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningOutboundRuleBasicResource"/> object. </returns>
-        public virtual MachineLearningOutboundRuleBasicResource GetMachineLearningOutboundRuleBasicResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ComponentContainerResource"/> object. </returns>
+        public virtual ComponentContainerResource GetComponentContainerResource(ResourceIdentifier id)
         {
-            MachineLearningOutboundRuleBasicResource.ValidateResourceId(id);
-            return new MachineLearningOutboundRuleBasicResource(Client, id);
+            ComponentContainerResource.ValidateResourceId(id);
+            return new ComponentContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryCodeContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryCodeContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryCodeContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ComponentVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryCodeContainerResource"/> object. </returns>
-        public virtual MachineLearningRegistryCodeContainerResource GetMachineLearningRegistryCodeContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ComponentVersionResource"/> object. </returns>
+        public virtual ComponentVersionResource GetComponentVersionResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryCodeContainerResource.ValidateResourceId(id);
-            return new MachineLearningRegistryCodeContainerResource(Client, id);
+            ComponentVersionResource.ValidateResourceId(id);
+            return new ComponentVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningCodeContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningCodeContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningCodeContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="DataContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningCodeContainerResource"/> object. </returns>
-        public virtual MachineLearningCodeContainerResource GetMachineLearningCodeContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DataContainerResource"/> object. </returns>
+        public virtual DataContainerResource GetDataContainerResource(ResourceIdentifier id)
         {
-            MachineLearningCodeContainerResource.ValidateResourceId(id);
-            return new MachineLearningCodeContainerResource(Client, id);
+            DataContainerResource.ValidateResourceId(id);
+            return new DataContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryCodeVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryCodeVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryCodeVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="DataVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryCodeVersionResource"/> object. </returns>
-        public virtual MachineLearningRegistryCodeVersionResource GetMachineLearningRegistryCodeVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DataVersionResource"/> object. </returns>
+        public virtual DataVersionResource GetDataVersionResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryCodeVersionResource.ValidateResourceId(id);
-            return new MachineLearningRegistryCodeVersionResource(Client, id);
+            DataVersionResource.ValidateResourceId(id);
+            return new DataVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningCodeVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningCodeVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningCodeVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="EnvironmentContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningCodeVersionResource"/> object. </returns>
-        public virtual MachineLearningCodeVersionResource GetMachineLearningCodeVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="EnvironmentContainerResource"/> object. </returns>
+        public virtual EnvironmentContainerResource GetEnvironmentContainerResource(ResourceIdentifier id)
         {
-            MachineLearningCodeVersionResource.ValidateResourceId(id);
-            return new MachineLearningCodeVersionResource(Client, id);
+            EnvironmentContainerResource.ValidateResourceId(id);
+            return new EnvironmentContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearninRegistryComponentContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearninRegistryComponentContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearninRegistryComponentContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="EnvironmentVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearninRegistryComponentContainerResource"/> object. </returns>
-        public virtual MachineLearninRegistryComponentContainerResource GetMachineLearninRegistryComponentContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="EnvironmentVersionResource"/> object. </returns>
+        public virtual EnvironmentVersionResource GetEnvironmentVersionResource(ResourceIdentifier id)
         {
-            MachineLearninRegistryComponentContainerResource.ValidateResourceId(id);
-            return new MachineLearninRegistryComponentContainerResource(Client, id);
+            EnvironmentVersionResource.ValidateResourceId(id);
+            return new EnvironmentVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningComponentContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningComponentContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningComponentContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ModelContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningComponentContainerResource"/> object. </returns>
-        public virtual MachineLearningComponentContainerResource GetMachineLearningComponentContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ModelContainerResource"/> object. </returns>
+        public virtual ModelContainerResource GetModelContainerResource(ResourceIdentifier id)
         {
-            MachineLearningComponentContainerResource.ValidateResourceId(id);
-            return new MachineLearningComponentContainerResource(Client, id);
+            ModelContainerResource.ValidateResourceId(id);
+            return new ModelContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearninRegistryComponentVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearninRegistryComponentVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearninRegistryComponentVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ModelVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearninRegistryComponentVersionResource"/> object. </returns>
-        public virtual MachineLearninRegistryComponentVersionResource GetMachineLearninRegistryComponentVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ModelVersionResource"/> object. </returns>
+        public virtual ModelVersionResource GetModelVersionResource(ResourceIdentifier id)
         {
-            MachineLearninRegistryComponentVersionResource.ValidateResourceId(id);
-            return new MachineLearninRegistryComponentVersionResource(Client, id);
+            ModelVersionResource.ValidateResourceId(id);
+            return new ModelVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningComponentVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningComponentVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningComponentVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="BatchEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningComponentVersionResource"/> object. </returns>
-        public virtual MachineLearningComponentVersionResource GetMachineLearningComponentVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BatchEndpointResource"/> object. </returns>
+        public virtual BatchEndpointResource GetBatchEndpointResource(ResourceIdentifier id)
         {
-            MachineLearningComponentVersionResource.ValidateResourceId(id);
-            return new MachineLearningComponentVersionResource(Client, id);
+            BatchEndpointResource.ValidateResourceId(id);
+            return new BatchEndpointResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryDataContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryDataContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryDataContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="BatchDeploymentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryDataContainerResource"/> object. </returns>
-        public virtual MachineLearningRegistryDataContainerResource GetMachineLearningRegistryDataContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BatchDeploymentResource"/> object. </returns>
+        public virtual BatchDeploymentResource GetBatchDeploymentResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryDataContainerResource.ValidateResourceId(id);
-            return new MachineLearningRegistryDataContainerResource(Client, id);
+            BatchDeploymentResource.ValidateResourceId(id);
+            return new BatchDeploymentResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningDataContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningDataContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningDataContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="CapabilityHostResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningDataContainerResource"/> object. </returns>
-        public virtual MachineLearningDataContainerResource GetMachineLearningDataContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CapabilityHostResource"/> object. </returns>
+        public virtual CapabilityHostResource GetCapabilityHostResource(ResourceIdentifier id)
         {
-            MachineLearningDataContainerResource.ValidateResourceId(id);
-            return new MachineLearningDataContainerResource(Client, id);
+            CapabilityHostResource.ValidateResourceId(id);
+            return new CapabilityHostResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryDataVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryDataVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryDataVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="DatastoreResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryDataVersionResource"/> object. </returns>
-        public virtual MachineLearningRegistryDataVersionResource GetMachineLearningRegistryDataVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DatastoreResource"/> object. </returns>
+        public virtual DatastoreResource GetDatastoreResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryDataVersionResource.ValidateResourceId(id);
-            return new MachineLearningRegistryDataVersionResource(Client, id);
+            DatastoreResource.ValidateResourceId(id);
+            return new DatastoreResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningDataVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningDataVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningDataVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="FeaturesetContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningDataVersionResource"/> object. </returns>
-        public virtual MachineLearningDataVersionResource GetMachineLearningDataVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FeaturesetContainerResource"/> object. </returns>
+        public virtual FeaturesetContainerResource GetFeaturesetContainerResource(ResourceIdentifier id)
         {
-            MachineLearningDataVersionResource.ValidateResourceId(id);
-            return new MachineLearningDataVersionResource(Client, id);
+            FeaturesetContainerResource.ValidateResourceId(id);
+            return new FeaturesetContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryEnvironmentContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryEnvironmentContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryEnvironmentContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="FeatureResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryEnvironmentContainerResource"/> object. </returns>
-        public virtual MachineLearningRegistryEnvironmentContainerResource GetMachineLearningRegistryEnvironmentContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FeatureResource"/> object. </returns>
+        public virtual FeatureResource GetFeatureResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryEnvironmentContainerResource.ValidateResourceId(id);
-            return new MachineLearningRegistryEnvironmentContainerResource(Client, id);
+            FeatureResource.ValidateResourceId(id);
+            return new FeatureResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningEnvironmentContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningEnvironmentContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningEnvironmentContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="FeaturesetVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningEnvironmentContainerResource"/> object. </returns>
-        public virtual MachineLearningEnvironmentContainerResource GetMachineLearningEnvironmentContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FeaturesetVersionResource"/> object. </returns>
+        public virtual FeaturesetVersionResource GetFeaturesetVersionResource(ResourceIdentifier id)
         {
-            MachineLearningEnvironmentContainerResource.ValidateResourceId(id);
-            return new MachineLearningEnvironmentContainerResource(Client, id);
+            FeaturesetVersionResource.ValidateResourceId(id);
+            return new FeaturesetVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryEnvironmentVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryEnvironmentVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryEnvironmentVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="FeaturestoreEntityContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryEnvironmentVersionResource"/> object. </returns>
-        public virtual MachineLearningRegistryEnvironmentVersionResource GetMachineLearningRegistryEnvironmentVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FeaturestoreEntityContainerResource"/> object. </returns>
+        public virtual FeaturestoreEntityContainerResource GetFeaturestoreEntityContainerResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryEnvironmentVersionResource.ValidateResourceId(id);
-            return new MachineLearningRegistryEnvironmentVersionResource(Client, id);
+            FeaturestoreEntityContainerResource.ValidateResourceId(id);
+            return new FeaturestoreEntityContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningEnvironmentVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningEnvironmentVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningEnvironmentVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="FeaturestoreEntityVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningEnvironmentVersionResource"/> object. </returns>
-        public virtual MachineLearningEnvironmentVersionResource GetMachineLearningEnvironmentVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FeaturestoreEntityVersionResource"/> object. </returns>
+        public virtual FeaturestoreEntityVersionResource GetFeaturestoreEntityVersionResource(ResourceIdentifier id)
         {
-            MachineLearningEnvironmentVersionResource.ValidateResourceId(id);
-            return new MachineLearningEnvironmentVersionResource(Client, id);
+            FeaturestoreEntityVersionResource.ValidateResourceId(id);
+            return new FeaturestoreEntityVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryModelContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryModelContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryModelContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="MarketplaceSubscriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryModelContainerResource"/> object. </returns>
-        public virtual MachineLearningRegistryModelContainerResource GetMachineLearningRegistryModelContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MarketplaceSubscriptionResource"/> object. </returns>
+        public virtual MarketplaceSubscriptionResource GetMarketplaceSubscriptionResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryModelContainerResource.ValidateResourceId(id);
-            return new MachineLearningRegistryModelContainerResource(Client, id);
+            MarketplaceSubscriptionResource.ValidateResourceId(id);
+            return new MarketplaceSubscriptionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningModelContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningModelContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningModelContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="OnlineEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningModelContainerResource"/> object. </returns>
-        public virtual MachineLearningModelContainerResource GetMachineLearningModelContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OnlineEndpointResource"/> object. </returns>
+        public virtual OnlineEndpointResource GetOnlineEndpointResource(ResourceIdentifier id)
         {
-            MachineLearningModelContainerResource.ValidateResourceId(id);
-            return new MachineLearningModelContainerResource(Client, id);
+            OnlineEndpointResource.ValidateResourceId(id);
+            return new OnlineEndpointResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryModelVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryModelVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryModelVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="OnlineDeploymentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryModelVersionResource"/> object. </returns>
-        public virtual MachineLearningRegistryModelVersionResource GetMachineLearningRegistryModelVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OnlineDeploymentResource"/> object. </returns>
+        public virtual OnlineDeploymentResource GetOnlineDeploymentResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryModelVersionResource.ValidateResourceId(id);
-            return new MachineLearningRegistryModelVersionResource(Client, id);
+            OnlineDeploymentResource.ValidateResourceId(id);
+            return new OnlineDeploymentResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningModelVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningModelVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningModelVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningModelVersionResource"/> object. </returns>
-        public virtual MachineLearningModelVersionResource GetMachineLearningModelVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ScheduleResource"/> object. </returns>
+        public virtual ScheduleResource GetScheduleResource(ResourceIdentifier id)
         {
-            MachineLearningModelVersionResource.ValidateResourceId(id);
-            return new MachineLearningModelVersionResource(Client, id);
+            ScheduleResource.ValidateResourceId(id);
+            return new ScheduleResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningBatchEndpointResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningBatchEndpointResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningBatchEndpointResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ServerlessEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningBatchEndpointResource"/> object. </returns>
-        public virtual MachineLearningBatchEndpointResource GetMachineLearningBatchEndpointResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ServerlessEndpointResource"/> object. </returns>
+        public virtual ServerlessEndpointResource GetServerlessEndpointResource(ResourceIdentifier id)
         {
-            MachineLearningBatchEndpointResource.ValidateResourceId(id);
-            return new MachineLearningBatchEndpointResource(Client, id);
+            ServerlessEndpointResource.ValidateResourceId(id);
+            return new ServerlessEndpointResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningBatchDeploymentResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningBatchDeploymentResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningBatchDeploymentResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningBatchDeploymentResource"/> object. </returns>
-        public virtual MachineLearningBatchDeploymentResource GetMachineLearningBatchDeploymentResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            MachineLearningBatchDeploymentResource.ValidateResourceId(id);
-            return new MachineLearningBatchDeploymentResource(Client, id);
+            PrivateEndpointConnectionResource.ValidateResourceId(id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningDatastoreResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningDatastoreResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningDatastoreResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="ComputeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningDatastoreResource"/> object. </returns>
-        public virtual MachineLearningDatastoreResource GetMachineLearningDatastoreResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ComputeResource"/> object. </returns>
+        public virtual ComputeResource GetComputeResource(ResourceIdentifier id)
         {
-            MachineLearningDatastoreResource.ValidateResourceId(id);
-            return new MachineLearningDatastoreResource(Client, id);
+            ComputeResource.ValidateResourceId(id);
+            return new ComputeResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningFeatureSetContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningFeatureSetContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningFeatureSetContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryCodeContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningFeatureSetContainerResource"/> object. </returns>
-        public virtual MachineLearningFeatureSetContainerResource GetMachineLearningFeatureSetContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryCodeContainerResource"/> object. </returns>
+        public virtual RegistryCodeContainerResource GetRegistryCodeContainerResource(ResourceIdentifier id)
         {
-            MachineLearningFeatureSetContainerResource.ValidateResourceId(id);
-            return new MachineLearningFeatureSetContainerResource(Client, id);
+            RegistryCodeContainerResource.ValidateResourceId(id);
+            return new RegistryCodeContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningFeatureResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningFeatureResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningFeatureResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryCodeVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningFeatureResource"/> object. </returns>
-        public virtual MachineLearningFeatureResource GetMachineLearningFeatureResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryCodeVersionResource"/> object. </returns>
+        public virtual RegistryCodeVersionResource GetRegistryCodeVersionResource(ResourceIdentifier id)
         {
-            MachineLearningFeatureResource.ValidateResourceId(id);
-            return new MachineLearningFeatureResource(Client, id);
+            RegistryCodeVersionResource.ValidateResourceId(id);
+            return new RegistryCodeVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningFeatureSetVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningFeatureSetVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningFeatureSetVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryComponentContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningFeatureSetVersionResource"/> object. </returns>
-        public virtual MachineLearningFeatureSetVersionResource GetMachineLearningFeatureSetVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryComponentContainerResource"/> object. </returns>
+        public virtual RegistryComponentContainerResource GetRegistryComponentContainerResource(ResourceIdentifier id)
         {
-            MachineLearningFeatureSetVersionResource.ValidateResourceId(id);
-            return new MachineLearningFeatureSetVersionResource(Client, id);
+            RegistryComponentContainerResource.ValidateResourceId(id);
+            return new RegistryComponentContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningFeatureStoreEntityContainerResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningFeatureStoreEntityContainerResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningFeatureStoreEntityContainerResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryComponentVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningFeatureStoreEntityContainerResource"/> object. </returns>
-        public virtual MachineLearningFeatureStoreEntityContainerResource GetMachineLearningFeatureStoreEntityContainerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryComponentVersionResource"/> object. </returns>
+        public virtual RegistryComponentVersionResource GetRegistryComponentVersionResource(ResourceIdentifier id)
         {
-            MachineLearningFeatureStoreEntityContainerResource.ValidateResourceId(id);
-            return new MachineLearningFeatureStoreEntityContainerResource(Client, id);
+            RegistryComponentVersionResource.ValidateResourceId(id);
+            return new RegistryComponentVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningFeaturestoreEntityVersionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningFeaturestoreEntityVersionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningFeaturestoreEntityVersionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryDataContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningFeaturestoreEntityVersionResource"/> object. </returns>
-        public virtual MachineLearningFeaturestoreEntityVersionResource GetMachineLearningFeaturestoreEntityVersionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryDataContainerResource"/> object. </returns>
+        public virtual RegistryDataContainerResource GetRegistryDataContainerResource(ResourceIdentifier id)
         {
-            MachineLearningFeaturestoreEntityVersionResource.ValidateResourceId(id);
-            return new MachineLearningFeaturestoreEntityVersionResource(Client, id);
+            RegistryDataContainerResource.ValidateResourceId(id);
+            return new RegistryDataContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningJobResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningJobResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningJobResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryDataVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningJobResource"/> object. </returns>
-        public virtual MachineLearningJobResource GetMachineLearningJobResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryDataVersionResource"/> object. </returns>
+        public virtual RegistryDataVersionResource GetRegistryDataVersionResource(ResourceIdentifier id)
         {
-            MachineLearningJobResource.ValidateResourceId(id);
-            return new MachineLearningJobResource(Client, id);
+            RegistryDataVersionResource.ValidateResourceId(id);
+            return new RegistryDataVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningMarketplaceSubscriptionResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningMarketplaceSubscriptionResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningMarketplaceSubscriptionResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryEnvironmentContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningMarketplaceSubscriptionResource"/> object. </returns>
-        public virtual MachineLearningMarketplaceSubscriptionResource GetMachineLearningMarketplaceSubscriptionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryEnvironmentContainerResource"/> object. </returns>
+        public virtual RegistryEnvironmentContainerResource GetRegistryEnvironmentContainerResource(ResourceIdentifier id)
         {
-            MachineLearningMarketplaceSubscriptionResource.ValidateResourceId(id);
-            return new MachineLearningMarketplaceSubscriptionResource(Client, id);
+            RegistryEnvironmentContainerResource.ValidateResourceId(id);
+            return new RegistryEnvironmentContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningOnlineEndpointResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningOnlineEndpointResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningOnlineEndpointResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryEnvironmentVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningOnlineEndpointResource"/> object. </returns>
-        public virtual MachineLearningOnlineEndpointResource GetMachineLearningOnlineEndpointResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryEnvironmentVersionResource"/> object. </returns>
+        public virtual RegistryEnvironmentVersionResource GetRegistryEnvironmentVersionResource(ResourceIdentifier id)
         {
-            MachineLearningOnlineEndpointResource.ValidateResourceId(id);
-            return new MachineLearningOnlineEndpointResource(Client, id);
+            RegistryEnvironmentVersionResource.ValidateResourceId(id);
+            return new RegistryEnvironmentVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningOnlineDeploymentResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningOnlineDeploymentResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningOnlineDeploymentResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryModelContainerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningOnlineDeploymentResource"/> object. </returns>
-        public virtual MachineLearningOnlineDeploymentResource GetMachineLearningOnlineDeploymentResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryModelContainerResource"/> object. </returns>
+        public virtual RegistryModelContainerResource GetRegistryModelContainerResource(ResourceIdentifier id)
         {
-            MachineLearningOnlineDeploymentResource.ValidateResourceId(id);
-            return new MachineLearningOnlineDeploymentResource(Client, id);
+            RegistryModelContainerResource.ValidateResourceId(id);
+            return new RegistryModelContainerResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningScheduleResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningScheduleResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningScheduleResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="RegistryModelVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningScheduleResource"/> object. </returns>
-        public virtual MachineLearningScheduleResource GetMachineLearningScheduleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="RegistryModelVersionResource"/> object. </returns>
+        public virtual RegistryModelVersionResource GetRegistryModelVersionResource(ResourceIdentifier id)
         {
-            MachineLearningScheduleResource.ValidateResourceId(id);
-            return new MachineLearningScheduleResource(Client, id);
+            RegistryModelVersionResource.ValidateResourceId(id);
+            return new RegistryModelVersionResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningServerlessEndpointResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningServerlessEndpointResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningServerlessEndpointResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="JobBaseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningServerlessEndpointResource"/> object. </returns>
-        public virtual MachineLearningServerlessEndpointResource GetMachineLearningServerlessEndpointResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="JobBaseResource"/> object. </returns>
+        public virtual JobBaseResource GetJobBaseResource(ResourceIdentifier id)
         {
-            MachineLearningServerlessEndpointResource.ValidateResourceId(id);
-            return new MachineLearningServerlessEndpointResource(Client, id);
+            JobBaseResource.ValidateResourceId(id);
+            return new JobBaseResource(Client, id);
         }
 
-        /// <summary>
-        /// Gets an object representing a <see cref="MachineLearningRegistryResource"/> along with the instance operations that can be performed on it but with no data.
-        /// You can use <see cref="MachineLearningRegistryResource.CreateResourceIdentifier" /> to create a <see cref="MachineLearningRegistryResource"/> <see cref="ResourceIdentifier"/> from its components.
-        /// </summary>
+        /// <summary> Gets an object representing a <see cref="WorkspaceConnectionPropertiesV2BasicResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MachineLearningRegistryResource"/> object. </returns>
-        public virtual MachineLearningRegistryResource GetMachineLearningRegistryResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WorkspaceConnectionPropertiesV2BasicResource"/> object. </returns>
+        public virtual WorkspaceConnectionPropertiesV2BasicResource GetWorkspaceConnectionPropertiesV2BasicResource(ResourceIdentifier id)
         {
-            MachineLearningRegistryResource.ValidateResourceId(id);
-            return new MachineLearningRegistryResource(Client, id);
+            WorkspaceConnectionPropertiesV2BasicResource.ValidateResourceId(id);
+            return new WorkspaceConnectionPropertiesV2BasicResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="OutboundRuleBasicResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="OutboundRuleBasicResource"/> object. </returns>
+        public virtual OutboundRuleBasicResource GetOutboundRuleBasicResource(ResourceIdentifier id)
+        {
+            OutboundRuleBasicResource.ValidateResourceId(id);
+            return new OutboundRuleBasicResource(Client, id);
         }
     }
 }

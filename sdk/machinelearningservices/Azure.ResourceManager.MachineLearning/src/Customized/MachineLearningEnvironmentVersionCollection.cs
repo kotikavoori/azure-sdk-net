@@ -1,3 +1,4 @@
+using Azure;
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
@@ -11,11 +12,11 @@ using Azure.ResourceManager.MachineLearning.Models;
 namespace Azure.ResourceManager.MachineLearning
 {
     /// <summary>
-    /// A class representing a collection of <see cref="MachineLearningEnvironmentVersionResource" /> and their operations.
-    /// Each <see cref="MachineLearningEnvironmentVersionResource" /> in the collection will belong to the same instance of <see cref="MachineLearningEnvironmentContainerResource" />.
-    /// To get a <see cref="MachineLearningEnvironmentVersionCollection" /> instance call the GetMachineLearningEnvironmentVersions method from an instance of <see cref="MachineLearningEnvironmentContainerResource" />.
+    /// A class representing a collection of <see cref="EnvironmentVersionResource" /> and their operations.
+    /// Each <see cref="EnvironmentVersionResource" /> in the collection will belong to the same instance of <see cref="EnvironmentContainerResource" />.
+    /// To get a <see cref="EnvironmentVersionCollection" /> instance call the GetMachineLearningEnvironmentVersions method from an instance of <see cref="EnvironmentContainerResource" />.
     /// </summary>
-    public partial class MachineLearningEnvironmentVersionCollection : ArmCollection, IEnumerable<MachineLearningEnvironmentVersionResource>, IAsyncEnumerable<MachineLearningEnvironmentVersionResource>
+    public partial class EnvironmentVersionCollection
     {
         /// <summary>
         /// List versions.
@@ -35,9 +36,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="top"> Maximum number of records to return. </param>
         /// <param name="listViewType"> View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> An async collection of <see cref="MachineLearningEnvironmentVersionResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> An async collection of <see cref="EnvironmentVersionResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual AsyncPageable<MachineLearningEnvironmentVersionResource> GetAllAsync(string orderBy, string skip, int? top, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual AsyncPageable<EnvironmentVersionResource> GetAllAsync(string orderBy, string skip, int? top, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAllAsync(orderBy, top, skip, listViewType, cancellationToken);
 
         /// <summary>
@@ -58,9 +59,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="top"> Maximum number of records to return. </param>
         /// <param name="listViewType"> View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="MachineLearningEnvironmentVersionResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> A collection of <see cref="EnvironmentVersionResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual Pageable<MachineLearningEnvironmentVersionResource> GetAll(string orderBy, string skip, int? top, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual Pageable<EnvironmentVersionResource> GetAll(string orderBy, string skip, int? top, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAll(orderBy, top, skip, listViewType, cancellationToken);
     }
 }

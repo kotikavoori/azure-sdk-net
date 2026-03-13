@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.MachineLearning;
 
 namespace Azure.ResourceManager.MachineLearning.Models
 {
@@ -16,37 +17,29 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <summary> Initializes a new instance of <see cref="MachineLearningTableJobInput"/>. </summary>
         /// <param name="uri"> [Required] Input Asset URI. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="uri"/> is null. </exception>
-        public MachineLearningTableJobInput(Uri uri)
+        public MachineLearningTableJobInput(string uri) : base(JobInputType.Mltable)
         {
             Argument.AssertNotNull(uri, nameof(uri));
 
             Uri = uri;
-            JobInputType = JobInputType.Mltable;
         }
 
         /// <summary> Initializes a new instance of <see cref="MachineLearningTableJobInput"/>. </summary>
-        /// <param name="jobInputType"> [Required] Specifies the type of job. </param>
         /// <param name="description"> Description for the input. </param>
-        /// <param name="serializedAdditionalRawData"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="jobInputType"> [Required] Specifies the type of job. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="mode"> Enum to determine the input data delivery mode. </param>
         /// <param name="uri"> [Required] Input Asset URI. </param>
-        /// <param name="mode"> Input Asset Delivery Mode. </param>
-        internal MachineLearningTableJobInput(JobInputType jobInputType, string description, IDictionary<string, BinaryData> serializedAdditionalRawData, Uri uri, MachineLearningInputDeliveryMode? mode) : base(jobInputType, description, serializedAdditionalRawData)
+        internal MachineLearningTableJobInput(string description, JobInputType jobInputType, IDictionary<string, BinaryData> additionalBinaryDataProperties, InputDeliveryMode? mode, string uri) : base(description, jobInputType, additionalBinaryDataProperties)
         {
-            Uri = uri;
             Mode = mode;
-            JobInputType = jobInputType;
+            Uri = uri;
         }
 
-        /// <summary> Initializes a new instance of <see cref="MachineLearningTableJobInput"/> for deserialization. </summary>
-        internal MachineLearningTableJobInput()
-        {
-        }
+        /// <summary> Enum to determine the input data delivery mode. </summary>
+        public InputDeliveryMode? Mode { get; set; }
 
         /// <summary> [Required] Input Asset URI. </summary>
-        [WirePath("uri")]
-        public Uri Uri { get; set; }
-        /// <summary> Input Asset Delivery Mode. </summary>
-        [WirePath("mode")]
-        public MachineLearningInputDeliveryMode? Mode { get; set; }
+        public string Uri { get; set; }
     }
 }

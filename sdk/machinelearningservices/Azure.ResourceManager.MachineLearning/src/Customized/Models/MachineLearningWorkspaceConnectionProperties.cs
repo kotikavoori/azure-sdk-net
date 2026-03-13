@@ -8,11 +8,11 @@ using System.ComponentModel;
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary>
-    /// The MachineLearningWorkspaceConnectionProperties.
-    /// Please note <see cref="MachineLearningWorkspaceConnectionProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+    /// The WorkspaceConnectionPropertiesV2.
+    /// Please note <see cref="WorkspaceConnectionPropertiesV2"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
     /// The available derived classes include <see cref="MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/>, <see cref="MachineLearningNoneAuthTypeWorkspaceConnection"/>, <see cref="MachineLearningPatAuthTypeWorkspaceConnection"/>, <see cref="MachineLearningSasAuthTypeWorkspaceConnection"/> and <see cref="MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/>.
     /// </summary>
-    public abstract partial class MachineLearningWorkspaceConnectionProperties
+    public abstract partial class WorkspaceConnectionPropertiesV2
     {
         /// <summary> Value details of the workspace connection. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]

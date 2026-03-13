@@ -3,27 +3,19 @@
 
 #nullable disable
 
-using System.Collections.Generic;
 using System.ComponentModel;
-using Azure.Core;
-using Azure.ResourceManager.Models;
+using Azure.ResourceManager.MachineLearning.Models;
 
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> The parameters for updating a machine learning workspace. </summary>
-    public partial class MachineLearningWorkspacePatch
+    public partial class MachineLearningWorkspacePatch : WorkspacePatch
     {
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public MachineLearningPublicNetworkAccess? PublicNetworkAccess
+        public new MachineLearningPublicNetworkAccess? PublicNetworkAccess
         {
-            get
-            {
-                return PublicNetworkAccessType.ToString();
-            }
-            set
-            {
-                PublicNetworkAccessType = value.ToString();
-            }
+            get => base.PublicNetworkAccess?.ToString();
+            set => base.PublicNetworkAccess = value?.ToString();
         }
     }
 }

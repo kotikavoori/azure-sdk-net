@@ -1,3 +1,4 @@
+using Azure;
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
@@ -11,11 +12,11 @@ using Azure.ResourceManager.MachineLearning.Models;
 namespace Azure.ResourceManager.MachineLearning
 {
     /// <summary>
-    /// A class representing a collection of <see cref="MachineLearningJobResource" /> and their operations.
-    /// Each <see cref="MachineLearningJobResource" /> in the collection will belong to the same instance of <see cref="MachineLearningWorkspaceResource" />.
-    /// To get a <see cref="MachineLearningJobCollection" /> instance call the GetMachineLearningJobs method from an instance of <see cref="MachineLearningWorkspaceResource" />.
+    /// A class representing a collection of <see cref="JobBaseResource" /> and their operations.
+    /// Each <see cref="JobBaseResource" /> in the collection will belong to the same instance of <see cref="MachineLearningWorkspaceResource" />.
+    /// To get a <see cref="JobBaseCollection" /> instance call the GetMachineLearningJobs method from an instance of <see cref="MachineLearningWorkspaceResource" />.
     /// </summary>
-    public partial class MachineLearningJobCollection : ArmCollection, IEnumerable<MachineLearningJobResource>, IAsyncEnumerable<MachineLearningJobResource>
+    public partial class JobBaseCollection
     {
         /// <summary>
         /// Lists Jobs in the workspace.
@@ -35,9 +36,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="tag"> Jobs returned will have this tag key. </param>
         /// <param name="listViewType"> View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> An async collection of <see cref="MachineLearningJobResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> An async collection of <see cref="JobBaseResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual AsyncPageable<MachineLearningJobResource> GetAllAsync(string skip, string jobType, string tag, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual AsyncPageable<JobBaseResource> GetAllAsync(string skip, string jobType, string tag, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAllAsync(skip, jobType, tag, listViewType, null, cancellationToken);
 
         /// <summary>
@@ -58,9 +59,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="tag"> Jobs returned will have this tag key. </param>
         /// <param name="listViewType"> View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="MachineLearningJobResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> A collection of <see cref="JobBaseResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual Pageable<MachineLearningJobResource> GetAll(string skip, string jobType, string tag, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual Pageable<JobBaseResource> GetAll(string skip, string jobType, string tag, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAll(skip, jobType, tag, listViewType, null, cancellationToken);
     }
 }

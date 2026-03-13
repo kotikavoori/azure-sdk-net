@@ -1,3 +1,4 @@
+using Azure;
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
@@ -11,11 +12,11 @@ using Azure.ResourceManager.MachineLearning.Models;
 namespace Azure.ResourceManager.MachineLearning
 {
     /// <summary>
-    /// A class representing a collection of <see cref="MachineLearningComponentVersionResource" /> and their operations.
-    /// Each <see cref="MachineLearningComponentVersionResource" /> in the collection will belong to the same instance of <see cref="MachineLearningComponentContainerResource" />.
-    /// To get a <see cref="MachineLearningComponentVersionCollection" /> instance call the GetMachineLearningComponentVersions method from an instance of <see cref="MachineLearningComponentContainerResource" />.
+    /// A class representing a collection of <see cref="ComponentVersionResource" /> and their operations.
+    /// Each <see cref="ComponentVersionResource" /> in the collection will belong to the same instance of <see cref="ComponentContainerResource" />.
+    /// To get a <see cref="ComponentVersionCollection" /> instance call the GetMachineLearningComponentVersions method from an instance of <see cref="ComponentContainerResource" />.
     /// </summary>
-    public partial class MachineLearningComponentVersionCollection : ArmCollection, IEnumerable<MachineLearningComponentVersionResource>, IAsyncEnumerable<MachineLearningComponentVersionResource>
+    public partial class ComponentVersionCollection
     {
         /// <summary>
         /// List component versions.
@@ -34,9 +35,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="skip"> Continuation token for pagination. </param>
         /// <param name="listViewType"> View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> An async collection of <see cref="MachineLearningComponentVersionResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> An async collection of <see cref="ComponentVersionResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual AsyncPageable<MachineLearningComponentVersionResource> GetAllAsync(string orderBy, string skip, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual AsyncPageable<ComponentVersionResource> GetAllAsync(string orderBy, string skip, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAllAsync(orderBy, null, skip, listViewType, cancellationToken);
 
         /// <summary>
@@ -56,9 +57,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="skip"> Continuation token for pagination. </param>
         /// <param name="listViewType"> View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="MachineLearningComponentVersionResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> A collection of <see cref="ComponentVersionResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual Pageable<MachineLearningComponentVersionResource> GetAll(string orderBy, string skip, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual Pageable<ComponentVersionResource> GetAll(string orderBy, string skip, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAll(orderBy, null, skip, listViewType, cancellationToken);
     }
 }
