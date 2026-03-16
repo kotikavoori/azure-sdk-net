@@ -58,6 +58,7 @@ namespace Azure.ResourceManager.ApiManagement
     [ModelReaderWriterBuildable(typeof(ApiManagementPrivateEndpointConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(ApiManagementPrivateEndpointConnectionResource))]
     [ModelReaderWriterBuildable(typeof(ApiManagementPrivateLinkResourceData))]
+    [ModelReaderWriterBuildable(typeof(ApiManagementPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(ApiManagementPrivateLinkResourceProperties))]
     [ModelReaderWriterBuildable(typeof(ApiManagementPrivateLinkServiceConnectionState))]
     [ModelReaderWriterBuildable(typeof(ApiManagementServiceApplyNetworkConfigurationContent))]
