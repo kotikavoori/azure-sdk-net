@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ApiContractData item in Value)
+                foreach (ApiData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<ApiContractData> value = default;
+            IReadOnlyList<ApiData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<ApiContractData> array = new List<ApiContractData>();
+                    List<ApiData> array = new List<ApiData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApiContractData.DeserializeApiContractData(item, options));
+                        array.Add(ApiData.DeserializeApiData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new ApiListResult(value ?? new ChangeTrackingList<ApiContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new ApiListResult(value ?? new ChangeTrackingList<ApiData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

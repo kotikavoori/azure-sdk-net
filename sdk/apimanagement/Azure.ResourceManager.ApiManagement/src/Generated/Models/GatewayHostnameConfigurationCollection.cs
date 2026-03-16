@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="GatewayHostnameConfigurationCollection"/>. </summary>
         internal GatewayHostnameConfigurationCollection()
         {
-            Value = new ChangeTrackingList<GatewayHostnameConfigurationContractData>();
+            Value = new ChangeTrackingList<ApiManagementGatewayHostnameConfigurationData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GatewayHostnameConfigurationCollection"/>. </summary>
         /// <param name="value"> Page values. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GatewayHostnameConfigurationCollection(IReadOnlyList<GatewayHostnameConfigurationContractData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GatewayHostnameConfigurationCollection(IReadOnlyList<ApiManagementGatewayHostnameConfigurationData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Page values. </summary>
         [WirePath("value")]
-        public IReadOnlyList<GatewayHostnameConfigurationContractData> Value { get; }
+        public IReadOnlyList<ApiManagementGatewayHostnameConfigurationData> Value { get; }
 
         /// <summary> Next page link if any. </summary>
         [WirePath("nextLink")]

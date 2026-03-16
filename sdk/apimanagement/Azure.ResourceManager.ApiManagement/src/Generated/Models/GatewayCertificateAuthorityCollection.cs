@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="GatewayCertificateAuthorityCollection"/>. </summary>
         internal GatewayCertificateAuthorityCollection()
         {
-            Value = new ChangeTrackingList<GatewayCertificateAuthorityContractData>();
+            Value = new ChangeTrackingList<ApiManagementGatewayCertificateAuthorityData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GatewayCertificateAuthorityCollection"/>. </summary>
         /// <param name="value"> Page values. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GatewayCertificateAuthorityCollection(IReadOnlyList<GatewayCertificateAuthorityContractData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GatewayCertificateAuthorityCollection(IReadOnlyList<ApiManagementGatewayCertificateAuthorityData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Page values. </summary>
         [WirePath("value")]
-        public IReadOnlyList<GatewayCertificateAuthorityContractData> Value { get; }
+        public IReadOnlyList<ApiManagementGatewayCertificateAuthorityData> Value { get; }
 
         /// <summary> Next page link if any. </summary>
         [WirePath("nextLink")]

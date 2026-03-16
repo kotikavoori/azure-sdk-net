@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="productId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="productId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<WorkspaceProductResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string productId, ProductContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<WorkspaceProductResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string productId, ApiManagementProductData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(productId, nameof(productId));
             Argument.AssertNotNull(data, nameof(data));
@@ -95,9 +95,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceProductRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, ProductContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceProductRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, ApiManagementProductData.ToRequestContent(data), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceProductResource> operation = new ApiManagementArmOperation<WorkspaceProductResource>(Response.FromValue(new WorkspaceProductResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="productId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="productId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<WorkspaceProductResource> CreateOrUpdate(WaitUntil waitUntil, string productId, ProductContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<WorkspaceProductResource> CreateOrUpdate(WaitUntil waitUntil, string productId, ApiManagementProductData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(productId, nameof(productId));
             Argument.AssertNotNull(data, nameof(data));
@@ -151,9 +151,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceProductRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, ProductContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceProductRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, ApiManagementProductData.ToRequestContent(data), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceProductResource> operation = new ApiManagementArmOperation<WorkspaceProductResource>(Response.FromValue(new WorkspaceProductResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceProductRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -254,7 +254,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceProductRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProductContractData, WorkspaceProductResource>(new WorkspaceProductGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementProductData, WorkspaceProductResource>(new WorkspaceProductGetByServiceAsyncCollectionResultOfT(
                 _workspaceProductRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProductContractData, WorkspaceProductResource>(new WorkspaceProductGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementProductData, WorkspaceProductResource>(new WorkspaceProductGetByServiceCollectionResultOfT(
                 _workspaceProductRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -392,14 +392,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceProductRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ProductContractData> response = default;
+                Response<ApiManagementProductData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ProductContractData)null, result);
+                        response = Response.FromValue((ApiManagementProductData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -449,14 +449,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceProductRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ProductContractData> response = default;
+                Response<ApiManagementProductData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ProductContractData)null, result);
+                        response = Response.FromValue((ApiManagementProductData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -506,14 +506,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceProductRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ProductContractData> response = default;
+                Response<ApiManagementProductData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ProductContractData)null, result);
+                        response = Response.FromValue((ApiManagementProductData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -567,14 +567,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceProductRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, productId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ProductContractData> response = default;
+                Response<ApiManagementProductData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ProductContractData)null, result);
+                        response = Response.FromValue((ApiManagementProductData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

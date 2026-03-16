@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement
         NamedValueResource IOperationSource<NamedValueResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            NamedValueContractData data = NamedValueContractData.DeserializeNamedValueContractData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            ApiManagementNamedValueData data = ApiManagementNamedValueData.DeserializeApiManagementNamedValueData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new NamedValueResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement
         async ValueTask<NamedValueResource> IOperationSource<NamedValueResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            NamedValueContractData data = NamedValueContractData.DeserializeNamedValueContractData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            ApiManagementNamedValueData data = ApiManagementNamedValueData.DeserializeApiManagementNamedValueData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new NamedValueResource(_client, data);
         }
     }

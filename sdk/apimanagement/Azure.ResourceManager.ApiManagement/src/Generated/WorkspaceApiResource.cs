@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly WorkspaceApiRelease _workspaceApiReleaseRestClient;
         private readonly ClientDiagnostics _workspaceApiSchemaClientDiagnostics;
         private readonly WorkspaceApiSchema _workspaceApiSchemaRestClient;
-        private readonly ApiContractData _data;
+        private readonly ApiData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/workspaces/apis";
 
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="WorkspaceApiResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal WorkspaceApiResource(ArmClient client, ApiContractData data) : this(client, data.Id)
+        internal WorkspaceApiResource(ArmClient client, ApiData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual ApiContractData Data
+        public virtual ApiData Data
         {
             get
             {
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -254,7 +254,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, ApiUpdateContract.ToRequestContent(apiUpdateContract), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, ApiUpdateContract.ToRequestContent(apiUpdateContract), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

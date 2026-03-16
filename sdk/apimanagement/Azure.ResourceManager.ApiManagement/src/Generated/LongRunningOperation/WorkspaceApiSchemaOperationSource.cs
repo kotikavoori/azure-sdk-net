@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement
         WorkspaceApiSchemaResource IOperationSource<WorkspaceApiSchemaResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            SchemaContractData data = SchemaContractData.DeserializeSchemaContractData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            ApiSchemaData data = ApiSchemaData.DeserializeApiSchemaData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new WorkspaceApiSchemaResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement
         async ValueTask<WorkspaceApiSchemaResource> IOperationSource<WorkspaceApiSchemaResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            SchemaContractData data = SchemaContractData.DeserializeSchemaContractData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            ApiSchemaData data = ApiSchemaData.DeserializeApiSchemaData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new WorkspaceApiSchemaResource(_client, data);
         }
     }

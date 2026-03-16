@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.ApiManagement
     {
         private readonly ClientDiagnostics _certificateClientDiagnostics;
         private readonly Certificate _certificateRestClient;
-        private readonly CertificateContractData _data;
+        private readonly ApiManagementCertificateData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/certificates";
 
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="CertificateResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal CertificateResource(ArmClient client, CertificateContractData data) : this(client, data.Id)
+        internal CertificateResource(ArmClient client, ApiManagementCertificateData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual CertificateContractData Data
+        public virtual ApiManagementCertificateData Data
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -334,7 +334,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateRefreshSecretRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -382,7 +382,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateRefreshSecretRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, CertificateCreateOrUpdateContent.ToRequestContent(content), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<CertificateResource> operation = new ApiManagementArmOperation<CertificateResource>(Response.FromValue(new CertificateResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -493,7 +493,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, CertificateCreateOrUpdateContent.ToRequestContent(content), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<CertificateResource> operation = new ApiManagementArmOperation<CertificateResource>(Response.FromValue(new CertificateResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);

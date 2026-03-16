@@ -46,10 +46,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
         /// <param name="apiVersionSet"> Version set details. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
-        /// <returns> A new <see cref="ApiManagement.ApiContractData"/> instance for mocking. </returns>
-        public static ApiContractData ApiContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default)
+        /// <returns> A new <see cref="ApiManagement.ApiData"/> instance for mocking. </returns>
+        public static ApiData ApiData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default)
         {
-            return new ApiContractData(
+            return new ApiData(
                 id,
                 name,
                 resourceType,
@@ -442,10 +442,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="createdOn"> The time the API was released. The date conforms to the following format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
         /// <param name="updatedOn"> The time the API release was updated. </param>
         /// <param name="notes"> Release Notes. </param>
-        /// <returns> A new <see cref="ApiManagement.ApiReleaseContractData"/> instance for mocking. </returns>
-        public static ApiReleaseContractData ApiReleaseContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string apiId = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string notes = default)
+        /// <returns> A new <see cref="ApiManagement.ApiReleaseData"/> instance for mocking. </returns>
+        public static ApiReleaseData ApiReleaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string apiId = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string notes = default)
         {
-            return new ApiReleaseContractData(
+            return new ApiReleaseData(
                 id,
                 name,
                 resourceType,
@@ -466,10 +466,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="displayName"> Operation Name. </param>
         /// <param name="method"> A Valid HTTP Operation Method. Typical Http Methods like GET, PUT, POST but not limited by only them. </param>
         /// <param name="urlTemplate"> Relative URL template identifying the target resource for this operation. May include parameters. Example: /customers/{cid}/orders/{oid}/?date={date}. </param>
-        /// <returns> A new <see cref="ApiManagement.OperationContractData"/> instance for mocking. </returns>
-        public static OperationContractData OperationContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ParameterContract> templateParameters = default, string description = default, RequestContract request = default, IEnumerable<ResponseContract> responses = default, string policies = default, string displayName = default, string @method = default, string urlTemplate = default)
+        /// <returns> A new <see cref="ApiManagement.ApiOperationData"/> instance for mocking. </returns>
+        public static ApiOperationData ApiOperationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ParameterContract> templateParameters = default, string description = default, RequestContract request = default, IEnumerable<ResponseContract> responses = default, string policies = default, string displayName = default, string @method = default, string urlTemplate = default)
         {
-            return new OperationContractData(
+            return new ApiOperationData(
                 id,
                 name,
                 resourceType,
@@ -572,10 +572,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="value"> Contents of the Policy as defined by the format. </param>
         /// <param name="format"> Format of the policyContent. </param>
-        /// <returns> A new <see cref="ApiManagement.PolicyContractData"/> instance for mocking. </returns>
-        public static PolicyContractData PolicyContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, PolicyContentFormat? format = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementPolicyData"/> instance for mocking. </returns>
+        public static ApiManagementPolicyData ApiManagementPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, PolicyContentFormat? format = default)
         {
-            return new PolicyContractData(
+            return new ApiManagementPolicyData(
                 id,
                 name,
                 resourceType,
@@ -610,10 +610,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="value"> Json escaped string defining the document representing the Schema. Used for schemas other than Swagger/OpenAPI. </param>
         /// <param name="definitions"> Types definitions. Used for Swagger/OpenAPI v1 schemas only, null otherwise. </param>
         /// <param name="components"> Types definitions. Used for Swagger/OpenAPI v2/v3 schemas only, null otherwise. </param>
-        /// <returns> A new <see cref="ApiManagement.SchemaContractData"/> instance for mocking. </returns>
-        public static SchemaContractData SchemaContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentType = default, string provisioningState = default, string value = default, BinaryData definitions = default, BinaryData components = default)
+        /// <returns> A new <see cref="ApiManagement.ApiSchemaData"/> instance for mocking. </returns>
+        public static ApiSchemaData ApiSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string contentType = default, string provisioningState = default, string value = default, BinaryData definitions = default, BinaryData components = default)
         {
-            return new SchemaContractData(
+            return new ApiSchemaData(
                 id,
                 name,
                 resourceType,
@@ -637,10 +637,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="verbosity"> The verbosity level applied to traces emitted by trace policies. </param>
         /// <param name="operationNameFormat"> The format of the Operation Name for Application Insights telemetries. Default is Name. </param>
         /// <param name="metrics"> Emit custom metrics via emit-metric policy. Applicable only to Application Insights diagnostic settings. </param>
-        /// <returns> A new <see cref="ApiManagement.DiagnosticContractData"/> instance for mocking. </returns>
-        public static DiagnosticContractData DiagnosticContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AlwaysLog? alwaysLog = default, string loggerId = default, SamplingSettings sampling = default, PipelineDiagnosticSettings frontend = default, PipelineDiagnosticSettings backend = default, LargeLanguageModelDiagnosticSettings largeLanguageModel = default, bool? logClientIp = default, HttpCorrelationProtocol? httpCorrelationProtocol = default, TraceVerbosityLevel? verbosity = default, OperationNameFormat? operationNameFormat = default, bool? metrics = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementDiagnosticData"/> instance for mocking. </returns>
+        public static ApiManagementDiagnosticData ApiManagementDiagnosticData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AlwaysLog? alwaysLog = default, string loggerId = default, SamplingSettings sampling = default, PipelineDiagnosticSettings frontend = default, PipelineDiagnosticSettings backend = default, LargeLanguageModelDiagnosticSettings largeLanguageModel = default, bool? logClientIp = default, HttpCorrelationProtocol? httpCorrelationProtocol = default, TraceVerbosityLevel? verbosity = default, OperationNameFormat? operationNameFormat = default, bool? metrics = default)
         {
-            return new DiagnosticContractData(
+            return new ApiManagementDiagnosticData(
                 id,
                 name,
                 resourceType,
@@ -731,10 +731,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="title"> The issue title. </param>
         /// <param name="description"> Text describing the issue. </param>
         /// <param name="userId"> A resource identifier for the user created the issue. </param>
-        /// <returns> A new <see cref="ApiManagement.IssueContractData"/> instance for mocking. </returns>
-        public static IssueContractData IssueContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, State? state = default, string apiId = default, string title = default, string description = default, string userId = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementIssueData"/> instance for mocking. </returns>
+        public static ApiManagementIssueData ApiManagementIssueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? createdOn = default, State? state = default, string apiId = default, string title = default, string description = default, string userId = default)
         {
-            return new IssueContractData(
+            return new ApiManagementIssueData(
                 id,
                 name,
                 resourceType,
@@ -776,10 +776,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="versionHeaderName"> Name of HTTP header parameter that indicates the API Version if versioningScheme is set to `header`. </param>
         /// <param name="displayName"> Name of API Version Set. </param>
         /// <param name="versioningScheme"> An value that determines where the API Version identifier will be located in a HTTP request. </param>
-        /// <returns> A new <see cref="ApiManagement.ApiVersionSetContractData"/> instance for mocking. </returns>
-        public static ApiVersionSetContractData ApiVersionSetContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string versionQueryName = default, string versionHeaderName = default, string displayName = default, VersioningScheme? versioningScheme = default)
+        /// <returns> A new <see cref="ApiManagement.ApiVersionSetData"/> instance for mocking. </returns>
+        public static ApiVersionSetData ApiVersionSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string versionQueryName = default, string versionHeaderName = default, string displayName = default, VersioningScheme? versioningScheme = default)
         {
-            return new ApiVersionSetContractData(
+            return new ApiVersionSetData(
                 id,
                 name,
                 resourceType,
@@ -811,10 +811,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="circuitBreakerRules"> The rules for tripping the backend. </param>
         /// <param name="uri"> Runtime Url of the Backend. Required when backend type is 'Single'. </param>
         /// <param name="protocol"> Backend communication protocol. Required when backend type is 'Single'. </param>
-        /// <returns> A new <see cref="ApiManagement.BackendContractData"/> instance for mocking. </returns>
-        public static BackendContractData BackendContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, string resourceId = default, BackendCredentialsContract credentials = default, BackendProxyContract proxy = default, BackendTlsProperties tls = default, string azureRegion = default, BackendBaseParametersPool pool = default, BackendType? @type = default, BackendServiceFabricClusterProperties backendServiceFabricCluster = default, IEnumerable<CircuitBreakerRule> circuitBreakerRules = default, string uri = default, BackendProtocol? protocol = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementBackendData"/> instance for mocking. </returns>
+        public static ApiManagementBackendData ApiManagementBackendData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, string resourceId = default, BackendCredentialsContract credentials = default, BackendProxyContract proxy = default, BackendTlsProperties tls = default, string azureRegion = default, BackendBaseParametersPool pool = default, BackendType? @type = default, BackendServiceFabricClusterProperties backendServiceFabricCluster = default, IEnumerable<CircuitBreakerRule> circuitBreakerRules = default, string uri = default, BackendProtocol? protocol = default)
         {
-            return new BackendContractData(
+            return new ApiManagementBackendData(
                 id,
                 name,
                 resourceType,
@@ -949,10 +949,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="thumbprint"> Thumbprint of the certificate. </param>
         /// <param name="expireOn"> Expiration date of the certificate. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard. </param>
         /// <param name="keyVault"> KeyVault location details of the certificate. </param>
-        /// <returns> A new <see cref="ApiManagement.CertificateContractData"/> instance for mocking. </returns>
-        public static CertificateContractData CertificateContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string subject = default, string thumbprint = default, DateTimeOffset? expireOn = default, KeyVaultContractProperties keyVault = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementCertificateData"/> instance for mocking. </returns>
+        public static ApiManagementCertificateData ApiManagementCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string subject = default, string thumbprint = default, DateTimeOffset? expireOn = default, KeyVaultContractProperties keyVault = default)
         {
-            return new CertificateContractData(
+            return new ApiManagementCertificateData(
                 id,
                 name,
                 resourceType,
@@ -990,10 +990,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="builtIn"> true if the group is one of the three system groups (Administrators, Developers, or Guests); otherwise false. </param>
         /// <param name="type"> Group type. </param>
         /// <param name="externalId"> For external groups, this property contains the id of the group from the external identity provider, e.g. for Azure Active Directory `aad://&lt;tenant&gt;.onmicrosoft.com/groups/&lt;group object id&gt;`; otherwise the value is null. </param>
-        /// <returns> A new <see cref="ApiManagement.GroupContractData"/> instance for mocking. </returns>
-        public static GroupContractData GroupContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, bool? builtIn = default, ApiManagementGroupType? @type = default, string externalId = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementGroupData"/> instance for mocking. </returns>
+        public static ApiManagementGroupData ApiManagementGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string description = default, bool? builtIn = default, ApiManagementGroupType? @type = default, string externalId = default)
         {
-            return new GroupContractData(
+            return new ApiManagementGroupData(
                 id,
                 name,
                 resourceType,
@@ -1038,10 +1038,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// </param>
         /// <param name="isBuffered"> Whether records are buffered in the logger before publishing. Default is assumed to be true. </param>
         /// <param name="resourceId"> Azure Resource Id of a log target (either Azure Event Hub resource or Azure Application Insights resource). </param>
-        /// <returns> A new <see cref="ApiManagement.LoggerContractData"/> instance for mocking. </returns>
-        public static LoggerContractData LoggerContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoggerType? loggerType = default, string description = default, IDictionary<string, string> credentials = default, bool? isBuffered = default, string resourceId = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementLoggerData"/> instance for mocking. </returns>
+        public static ApiManagementLoggerData ApiManagementLoggerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoggerType? loggerType = default, string description = default, IDictionary<string, string> credentials = default, bool? isBuffered = default, string resourceId = default)
         {
-            return new LoggerContractData(
+            return new ApiManagementLoggerData(
                 id,
                 name,
                 resourceType,
@@ -1066,10 +1066,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="value"> Value of the NamedValue. Can contain policy expressions. It may not be empty or consist only of whitespace. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
         /// <param name="keyVault"> KeyVault location details of the namedValue. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
-        /// <returns> A new <see cref="ApiManagement.NamedValueContractData"/> instance for mocking. </returns>
-        public static NamedValueContractData NamedValueContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> tags = default, bool? secret = default, string displayName = default, string value = default, KeyVaultContractProperties keyVault = default, string provisioningState = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementNamedValueData"/> instance for mocking. </returns>
+        public static ApiManagementNamedValueData ApiManagementNamedValueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> tags = default, bool? secret = default, string displayName = default, string value = default, KeyVaultContractProperties keyVault = default, string provisioningState = default)
         {
-            return new NamedValueContractData(
+            return new ApiManagementNamedValueData(
                 id,
                 name,
                 resourceType,
@@ -1127,10 +1127,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="title"> Title of the Notification. </param>
         /// <param name="description"> Description of the Notification. </param>
         /// <param name="recipients"> Recipient Parameter values. </param>
-        /// <returns> A new <see cref="ApiManagement.NotificationContractData"/> instance for mocking. </returns>
-        public static NotificationContractData NotificationContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, RecipientsContractProperties recipients = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementNotificationData"/> instance for mocking. </returns>
+        public static ApiManagementNotificationData ApiManagementNotificationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string description = default, RecipientsContractProperties recipients = default)
         {
-            return new NotificationContractData(
+            return new ApiManagementNotificationData(
                 id,
                 name,
                 resourceType,
@@ -1270,10 +1270,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
         /// <param name="applicationEntra"> Specifies Microsoft Entra settings needed to authorize product API calls using client application with Microsoft Entra OAuth token. </param>
         /// <param name="displayName"> Product name. </param>
-        /// <returns> A new <see cref="ApiManagement.ProductContractData"/> instance for mocking. </returns>
-        public static ProductContractData ProductContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ApiManagementProductState? state = default, ProductApplicationContractEntra applicationEntra = default, string displayName = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementProductData"/> instance for mocking. </returns>
+        public static ApiManagementProductData ApiManagementProductData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ApiManagementProductState? state = default, ProductApplicationContractEntra applicationEntra = default, string displayName = default)
         {
-            return new ProductContractData(
+            return new ApiManagementProductData(
                 id,
                 name,
                 resourceType,
@@ -1414,10 +1414,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="value"> Json-encoded string for non json-based schema. </param>
         /// <param name="document"> Global Schema document object for json-based schema formats(e.g. json schema). </param>
         /// <param name="provisioningState"> The provisioning state. </param>
-        /// <returns> A new <see cref="ApiManagement.GlobalSchemaContractData"/> instance for mocking. </returns>
-        public static GlobalSchemaContractData GlobalSchemaContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SchemaType? schemaType = default, string description = default, BinaryData value = default, BinaryData document = default, string provisioningState = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementGlobalSchemaData"/> instance for mocking. </returns>
+        public static ApiManagementGlobalSchemaData ApiManagementGlobalSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiSchemaType? schemaType = default, string description = default, BinaryData value = default, BinaryData document = default, string provisioningState = default)
         {
-            return new GlobalSchemaContractData(
+            return new ApiManagementGlobalSchemaData(
                 id,
                 name,
                 resourceType,
@@ -1449,10 +1449,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="secondaryKey"> Subscription secondary key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
         /// <param name="stateComment"> Optional subscription comment added by an administrator when the state is changed to the 'rejected'. </param>
         /// <param name="allowTracing"> Determines whether tracing is enabled. </param>
-        /// <returns> A new <see cref="ApiManagement.SubscriptionContractData"/> instance for mocking. </returns>
-        public static SubscriptionContractData SubscriptionContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ownerId = default, string scope = default, string displayName = default, SubscriptionState? state = default, DateTimeOffset? createdOn = default, DateTimeOffset? startOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? endOn = default, DateTimeOffset? notificationOn = default, string primaryKey = default, string secondaryKey = default, string stateComment = default, bool? allowTracing = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementSubscriptionData"/> instance for mocking. </returns>
+        public static ApiManagementSubscriptionData ApiManagementSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string ownerId = default, string scope = default, string displayName = default, SubscriptionState? state = default, DateTimeOffset? createdOn = default, DateTimeOffset? startOn = default, DateTimeOffset? expireOn = default, DateTimeOffset? endOn = default, DateTimeOffset? notificationOn = default, string primaryKey = default, string secondaryKey = default, string stateComment = default, bool? allowTracing = default)
         {
-            return new SubscriptionContractData(
+            return new ApiManagementSubscriptionData(
                 id,
                 name,
                 resourceType,
@@ -2538,10 +2538,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="text"> Comment text. </param>
         /// <param name="createdOn"> Date and time when the comment was created. </param>
         /// <param name="userId"> A resource identifier for the user who left the comment. </param>
-        /// <returns> A new <see cref="ApiManagement.IssueCommentContractData"/> instance for mocking. </returns>
-        public static IssueCommentContractData IssueCommentContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string text = default, DateTimeOffset? createdOn = default, string userId = default)
+        /// <returns> A new <see cref="ApiManagement.ApiIssueCommentData"/> instance for mocking. </returns>
+        public static ApiIssueCommentData ApiIssueCommentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string text = default, DateTimeOffset? createdOn = default, string userId = default)
         {
-            return new IssueCommentContractData(
+            return new ApiIssueCommentData(
                 id,
                 name,
                 resourceType,
@@ -2557,10 +2557,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="title"> Filename by which the binary data will be saved. </param>
         /// <param name="contentFormat"> Either 'link' if content is provided via an HTTP link or the MIME type of the Base64-encoded binary data provided in the 'content' property. </param>
         /// <param name="content"> An HTTP link or Base64-encoded binary data. </param>
-        /// <returns> A new <see cref="ApiManagement.IssueAttachmentContractData"/> instance for mocking. </returns>
-        public static IssueAttachmentContractData IssueAttachmentContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string contentFormat = default, string content = default)
+        /// <returns> A new <see cref="ApiManagement.ApiIssueAttachmentData"/> instance for mocking. </returns>
+        public static ApiIssueAttachmentData ApiIssueAttachmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string title = default, string contentFormat = default, string content = default)
         {
-            return new IssueAttachmentContractData(
+            return new ApiIssueAttachmentData(
                 id,
                 name,
                 resourceType,
@@ -2578,10 +2578,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="externalDocsDescription"> Description of the external resources describing the tag. </param>
         /// <param name="tagId"> Identifier of the tag in the form of /tags/{tagId}. </param>
         /// <param name="displayName"> Tag name. </param>
-        /// <returns> A new <see cref="ApiManagement.TagDescriptionContractData"/> instance for mocking. </returns>
-        public static TagDescriptionContractData TagDescriptionContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string externalDocsUri = default, string externalDocsDescription = default, string tagId = default, string displayName = default)
+        /// <returns> A new <see cref="ApiManagement.ApiTagDescriptionData"/> instance for mocking. </returns>
+        public static ApiTagDescriptionData ApiTagDescriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string externalDocsUri = default, string externalDocsDescription = default, string tagId = default, string displayName = default)
         {
-            return new TagDescriptionContractData(
+            return new ApiTagDescriptionData(
                 id,
                 name,
                 resourceType,
@@ -2732,10 +2732,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="grantTypes"> Form of an authorization grant, which the client uses to request the access token. </param>
         /// <param name="clientId"> Client or app id registered with this authorization server. </param>
         /// <param name="clientSecret"> Client or app secret registered with this authorization server. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
-        /// <returns> A new <see cref="ApiManagement.AuthorizationServerContractData"/> instance for mocking. </returns>
-        public static AuthorizationServerContractData AuthorizationServerContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<AuthorizationMethod> authorizationMethods = default, IEnumerable<ClientAuthenticationMethod> clientAuthenticationMethod = default, IEnumerable<TokenBodyParameterContract> tokenBodyParameters = default, string tokenEndpoint = default, bool? supportState = default, string defaultScope = default, IEnumerable<BearerTokenSendingMethod> bearerTokenSendingMethods = default, string resourceOwnerUsername = default, string resourceOwnerPassword = default, string displayName = default, bool? useInTestConsole = default, bool? useInApiDocumentation = default, string clientRegistrationEndpoint = default, string authorizationEndpoint = default, IEnumerable<GrantType> grantTypes = default, string clientId = default, string clientSecret = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementAuthorizationServerData"/> instance for mocking. </returns>
+        public static ApiManagementAuthorizationServerData ApiManagementAuthorizationServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<AuthorizationMethod> authorizationMethods = default, IEnumerable<ClientAuthenticationMethod> clientAuthenticationMethod = default, IEnumerable<TokenBodyParameterContract> tokenBodyParameters = default, string tokenEndpoint = default, bool? supportState = default, string defaultScope = default, IEnumerable<BearerTokenSendingMethod> bearerTokenSendingMethods = default, string resourceOwnerUsername = default, string resourceOwnerPassword = default, string displayName = default, bool? useInTestConsole = default, bool? useInApiDocumentation = default, string clientRegistrationEndpoint = default, string authorizationEndpoint = default, IEnumerable<GrantType> grantTypes = default, string clientId = default, string clientSecret = default)
         {
-            return new AuthorizationServerContractData(
+            return new ApiManagementAuthorizationServerData(
                 id,
                 name,
                 resourceType,
@@ -2785,10 +2785,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="grantTypes"> Form of an authorization grant, which the client uses to request the access token. </param>
         /// <param name="clientId"> Client or app id registered with this authorization server. </param>
         /// <param name="clientSecret"> Client or app secret registered with this authorization server. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
-        /// <returns> A new <see cref="Models.AuthorizationServerContractPatch"/> instance for mocking. </returns>
-        public static AuthorizationServerContractPatch AuthorizationServerContractPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<AuthorizationMethod> authorizationMethods = default, IEnumerable<ClientAuthenticationMethod> clientAuthenticationMethod = default, IEnumerable<TokenBodyParameterContract> tokenBodyParameters = default, string tokenEndpoint = default, bool? supportState = default, string defaultScope = default, IEnumerable<BearerTokenSendingMethod> bearerTokenSendingMethods = default, string resourceOwnerUsername = default, string resourceOwnerPassword = default, string displayName = default, bool? useInTestConsole = default, bool? useInApiDocumentation = default, string clientRegistrationEndpoint = default, string authorizationEndpoint = default, IEnumerable<GrantType> grantTypes = default, string clientId = default, string clientSecret = default)
+        /// <returns> A new <see cref="Models.ApiManagementAuthorizationServerPatch"/> instance for mocking. </returns>
+        public static ApiManagementAuthorizationServerPatch ApiManagementAuthorizationServerPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, IEnumerable<AuthorizationMethod> authorizationMethods = default, IEnumerable<ClientAuthenticationMethod> clientAuthenticationMethod = default, IEnumerable<TokenBodyParameterContract> tokenBodyParameters = default, string tokenEndpoint = default, bool? supportState = default, string defaultScope = default, IEnumerable<BearerTokenSendingMethod> bearerTokenSendingMethods = default, string resourceOwnerUsername = default, string resourceOwnerPassword = default, string displayName = default, bool? useInTestConsole = default, bool? useInApiDocumentation = default, string clientRegistrationEndpoint = default, string authorizationEndpoint = default, IEnumerable<GrantType> grantTypes = default, string clientId = default, string clientSecret = default)
         {
-            return new AuthorizationServerContractPatch(
+            return new ApiManagementAuthorizationServerPatch(
                 id,
                 name,
                 resourceType,
@@ -2851,10 +2851,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="connectionString"> Runtime connection string to cache. </param>
         /// <param name="useFromLocation"> Location identifier to use cache from (should be either 'default' or valid Azure region identifier). </param>
         /// <param name="resourceId"> Original uri of entity in external system cache points to. </param>
-        /// <returns> A new <see cref="ApiManagement.CacheContractData"/> instance for mocking. </returns>
-        public static CacheContractData CacheContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string connectionString = default, string useFromLocation = default, string resourceId = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementCacheData"/> instance for mocking. </returns>
+        public static ApiManagementCacheData ApiManagementCacheData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string connectionString = default, string useFromLocation = default, string resourceId = default)
         {
-            return new CacheContractData(
+            return new ApiManagementCacheData(
                 id,
                 name,
                 resourceType,
@@ -2918,10 +2918,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="scheduledPurgeOn"> UTC Date and Time when the service will be automatically purged. The date conforms to the following format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
         /// <param name="deletedOn"> UTC Timestamp when the service was soft-deleted. The date conforms to the following format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
         /// <param name="location"> API Management Service Master Location. </param>
-        /// <returns> A new <see cref="ApiManagement.DeletedServiceContractData"/> instance for mocking. </returns>
-        public static DeletedServiceContractData DeletedServiceContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serviceId = default, DateTimeOffset? scheduledPurgeOn = default, DateTimeOffset? deletedOn = default, string location = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementDeletedServiceData"/> instance for mocking. </returns>
+        public static ApiManagementDeletedServiceData ApiManagementDeletedServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serviceId = default, DateTimeOffset? scheduledPurgeOn = default, DateTimeOffset? deletedOn = default, string location = default)
         {
-            return new DeletedServiceContractData(
+            return new ApiManagementDeletedServiceData(
                 id,
                 name,
                 resourceType,
@@ -2959,10 +2959,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="description"> Description of the Email Template. </param>
         /// <param name="isDefault"> Whether the template is the default template provided by API Management or has been edited. </param>
         /// <param name="parameters"> Email Template Parameter values. </param>
-        /// <returns> A new <see cref="ApiManagement.EmailTemplateContractData"/> instance for mocking. </returns>
-        public static EmailTemplateContractData EmailTemplateContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string subject = default, string body = default, string title = default, string description = default, bool? isDefault = default, IEnumerable<EmailTemplateParametersContractProperties> parameters = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementEmailTemplateData"/> instance for mocking. </returns>
+        public static ApiManagementEmailTemplateData ApiManagementEmailTemplateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string subject = default, string body = default, string title = default, string description = default, bool? isDefault = default, IEnumerable<EmailTemplateParametersContractProperties> parameters = default)
         {
-            return new EmailTemplateContractData(
+            return new ApiManagementEmailTemplateData(
                 id,
                 name,
                 resourceType,
@@ -3050,10 +3050,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="locationData"> Gateway location. </param>
         /// <param name="description"> Gateway description. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="ApiManagement.GatewayContractData"/> instance for mocking. </returns>
-        public static GatewayContractData GatewayContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceLocationDataContract locationData = default, string description = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="ApiManagement.ApiGatewayData"/> instance for mocking. </returns>
+        public static ApiGatewayData ApiGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceLocationDataContract locationData = default, string description = default, ManagedServiceIdentity identity = default)
         {
-            return new GatewayContractData(
+            return new ApiGatewayData(
                 id,
                 name,
                 resourceType,
@@ -3144,10 +3144,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="tls10Enabled"> Specifies if TLS 1.0 is supported. </param>
         /// <param name="tls11Enabled"> Specifies if TLS 1.1 is supported. </param>
         /// <param name="http2Enabled"> Specifies if HTTP/2.0 is supported. </param>
-        /// <returns> A new <see cref="ApiManagement.GatewayHostnameConfigurationContractData"/> instance for mocking. </returns>
-        public static GatewayHostnameConfigurationContractData GatewayHostnameConfigurationContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string hostname = default, string certificateId = default, bool? negotiateClientCertificate = default, bool? tls10Enabled = default, bool? tls11Enabled = default, bool? http2Enabled = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementGatewayHostnameConfigurationData"/> instance for mocking. </returns>
+        public static ApiManagementGatewayHostnameConfigurationData ApiManagementGatewayHostnameConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string hostname = default, string certificateId = default, bool? negotiateClientCertificate = default, bool? tls10Enabled = default, bool? tls11Enabled = default, bool? http2Enabled = default)
         {
-            return new GatewayHostnameConfigurationContractData(
+            return new ApiManagementGatewayHostnameConfigurationData(
                 id,
                 name,
                 resourceType,
@@ -3168,10 +3168,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="isTrusted"> Determines whether certificate authority is trusted. </param>
-        /// <returns> A new <see cref="ApiManagement.GatewayCertificateAuthorityContractData"/> instance for mocking. </returns>
-        public static GatewayCertificateAuthorityContractData GatewayCertificateAuthorityContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isTrusted = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementGatewayCertificateAuthorityData"/> instance for mocking. </returns>
+        public static ApiManagementGatewayCertificateAuthorityData ApiManagementGatewayCertificateAuthorityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? isTrusted = default)
         {
-            return new GatewayCertificateAuthorityContractData(
+            return new ApiManagementGatewayCertificateAuthorityData(
                 id,
                 name,
                 resourceType,
@@ -3192,10 +3192,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="email"> Email address. </param>
         /// <param name="registrationOn"> Date of user registration. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard. </param>
         /// <param name="groups"> Collection of groups user is part of. </param>
-        /// <returns> A new <see cref="ApiManagement.UserContractData"/> instance for mocking. </returns>
-        public static UserContractData UserContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiManagementUserState? state = default, string note = default, IEnumerable<UserIdentityContract> identities = default, string firstName = default, string lastName = default, string email = default, DateTimeOffset? registrationOn = default, IEnumerable<GroupContractProperties> groups = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementUserData"/> instance for mocking. </returns>
+        public static ApiManagementUserData ApiManagementUserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApiManagementUserState? state = default, string note = default, IEnumerable<UserIdentityContract> identities = default, string firstName = default, string lastName = default, string email = default, DateTimeOffset? registrationOn = default, IEnumerable<GroupContractProperties> groups = default)
         {
-            return new UserContractData(
+            return new ApiManagementUserData(
                 id,
                 name,
                 resourceType,
@@ -3229,10 +3229,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="clientId"> Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. </param>
         /// <param name="clientSecret"> Client secret of the Application in external Identity Provider, used to authenticate login request. For example, it is App Secret for Facebook login, API Key for Google login, Public Key for Microsoft. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
         /// <param name="certificateId"> Certificate full resource ID used in external Identity Provider. </param>
-        /// <returns> A new <see cref="ApiManagement.IdentityProviderContractData"/> instance for mocking. </returns>
-        public static IdentityProviderContractData IdentityProviderContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IdentityProviderType? @type = default, string signinTenant = default, IEnumerable<string> allowedTenants = default, string authority = default, string signupPolicyName = default, string signinPolicyName = default, string profileEditingPolicyName = default, string passwordResetPolicyName = default, string clientLibrary = default, string clientId = default, string clientSecret = default, ResourceIdentifier certificateId = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementIdentityProviderData"/> instance for mocking. </returns>
+        public static ApiManagementIdentityProviderData ApiManagementIdentityProviderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IdentityProviderType? @type = default, string signinTenant = default, IEnumerable<string> allowedTenants = default, string authority = default, string signupPolicyName = default, string signinPolicyName = default, string profileEditingPolicyName = default, string passwordResetPolicyName = default, string clientLibrary = default, string clientId = default, string clientSecret = default, ResourceIdentifier certificateId = default)
         {
-            return new IdentityProviderContractData(
+            return new ApiManagementIdentityProviderData(
                 id,
                 name,
                 resourceType,
@@ -3497,10 +3497,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="createdOn"> Portal's revision creation date and time. </param>
         /// <param name="updatedOn"> Last updated date and time. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
-        /// <returns> A new <see cref="ApiManagement.PortalRevisionContractData"/> instance for mocking. </returns>
-        public static PortalRevisionContractData PortalRevisionContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string statusDetails = default, PortalRevisionStatus? status = default, bool? isCurrent = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string provisioningState = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementPortalRevisionData"/> instance for mocking. </returns>
+        public static ApiManagementPortalRevisionData ApiManagementPortalRevisionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string statusDetails = default, PortalRevisionStatus? status = default, bool? isCurrent = default, DateTimeOffset? createdOn = default, DateTimeOffset? updatedOn = default, string provisioningState = default)
         {
-            return new PortalRevisionContractData(
+            return new ApiManagementPortalRevisionData(
                 id,
                 name,
                 resourceType,
@@ -3560,10 +3560,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="settings"> Tenant settings. </param>
-        /// <returns> A new <see cref="ApiManagement.TenantSettingsContractData"/> instance for mocking. </returns>
-        public static TenantSettingsContractData TenantSettingsContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> settings = default)
+        /// <returns> A new <see cref="ApiManagement.ApiManagementTenantSettingData"/> instance for mocking. </returns>
+        public static ApiManagementTenantSettingData ApiManagementTenantSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> settings = default)
         {
-            return new TenantSettingsContractData(
+            return new ApiManagementTenantSettingData(
                 id,
                 name,
                 resourceType,
@@ -3579,10 +3579,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="accessInfoType"> Access Information type ('access' or 'gitAccess'). </param>
         /// <param name="principalId"> Principal (User) Identifier. </param>
         /// <param name="enabled"> Determines whether direct access is enabled. </param>
-        /// <returns> A new <see cref="ApiManagement.AccessInformationContractData"/> instance for mocking. </returns>
-        public static AccessInformationContractData AccessInformationContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string accessInfoType = default, string principalId = default, bool? enabled = default)
+        /// <returns> A new <see cref="ApiManagement.TenantAccessInfoData"/> instance for mocking. </returns>
+        public static TenantAccessInfoData TenantAccessInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string accessInfoType = default, string principalId = default, bool? enabled = default)
         {
-            return new AccessInformationContractData(
+            return new TenantAccessInfoData(
                 id,
                 name,
                 resourceType,
@@ -3834,6 +3834,46 @@ namespace Azure.ResourceManager.ApiManagement.Models
             return new ApiManagementSkuRestrictionInfo(locations.ToList(), zones.ToList(), additionalBinaryDataProperties: null);
         }
 
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
+        /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
+        /// <param name="subscriptionKeyParameterNames"> Protocols over which API is made available. </param>
+        /// <param name="apiType"> Type of API. </param>
+        /// <param name="apiRevision"> Describes the revision of the API. If no value is provided, default revision 1 is created. </param>
+        /// <param name="apiVersion"> Indicates the version identifier of the API if the API is versioned. </param>
+        /// <param name="isCurrent"> Indicates if API revision is current api revision. </param>
+        /// <param name="isOnline"> Indicates if API revision is accessible via the gateway. </param>
+        /// <param name="apiRevisionDescription"> Description of the API Revision. </param>
+        /// <param name="apiVersionDescription"> Description of the API Version. </param>
+        /// <param name="apiVersionSetId"> A resource identifier for the related ApiVersionSet. </param>
+        /// <param name="isSubscriptionRequired"> Specifies whether an API or Product subscription is required for accessing the API. </param>
+        /// <param name="termsOfServiceUri"> A URL to the Terms of Service for the API. MUST be in the format of a URL. </param>
+        /// <param name="contact"> Contact information for the API. </param>
+        /// <param name="license"> License information for the API. </param>
+        /// <param name="sourceApiId"> API identifier of the source API. </param>
+        /// <param name="displayName"> API name. Must be 1 to 300 characters long. </param>
+        /// <param name="serviceUri"> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </param>
+        /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
+        /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
+        /// <param name="apiVersionSet"> Version set details. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiData ApiData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, ResourceIdentifier apiVersionSetId, bool? isSubscriptionRequired, Uri termsOfServiceUri, ApiContactInformation contact, ApiLicenseInformation license, ResourceIdentifier sourceApiId, string displayName, Uri serviceUri, string path, IEnumerable<ApiOperationInvokableProtocol> protocols, ApiVersionSetContractDetails apiVersionSet)
+        {
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
+
+            return new ApiData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.ApiEntityBaseContract"/>. </summary>
         /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
         /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
@@ -3912,6 +3952,80 @@ namespace Azure.ResourceManager.ApiManagement.Models
             protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
 
             return new ApiCreateOrUpdateContent(default, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiGatewayData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="tags"> The tags. </param>
+        /// <param name="location"> The location. </param>
+        /// <param name="sku"> SKU properties of the API Management gateway. </param>
+        /// <param name="etag"> ETag of the resource. </param>
+        /// <param name="provisioningState"> The current provisioning state of the API Management gateway which can be one of the following: Created/Activating/Succeeded/Updating/Failed/Stopped/Terminating/TerminationFailed/Deleted. </param>
+        /// <param name="targetProvisioningState"> The provisioning state of the API Management gateway, which is targeted by the long running operation started on the gateway. </param>
+        /// <param name="createdAtUtc"> Creation UTC date of the API Management gateway.The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard. </param>
+        /// <param name="frontendDefaultHostname"> Information regarding how the gateway should be exposed. </param>
+        /// <param name="subnetId"> Information regarding how the gateway should integrate with backend systems. </param>
+        /// <param name="configurationApiHostname"> Information regarding the Configuration API of the API Management gateway. This is only applicable for API gateway with Standard SKU. </param>
+        /// <param name="virtualNetworkType"> The type of VPN in which API Management gateway needs to be configured in. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiGatewayData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiGatewayData ApiGatewayData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ApiManagementGatewaySkuProperties sku, ETag? etag, string provisioningState, string targetProvisioningState, DateTimeOffset? createdAtUtc, string frontendDefaultHostname, ResourceIdentifier subnetId, string configurationApiHostname, VirtualNetworkType? virtualNetworkType)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ApiGatewayData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default,
+                default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
+        /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
+        /// <param name="subscriptionKeyParameterNames"> Protocols over which API is made available. </param>
+        /// <param name="apiType"> Type of API. </param>
+        /// <param name="apiRevision"> Describes the revision of the API. If no value is provided, default revision 1 is created. </param>
+        /// <param name="apiVersion"> Indicates the version identifier of the API if the API is versioned. </param>
+        /// <param name="isCurrent"> Indicates if API revision is current api revision. </param>
+        /// <param name="isOnline"> Indicates if API revision is accessible via the gateway. </param>
+        /// <param name="apiRevisionDescription"> Description of the API Revision. </param>
+        /// <param name="apiVersionDescription"> Description of the API Version. </param>
+        /// <param name="apiVersionSetId"> A resource identifier for the related ApiVersionSet. </param>
+        /// <param name="isSubscriptionRequired"> Specifies whether an API or Product subscription is required for accessing the API. </param>
+        /// <param name="termsOfServiceLink"> A URL to the Terms of Service for the API. MUST be in the format of a URL. </param>
+        /// <param name="contact"> Contact information for the API. </param>
+        /// <param name="license"> License information for the API. </param>
+        /// <param name="sourceApiId"> API identifier of the source API. </param>
+        /// <param name="displayName"> API name. Must be 1 to 300 characters long. </param>
+        /// <param name="serviceLink"> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </param>
+        /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
+        /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
+        /// <param name="apiVersionSet"> Version set details. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiData ApiData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, ResourceIdentifier apiVersionSetId, bool? isSubscriptionRequired, string termsOfServiceLink, ApiContactInformation contact, ApiLicenseInformation license, ResourceIdentifier sourceApiId, string displayName, string serviceLink, string path, IEnumerable<ApiOperationInvokableProtocol> protocols, ApiVersionSetContractDetails apiVersionSet, string provisioningState)
+        {
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
+
+            return new ApiData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ApiEntityBaseContract"/>. </summary>
@@ -3997,6 +4111,31 @@ namespace Azure.ResourceManager.ApiManagement.Models
             return new ApiCreateOrUpdateContent(default, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementProductData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Product description. May include HTML formatting tags. </param>
+        /// <param name="terms"> Product terms of use. Developers trying to subscribe to the product will be presented and required to accept these terms before they can complete the subscription process. </param>
+        /// <param name="isSubscriptionRequired"> Whether a product subscription is required for accessing APIs included in this product. If true, the product is referred to as "protected" and a valid subscription key is required for a request to an API included in the product to succeed. If false, the product is referred to as "open" and requests to an API included in the product can be made without a subscription key. If property is omitted when creating a new product it's value is assumed to be true. </param>
+        /// <param name="isApprovalRequired"> whether subscription approval is required. If false, new subscriptions will be approved automatically enabling developers to call the product’s APIs immediately after subscribing. If true, administrators must manually approve the subscription before the developer can any of the product’s APIs. Can be present only if subscriptionRequired property is present and has a value of false. </param>
+        /// <param name="subscriptionsLimit"> Whether the number of subscriptions a user can have to this product at the same time. Set to null or omit to allow unlimited per user subscriptions. Can be present only if subscriptionRequired property is present and has a value of false. </param>
+        /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
+        /// <param name="displayName"> Product name. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementProductData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementProductData ApiManagementProductData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string terms, bool? isSubscriptionRequired, bool? isApprovalRequired, int? subscriptionsLimit, ApiManagementProductState? state, string displayName)
+        {
+            return new ApiManagementProductData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.ProductEntityBaseProperties"/>. </summary>
         /// <param name="description"> Product description. May include HTML formatting tags. </param>
         /// <param name="terms"> Product terms of use. Developers trying to subscribe to the product will be presented and required to accept these terms before they can complete the subscription process. </param>
@@ -4020,32 +4159,82 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Initializes a new instance of <see cref="ApiManagement.DiagnosticContractData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementBackendData"/>. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>
         /// <param name="resourceType"> The resourceType. </param>
         /// <param name="systemData"> The systemData. </param>
-        /// <param name="alwaysLog"> Specifies for what type of messages sampling settings should not apply. </param>
-        /// <param name="loggerId"> Resource Id of a target logger. </param>
-        /// <param name="sampling"> Sampling settings for Diagnostic. </param>
-        /// <param name="frontend"> Diagnostic settings for incoming/outgoing HTTP messages to the Gateway. </param>
-        /// <param name="backend"> Diagnostic settings for incoming/outgoing HTTP messages to the Backend. </param>
-        /// <param name="isLogClientIPEnabled"> Log the ClientIP. Default is false. </param>
-        /// <param name="httpCorrelationProtocol"> Sets correlation protocol to use for Application Insights diagnostics. </param>
-        /// <param name="verbosity"> The verbosity level applied to traces emitted by trace policies. </param>
-        /// <param name="operationNameFormat"> The format of the Operation Name for Application Insights telemetries. Default is Name. </param>
-        /// <param name="metrics"> Emit custom metrics via emit-metric policy. Applicable only to Application Insights diagnostic settings. </param>
-        /// <returns> A new <see cref="ApiManagement.DiagnosticContractData"/> instance for mocking. </returns>
+        /// <param name="title"> Backend Title. </param>
+        /// <param name="description"> Backend Description. </param>
+        /// <param name="resourceUri"> Management Uri of the Resource in External System. This URL can be the Arm Resource Id of Logic Apps, Function Apps or API Apps. </param>
+        /// <param name="backendServiceFabricCluster"> Backend Properties contract. </param>
+        /// <param name="credentials"> Backend Credentials Contract Properties. </param>
+        /// <param name="proxy"> Backend gateway Contract Properties. </param>
+        /// <param name="tls"> Backend TLS Properties. </param>
+        /// <param name="circuitBreakerRules"> Backend Circuit Breaker Configuration. </param>
+        /// <param name="poolServices"></param>
+        /// <param name="typePropertiesType"> Type of the backend. A backend can be either Single or Pool. </param>
+        /// <param name="uri"> Runtime Url of the Backend. </param>
+        /// <param name="protocol"> Backend communication protocol. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementBackendData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DiagnosticContractData DiagnosticContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AlwaysLog? alwaysLog, string loggerId, SamplingSettings sampling, PipelineDiagnosticSettings frontend, PipelineDiagnosticSettings backend, bool? isLogClientIPEnabled, HttpCorrelationProtocol? httpCorrelationProtocol, TraceVerbosityLevel? verbosity, OperationNameFormat? operationNameFormat, bool? metrics)
+        public static ApiManagementBackendData ApiManagementBackendData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string title, string description, Uri resourceUri, BackendServiceFabricClusterProperties backendServiceFabricCluster, BackendCredentialsContract credentials, BackendProxyContract proxy, BackendTlsProperties tls, IEnumerable<CircuitBreakerRule> circuitBreakerRules, IEnumerable<BackendPoolItem> poolServices, BackendType? typePropertiesType, Uri uri, BackendProtocol? protocol)
         {
-            return new DiagnosticContractData(
+            circuitBreakerRules ??= new ChangeTrackingList<CircuitBreakerRule>();
+            poolServices ??= new ChangeTrackingList<BackendPoolItem>();
+
+            return new ApiManagementBackendData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 additionalBinaryDataProperties: null,
                 default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementCacheData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Cache description. </param>
+        /// <param name="connectionString"> Runtime connection string to cache. </param>
+        /// <param name="useFromLocation"> Location identifier to use cache from (should be either 'default' or valid Azure region identifier). </param>
+        /// <param name="resourceUri"> Original uri of entity in external system cache points to. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementCacheData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementCacheData ApiManagementCacheData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string connectionString, string useFromLocation, Uri resourceUri)
+        {
+            return new ApiManagementCacheData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementDeletedServiceData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="location"> API Management Service Master Location. </param>
+        /// <param name="serviceId"> Fully-qualified API Management Service Resource ID. </param>
+        /// <param name="scheduledPurgeOn"> UTC Date and Time when the service will be automatically purged. The date conforms to the following format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
+        /// <param name="deletedOn"> UTC Timestamp when the service was soft-deleted. The date conforms to the following format: yyyy-MM-ddTHH:mm:ssZ as specified by the ISO 8601 standard. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementDeletedServiceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementDeletedServiceData ApiManagementDeletedServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AzureLocation? location, ResourceIdentifier serviceId, DateTimeOffset? scheduledPurgeOn, DateTimeOffset? deletedOn)
+        {
+            return new ApiManagementDeletedServiceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default,
+                location);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.VirtualNetworkConfiguration"/>. </summary>
@@ -4112,6 +4301,37 @@ namespace Azure.ResourceManager.ApiManagement.Models
             groupIds ??= new ChangeTrackingList<string>();
 
             return new RemotePrivateEndpointConnectionWrapper(id, name, default, default, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementIdentityProviderData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="identityProviderType"> Identity Provider Type identifier. </param>
+        /// <param name="signInTenant"> The TenantId to use instead of Common when logging into Active Directory. </param>
+        /// <param name="allowedTenants"> List of Allowed Tenants when configuring Azure Active Directory login. </param>
+        /// <param name="authority"> OpenID Connect discovery endpoint hostname for AAD or AAD B2C. </param>
+        /// <param name="signUpPolicyName"> Signup Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="signInPolicyName"> Signin Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="profileEditingPolicyName"> Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="passwordResetPolicyName"> Password Reset Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="clientLibrary"> The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. </param>
+        /// <param name="clientId"> Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. </param>
+        /// <param name="clientSecret"> Client secret of the Application in external Identity Provider, used to authenticate login request. For example, it is App Secret for Facebook login, API Key for Google login, Public Key for Microsoft. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementIdentityProviderData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementIdentityProviderData ApiManagementIdentityProviderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IdentityProviderType? identityProviderType, string signInTenant, IEnumerable<string> allowedTenants, string authority, string signUpPolicyName, string signInPolicyName, string profileEditingPolicyName, string passwordResetPolicyName, string clientLibrary, string clientId, string clientSecret)
+        {
+            allowedTenants ??= new ChangeTrackingList<string>();
+
+            return new ApiManagementIdentityProviderData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiManagement.PortalConfigContractData"/>. </summary>
@@ -4276,6 +4496,47 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
+        /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
+        /// <param name="subscriptionKeyParameterNames"> Protocols over which API is made available. </param>
+        /// <param name="apiType"> Type of API. </param>
+        /// <param name="apiRevision"> Describes the revision of the API. If no value is provided, default revision 1 is created. </param>
+        /// <param name="apiVersion"> Indicates the version identifier of the API if the API is versioned. </param>
+        /// <param name="isCurrent"> Indicates if API revision is current api revision. </param>
+        /// <param name="isOnline"> Indicates if API revision is accessible via the gateway. </param>
+        /// <param name="apiRevisionDescription"> Description of the API Revision. </param>
+        /// <param name="apiVersionDescription"> Description of the API Version. </param>
+        /// <param name="apiVersionSetId"> A resource identifier for the related ApiVersionSet. </param>
+        /// <param name="isSubscriptionRequired"> Specifies whether an API or Product subscription is required for accessing the API. </param>
+        /// <param name="termsOfServiceLink"> A URL to the Terms of Service for the API. MUST be in the format of a URL. </param>
+        /// <param name="contact"> Contact information for the API. </param>
+        /// <param name="license"> License information for the API. </param>
+        /// <param name="sourceApiId"> API identifier of the source API. </param>
+        /// <param name="displayName"> API name. Must be 1 to 300 characters long. </param>
+        /// <param name="serviceLink"> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </param>
+        /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
+        /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
+        /// <param name="apiVersionSet"> Version set details. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiData ApiData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, ResourceIdentifier apiVersionSetId, bool? isSubscriptionRequired, string termsOfServiceLink, ApiContactInformation contact, ApiLicenseInformation license, ResourceIdentifier sourceApiId, string displayName, string serviceLink, string path, IEnumerable<ApiOperationInvokableProtocol> protocols, ApiVersionSetContractDetails apiVersionSet)
+        {
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
+
+            return new ApiData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.ApiCreateOrUpdateContent"/>. </summary>
         /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
         /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
@@ -4318,6 +4579,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
             return new ApiCreateOrUpdateContent(default, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiSchemaData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="contentType"> Must be a valid a media type used in a Content-Type header as defined in the RFC 2616. Media type of the schema document (e.g. application/json, application/xml). &lt;/br&gt; - `Swagger` Schema use `application/vnd.ms-azure-apim.swagger.definitions+json` &lt;/br&gt; - `WSDL` Schema use `application/vnd.ms-azure-apim.xsd+xml` &lt;/br&gt; - `OpenApi` Schema use `application/vnd.oai.openapi.components+json` &lt;/br&gt; - `WADL Schema` use `application/vnd.ms-azure-apim.wadl.grammars+xml`. </param>
+        /// <param name="value"> Json escaped string defining the document representing the Schema. Used for schemas other than Swagger/OpenAPI. </param>
+        /// <param name="definitions"> Types definitions. Used for Swagger/OpenAPI v1 schemas only, null otherwise. </param>
+        /// <param name="components"> Types definitions. Used for Swagger/OpenAPI v2/v3 schemas only, null otherwise. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiSchemaData ApiSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string contentType, string value, BinaryData definitions, BinaryData components)
+        {
+            return ApiSchemaData(id, name, resourceType, systemData, contentType, provisioningState: default, value, definitions, components);
+        }
+
         /// <summary> Initializes a new instance of <see cref="ApiManagement.AuthorizationAccessPolicyContractData"/>. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>
@@ -4330,6 +4607,58 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public static AuthorizationAccessPolicyContractData AuthorizationAccessPolicyContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, Guid? tenantId, string objectId)
         {
             return new AuthorizationAccessPolicyContractData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementBackendData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="title"> Backend Title. </param>
+        /// <param name="description"> Backend Description. </param>
+        /// <param name="resourceUri"> Management Uri of the Resource in External System. This URL can be the Arm Resource Id of Logic Apps, Function Apps or API Apps. </param>
+        /// <param name="backendServiceFabricCluster"> Backend Properties contract. </param>
+        /// <param name="credentials"> Backend Credentials Contract Properties. </param>
+        /// <param name="proxy"> Backend gateway Contract Properties. </param>
+        /// <param name="tls"> Backend TLS Properties. </param>
+        /// <param name="uri"> Runtime Url of the Backend. </param>
+        /// <param name="protocol"> Backend communication protocol. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementBackendData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementBackendData ApiManagementBackendData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string title, string description, Uri resourceUri, BackendServiceFabricClusterProperties backendServiceFabricCluster, BackendCredentialsContract credentials, BackendProxyContract proxy, BackendTlsProperties tls, Uri uri, BackendProtocol? protocol)
+        {
+            return new ApiManagementBackendData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementNamedValueData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="tags"> Optional tags that when provided can be used to filter the NamedValue list. </param>
+        /// <param name="isSecret"> Determines whether the value is a secret and should be encrypted or not. Default value is false. </param>
+        /// <param name="displayName"> Unique name of NamedValue. It may contain only letters, digits, period, dash, and underscore characters. </param>
+        /// <param name="value"> Value of the NamedValue. Can contain policy expressions. It may not be empty or consist only of whitespace. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
+        /// <param name="keyVaultDetails"> KeyVault location details of the namedValue. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementNamedValueData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementNamedValueData ApiManagementNamedValueData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<string> tags, bool? isSecret, string displayName, string value, KeyVaultContractProperties keyVaultDetails)
+        {
+            tags ??= new ChangeTrackingList<string>();
+
+            return new ApiManagementNamedValueData(
                 id,
                 name,
                 resourceType,
@@ -4351,6 +4680,120 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public static PolicyFragmentContractData PolicyFragmentContractData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string value, string description, PolicyFragmentContentFormat? format)
         {
             return PolicyFragmentContractData(id, name, resourceType, systemData, value, description, format, provisioningState: default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementPortalRevisionData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Portal revision description. </param>
+        /// <param name="statusDetails"> Portal revision publishing status details. </param>
+        /// <param name="status"> Status of the portal's revision. </param>
+        /// <param name="isCurrent"> Indicates if the portal's revision is public. </param>
+        /// <param name="createdOn"> Portal's revision creation date and time. </param>
+        /// <param name="updatedOn"> Last updated date and time. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementPortalRevisionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementPortalRevisionData ApiManagementPortalRevisionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, string statusDetails, PortalRevisionStatus? status, bool? isCurrent, DateTimeOffset? createdOn, DateTimeOffset? updatedOn)
+        {
+            return ApiManagementPortalRevisionData(id, name, resourceType, systemData, description, statusDetails, status, isCurrent, createdOn, updatedOn, provisioningState: default);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ApiManagement.ApiManagementGlobalSchemaData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="schemaType"> Schema Type. Immutable. </param>
+        /// <param name="description"> Free-form schema entity description. </param>
+        /// <param name="value"> Json-encoded string for non json-based schema. </param>
+        /// <param name="document"> Global Schema document object for json-based schema formats(e.g. json schema). </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementGlobalSchemaData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementGlobalSchemaData ApiManagementGlobalSchemaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ApiSchemaType? schemaType, string description, BinaryData value, BinaryData document)
+        {
+            return ApiManagementGlobalSchemaData(id, name, resourceType, systemData, schemaType, description, value, document, provisioningState: default);
+        }
+
+        /// <summary> Initializes a new instance of ApiManagementAuthorizationServerData. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Description of the authorization server. Can contain HTML formatting tags. </param>
+        /// <param name="authorizationMethods"> HTTP verbs supported by the authorization endpoint. GET must be always present. POST is optional. </param>
+        /// <param name="clientAuthenticationMethods"> Method of authentication supported by the token endpoint of this authorization server. Possible values are Basic and/or Body. When Body is specified, client credentials and other parameters are passed within the request body in the application/x-www-form-urlencoded format. </param>
+        /// <param name="tokenBodyParameters"> Additional parameters required by the token endpoint of this authorization server represented as an array of JSON objects with name and value string properties, i.e. {"name" : "name value", "value": "a value"}. </param>
+        /// <param name="tokenEndpoint"> OAuth token endpoint. Contains absolute URI to entity being referenced. </param>
+        /// <param name="doesSupportState"> If true, authorization server will include state parameter from the authorization request to its response. Client may use state parameter to raise protocol security. </param>
+        /// <param name="defaultScope"> Access token scope that is going to be requested by default. Can be overridden at the API level. Should be provided in the form of a string containing space-delimited values. </param>
+        /// <param name="bearerTokenSendingMethods"> Specifies the mechanism by which access token is passed to the API. </param>
+        /// <param name="resourceOwnerUsername"> Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner username. </param>
+        /// <param name="resourceOwnerPassword"> Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner password. </param>
+        /// <param name="displayName"> User-friendly authorization server name. </param>
+        /// <param name="clientRegistrationEndpoint"> Optional reference to a page where client or app registration for this authorization server is performed. Contains absolute URL to entity being referenced. </param>
+        /// <param name="authorizationEndpoint"> OAuth authorization endpoint. See http://tools.ietf.org/html/rfc6749#section-3.2. </param>
+        /// <param name="grantTypes"> Form of an authorization grant, which the client uses to request the access token. </param>
+        /// <param name="clientId"> Client or app id registered with this authorization server. </param>
+        /// <param name="clientSecret"> Client or app secret registered with this authorization server. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementAuthorizationServerData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementAuthorizationServerData ApiManagementAuthorizationServerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<AuthorizationMethod> authorizationMethods, IEnumerable<ClientAuthenticationMethod> clientAuthenticationMethods, IEnumerable<TokenBodyParameterContract> tokenBodyParameters, string tokenEndpoint, bool? doesSupportState, string defaultScope, IEnumerable<BearerTokenSendingMethod> bearerTokenSendingMethods, string resourceOwnerUsername, string resourceOwnerPassword, string displayName, string clientRegistrationEndpoint, string authorizationEndpoint, IEnumerable<GrantType> grantTypes, string clientId, string clientSecret)
+        {
+            authorizationMethods ??= new ChangeTrackingList<AuthorizationMethod>();
+            clientAuthenticationMethods ??= new ChangeTrackingList<ClientAuthenticationMethod>();
+            tokenBodyParameters ??= new ChangeTrackingList<TokenBodyParameterContract>();
+            bearerTokenSendingMethods ??= new ChangeTrackingList<BearerTokenSendingMethod>();
+            grantTypes ??= new ChangeTrackingList<GrantType>();
+
+            return new ApiManagementAuthorizationServerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
+        }
+
+        /// <summary> Initializes a new instance of ApiManagementAuthorizationServerPatch. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="description"> Description of the authorization server. Can contain HTML formatting tags. </param>
+        /// <param name="authorizationMethods"> HTTP verbs supported by the authorization endpoint. GET must be always present. POST is optional. </param>
+        /// <param name="clientAuthenticationMethods"> Method of authentication supported by the token endpoint of this authorization server. Possible values are Basic and/or Body. When Body is specified, client credentials and other parameters are passed within the request body in the application/x-www-form-urlencoded format. </param>
+        /// <param name="tokenBodyParameters"> Additional parameters required by the token endpoint of this authorization server represented as an array of JSON objects with name and value string properties, i.e. {"name" : "name value", "value": "a value"}. </param>
+        /// <param name="tokenEndpoint"> OAuth token endpoint. Contains absolute URI to entity being referenced. </param>
+        /// <param name="doesSupportState"> If true, authorization server will include state parameter from the authorization request to its response. Client may use state parameter to raise protocol security. </param>
+        /// <param name="defaultScope"> Access token scope that is going to be requested by default. Can be overridden at the API level. Should be provided in the form of a string containing space-delimited values. </param>
+        /// <param name="bearerTokenSendingMethods"> Specifies the mechanism by which access token is passed to the API. </param>
+        /// <param name="resourceOwnerUsername"> Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner username. </param>
+        /// <param name="resourceOwnerPassword"> Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner password. </param>
+        /// <param name="displayName"> User-friendly authorization server name. </param>
+        /// <param name="clientRegistrationEndpoint"> Optional reference to a page where client or app registration for this authorization server is performed. Contains absolute URL to entity being referenced. </param>
+        /// <param name="authorizationEndpoint"> OAuth authorization endpoint. See http://tools.ietf.org/html/rfc6749#section-3.2. </param>
+        /// <param name="grantTypes"> Form of an authorization grant, which the client uses to request the access token. </param>
+        /// <param name="clientId"> Client or app id registered with this authorization server. </param>
+        /// <param name="clientSecret"> Client or app secret registered with this authorization server. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
+        /// <returns> A new <see cref="Models.ApiManagementAuthorizationServerPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementAuthorizationServerPatch ApiManagementAuthorizationServerPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string description, IEnumerable<AuthorizationMethod> authorizationMethods, IEnumerable<ClientAuthenticationMethod> clientAuthenticationMethods, IEnumerable<TokenBodyParameterContract> tokenBodyParameters, string tokenEndpoint, bool? doesSupportState, string defaultScope, IEnumerable<BearerTokenSendingMethod> bearerTokenSendingMethods, string resourceOwnerUsername, string resourceOwnerPassword, string displayName, string clientRegistrationEndpoint, string authorizationEndpoint, IEnumerable<GrantType> grantTypes, string clientId, string clientSecret)
+        {
+            authorizationMethods ??= new ChangeTrackingList<AuthorizationMethod>();
+            clientAuthenticationMethods ??= new ChangeTrackingList<ClientAuthenticationMethod>();
+            tokenBodyParameters ??= new ChangeTrackingList<TokenBodyParameterContract>();
+            bearerTokenSendingMethods ??= new ChangeTrackingList<BearerTokenSendingMethod>();
+            grantTypes ??= new ChangeTrackingList<GrantType>();
+
+            return new ApiManagementAuthorizationServerPatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
         }
 
         /// <summary> Initializes a new instance of AdditionalLocation. </summary>
@@ -4386,6 +4829,36 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 disableGateway,
                 platformVersion,
                 additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of ApiManagementIdentityProviderData. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="identityProviderType"> Identity Provider Type identifier. </param>
+        /// <param name="signInTenant"> The TenantId to use instead of Common when logging into Active Directory. </param>
+        /// <param name="allowedTenants"> List of Allowed Tenants when configuring Azure Active Directory login. </param>
+        /// <param name="authority"> OpenID Connect discovery endpoint hostname for AAD or AAD B2C. </param>
+        /// <param name="signUpPolicyName"> Signup Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="signInPolicyName"> Signin Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="profileEditingPolicyName"> Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="passwordResetPolicyName"> Password Reset Policy Name. Only applies to AAD B2C Identity Provider. </param>
+        /// <param name="clientId"> Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. </param>
+        /// <param name="clientSecret"> Client secret of the Application in external Identity Provider, used to authenticate login request. For example, it is App Secret for Facebook login, API Key for Google login, Public Key for Microsoft. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. </param>
+        /// <returns> A new <see cref="ApiManagement.ApiManagementIdentityProviderData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiManagementIdentityProviderData ApiManagementIdentityProviderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IdentityProviderType? identityProviderType, string signInTenant, IEnumerable<string> allowedTenants, string authority, string signUpPolicyName, string signInPolicyName, string profileEditingPolicyName, string passwordResetPolicyName, string clientId, string clientSecret)
+        {
+            allowedTenants ??= new ChangeTrackingList<string>();
+
+            return new ApiManagementIdentityProviderData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                default);
         }
     }
 }

@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            SchemaType schemaType = default;
+            ApiSchemaType schemaType = default;
             string description = default;
             BinaryData value = default;
             BinaryData document = default;
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 if (prop.NameEquals("schemaType"u8))
                 {
-                    schemaType = new SchemaType(prop.Value.GetString());
+                    schemaType = new ApiSchemaType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("description"u8))

@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="schemaId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="schemaId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<WorkspaceApiSchemaResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string schemaId, SchemaContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<WorkspaceApiSchemaResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string schemaId, ApiSchemaData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(schemaId, nameof(schemaId));
             Argument.AssertNotNull(data, nameof(data));
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceApiSchemaRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, SchemaContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceApiSchemaRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, ApiSchemaData.ToRequestContent(data), ifMatch, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<WorkspaceApiSchemaResource> operation = new ApiManagementArmOperation<WorkspaceApiSchemaResource>(
                     new WorkspaceApiSchemaOperationSource(Client),
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="schemaId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="schemaId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<WorkspaceApiSchemaResource> CreateOrUpdate(WaitUntil waitUntil, string schemaId, SchemaContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<WorkspaceApiSchemaResource> CreateOrUpdate(WaitUntil waitUntil, string schemaId, ApiSchemaData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(schemaId, nameof(schemaId));
             Argument.AssertNotNull(data, nameof(data));
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceApiSchemaRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, SchemaContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceApiSchemaRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, ApiSchemaData.ToRequestContent(data), ifMatch, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<WorkspaceApiSchemaResource> operation = new ApiManagementArmOperation<WorkspaceApiSchemaResource>(
                     new WorkspaceApiSchemaOperationSource(Client),
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiSchemaRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SchemaContractData> response = Response.FromValue(SchemaContractData.FromResponse(result), result);
+                Response<ApiSchemaData> response = Response.FromValue(ApiSchemaData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiSchemaRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SchemaContractData> response = Response.FromValue(SchemaContractData.FromResponse(result), result);
+                Response<ApiSchemaData> response = Response.FromValue(ApiSchemaData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SchemaContractData, WorkspaceApiSchemaResource>(new WorkspaceApiSchemaGetByApiAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiSchemaData, WorkspaceApiSchemaResource>(new WorkspaceApiSchemaGetByApiAsyncCollectionResultOfT(
                 _workspaceApiSchemaRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SchemaContractData, WorkspaceApiSchemaResource>(new WorkspaceApiSchemaGetByApiCollectionResultOfT(
+            return new PageableWrapper<ApiSchemaData, WorkspaceApiSchemaResource>(new WorkspaceApiSchemaGetByApiCollectionResultOfT(
                 _workspaceApiSchemaRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -388,14 +388,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiSchemaRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<SchemaContractData> response = default;
+                Response<ApiSchemaData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SchemaContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiSchemaData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SchemaContractData)null, result);
+                        response = Response.FromValue((ApiSchemaData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -445,14 +445,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiSchemaRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<SchemaContractData> response = default;
+                Response<ApiSchemaData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SchemaContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiSchemaData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SchemaContractData)null, result);
+                        response = Response.FromValue((ApiSchemaData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -502,14 +502,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiSchemaRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<SchemaContractData> response = default;
+                Response<ApiSchemaData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SchemaContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiSchemaData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SchemaContractData)null, result);
+                        response = Response.FromValue((ApiSchemaData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -563,14 +563,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiSchemaRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, schemaId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<SchemaContractData> response = default;
+                Response<ApiSchemaData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SchemaContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiSchemaData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SchemaContractData)null, result);
+                        response = Response.FromValue((ApiSchemaData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

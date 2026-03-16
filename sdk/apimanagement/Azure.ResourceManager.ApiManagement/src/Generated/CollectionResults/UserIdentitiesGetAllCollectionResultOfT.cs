@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ApiManagement
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _userId, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _serviceName, _userId, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("UserContractResource.GetAll");
+            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("ApiManagementUserResource.GetAll");
             scope.Start();
             try
             {

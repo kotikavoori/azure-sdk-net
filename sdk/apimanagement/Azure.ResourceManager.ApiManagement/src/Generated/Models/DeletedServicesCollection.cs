@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="DeletedServicesCollection"/>. </summary>
         internal DeletedServicesCollection()
         {
-            Value = new ChangeTrackingList<DeletedServiceContractData>();
+            Value = new ChangeTrackingList<ApiManagementDeletedServiceData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DeletedServicesCollection"/>. </summary>
         /// <param name="value"> Page values. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeletedServicesCollection(IReadOnlyList<DeletedServiceContractData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeletedServicesCollection(IReadOnlyList<ApiManagementDeletedServiceData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Page values. </summary>
         [WirePath("value")]
-        public IReadOnlyList<DeletedServiceContractData> Value { get; }
+        public IReadOnlyList<ApiManagementDeletedServiceData> Value { get; }
 
         /// <summary> Next page link if any. </summary>
         [WirePath("nextLink")]

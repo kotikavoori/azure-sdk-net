@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary></summary>
-    public partial class WorkspaceNotificationResource : IJsonModel<NotificationContractData>
+    public partial class WorkspaceNotificationResource : IJsonModel<ApiManagementNotificationData>
     {
-        private static IJsonModel<NotificationContractData> s_dataDeserializationInstance;
+        private static IJsonModel<ApiManagementNotificationData> s_dataDeserializationInstance;
 
-        private static IJsonModel<NotificationContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new NotificationContractData();
+        private static IJsonModel<ApiManagementNotificationData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ApiManagementNotificationData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<NotificationContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<NotificationContractData>)Data).Write(writer, options);
+        void IJsonModel<ApiManagementNotificationData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiManagementNotificationData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NotificationContractData IJsonModel<NotificationContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ApiManagementNotificationData IJsonModel<ApiManagementNotificationData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<NotificationContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<NotificationContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        BinaryData IPersistableModel<ApiManagementNotificationData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiManagementNotificationData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NotificationContractData IPersistableModel<NotificationContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<NotificationContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        ApiManagementNotificationData IPersistableModel<ApiManagementNotificationData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiManagementNotificationData>(data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<NotificationContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ApiManagementNotificationData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

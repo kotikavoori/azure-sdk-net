@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (GatewayHostnameConfigurationContractData item in Value)
+                foreach (ApiManagementGatewayHostnameConfigurationData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<GatewayHostnameConfigurationContractData> value = default;
+            IReadOnlyList<ApiManagementGatewayHostnameConfigurationData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<GatewayHostnameConfigurationContractData> array = new List<GatewayHostnameConfigurationContractData>();
+                    List<ApiManagementGatewayHostnameConfigurationData> array = new List<ApiManagementGatewayHostnameConfigurationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GatewayHostnameConfigurationContractData.DeserializeGatewayHostnameConfigurationContractData(item, options));
+                        array.Add(ApiManagementGatewayHostnameConfigurationData.DeserializeApiManagementGatewayHostnameConfigurationData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new GatewayHostnameConfigurationCollection(value ?? new ChangeTrackingList<GatewayHostnameConfigurationContractData>(), nextLink, additionalBinaryDataProperties);
+            return new GatewayHostnameConfigurationCollection(value ?? new ChangeTrackingList<ApiManagementGatewayHostnameConfigurationData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

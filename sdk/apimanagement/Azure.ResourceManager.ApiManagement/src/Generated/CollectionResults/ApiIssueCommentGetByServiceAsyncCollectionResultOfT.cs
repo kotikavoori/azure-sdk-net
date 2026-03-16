@@ -15,7 +15,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class ApiIssueCommentGetByServiceAsyncCollectionResultOfT : AsyncPageable<IssueCommentContractData>
+    internal partial class ApiIssueCommentGetByServiceAsyncCollectionResultOfT : AsyncPageable<ApiIssueCommentData>
     {
         private readonly ApiIssueComment _client;
         private readonly string _subscriptionId;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of ApiIssueCommentGetByServiceAsyncCollectionResultOfT as an enumerable collection. </returns>
-        public override async IAsyncEnumerable<Page<IssueCommentContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override async IAsyncEnumerable<Page<ApiIssueCommentData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 IssueCommentCollection result = IssueCommentCollection.FromResponse(response);
-                yield return Page<IssueCommentContractData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiIssueCommentData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.ApiManagement
         private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetByServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _apiId, _issueId, _filter, _top, _skip, _context) : _client.CreateGetByServiceRequest(_subscriptionId, _resourceGroupName, _serviceName, _apiId, _issueId, _filter, _top, _skip, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("IssueCommentContractCollection.GetAll");
+            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("ApiIssueCommentCollection.GetAll");
             scope.Start();
             try
             {

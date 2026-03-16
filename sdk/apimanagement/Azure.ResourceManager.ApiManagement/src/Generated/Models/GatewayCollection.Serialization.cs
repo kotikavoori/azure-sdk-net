@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (GatewayContractData item in Value)
+                foreach (ApiGatewayData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<GatewayContractData> value = default;
+            IReadOnlyList<ApiGatewayData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<GatewayContractData> array = new List<GatewayContractData>();
+                    List<ApiGatewayData> array = new List<ApiGatewayData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GatewayContractData.DeserializeGatewayContractData(item, options));
+                        array.Add(ApiGatewayData.DeserializeApiGatewayData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new GatewayCollection(value ?? new ChangeTrackingList<GatewayContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new GatewayCollection(value ?? new ChangeTrackingList<ApiGatewayData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

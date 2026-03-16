@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (IssueCommentContractData item in Value)
+                foreach (ApiIssueCommentData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<IssueCommentContractData> value = default;
+            IReadOnlyList<ApiIssueCommentData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<IssueCommentContractData> array = new List<IssueCommentContractData>();
+                    List<ApiIssueCommentData> array = new List<ApiIssueCommentData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IssueCommentContractData.DeserializeIssueCommentContractData(item, options));
+                        array.Add(ApiIssueCommentData.DeserializeApiIssueCommentData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new IssueCommentCollection(value ?? new ChangeTrackingList<IssueCommentContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new IssueCommentCollection(value ?? new ChangeTrackingList<ApiIssueCommentData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

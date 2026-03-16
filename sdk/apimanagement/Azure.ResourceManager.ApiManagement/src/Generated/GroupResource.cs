@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly Group _groupRestClient;
         private readonly ClientDiagnostics _groupUserClientDiagnostics;
         private readonly GroupUser _groupUserRestClient;
-        private readonly GroupContractData _data;
+        private readonly ApiManagementGroupData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/groups";
 
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="GroupResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal GroupResource(ArmClient client, GroupContractData data) : this(client, data.Id)
+        internal GroupResource(ArmClient client, ApiManagementGroupData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual GroupContractData Data
+        public virtual ApiManagementGroupData Data
         {
             get
             {
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, GroupPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, GroupPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -535,7 +535,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<UserContractResource>> CreateAsync(string userId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementUserResource>> CreateAsync(string userId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
@@ -549,12 +549,12 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupUserRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, userId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<UserContractData> response = Response.FromValue(UserContractData.FromResponse(result), result);
+                Response<ApiManagementUserData> response = Response.FromValue(ApiManagementUserData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new UserContractResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ApiManagementUserResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -588,7 +588,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<UserContractResource> Create(string userId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementUserResource> Create(string userId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
@@ -602,12 +602,12 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupUserRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, userId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<UserContractData> response = Response.FromValue(UserContractData.FromResponse(result), result);
+                Response<ApiManagementUserData> response = Response.FromValue(ApiManagementUserData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new UserContractResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ApiManagementUserResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -737,14 +737,14 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="top"> Number of records to return. </param>
         /// <param name="skip"> Number of records to skip. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="UserContractResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<UserContractResource> GetAllAsync(string filter = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApiManagementUserResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ApiManagementUserResource> GetAllAsync(string filter = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UserContractData, UserContractResource>(new GroupUserGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementUserData, ApiManagementUserResource>(new GroupUserGetAllAsyncCollectionResultOfT(
                 _groupUserRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -753,7 +753,7 @@ namespace Azure.ResourceManager.ApiManagement
                 filter,
                 top,
                 skip,
-                context), data => new UserContractResource(Client, data));
+                context), data => new ApiManagementUserResource(Client, data));
         }
 
         /// <summary>
@@ -781,14 +781,14 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="top"> Number of records to return. </param>
         /// <param name="skip"> Number of records to skip. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="UserContractResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<UserContractResource> GetAll(string filter = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApiManagementUserResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ApiManagementUserResource> GetAll(string filter = default, int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UserContractData, UserContractResource>(new GroupUserGetAllCollectionResultOfT(
+            return new PageableWrapper<ApiManagementUserData, ApiManagementUserResource>(new GroupUserGetAllCollectionResultOfT(
                 _groupUserRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -797,7 +797,7 @@ namespace Azure.ResourceManager.ApiManagement
                 filter,
                 top,
                 skip,
-                context), data => new UserContractResource(Client, data));
+                context), data => new ApiManagementUserResource(Client, data));
         }
     }
 }

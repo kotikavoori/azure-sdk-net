@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (BackendContractData item in Value)
+                foreach (ApiManagementBackendData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<BackendContractData> value = default;
+            IList<ApiManagementBackendData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<BackendContractData> array = new List<BackendContractData>();
+                    List<ApiManagementBackendData> array = new List<ApiManagementBackendData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BackendContractData.DeserializeBackendContractData(item, options));
+                        array.Add(ApiManagementBackendData.DeserializeApiManagementBackendData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new BackendListResult(value ?? new ChangeTrackingList<BackendContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new BackendListResult(value ?? new ChangeTrackingList<ApiManagementBackendData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

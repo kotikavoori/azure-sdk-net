@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ApiVersionSetContractData item in Value)
+                foreach (ApiVersionSetData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<ApiVersionSetContractData> value = default;
+            IList<ApiVersionSetData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<ApiVersionSetContractData> array = new List<ApiVersionSetContractData>();
+                    List<ApiVersionSetData> array = new List<ApiVersionSetData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApiVersionSetContractData.DeserializeApiVersionSetContractData(item, options));
+                        array.Add(ApiVersionSetData.DeserializeApiVersionSetData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new ApiVersionSetListResult(value ?? new ChangeTrackingList<ApiVersionSetContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new ApiVersionSetListResult(value ?? new ChangeTrackingList<ApiVersionSetData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (TenantSettingsContractData item in Value)
+                foreach (ApiManagementTenantSettingData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<TenantSettingsContractData> value = default;
+            IReadOnlyList<ApiManagementTenantSettingData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<TenantSettingsContractData> array = new List<TenantSettingsContractData>();
+                    List<ApiManagementTenantSettingData> array = new List<ApiManagementTenantSettingData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TenantSettingsContractData.DeserializeTenantSettingsContractData(item, options));
+                        array.Add(ApiManagementTenantSettingData.DeserializeApiManagementTenantSettingData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new TenantSettingsCollection(value ?? new ChangeTrackingList<TenantSettingsContractData>(), nextLink, additionalBinaryDataProperties);
+            return new TenantSettingsCollection(value ?? new ChangeTrackingList<ApiManagementTenantSettingData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

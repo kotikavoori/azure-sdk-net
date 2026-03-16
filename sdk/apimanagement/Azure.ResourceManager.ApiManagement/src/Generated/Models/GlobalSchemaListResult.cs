@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="GlobalSchemaListResult"/>. </summary>
         internal GlobalSchemaListResult()
         {
-            Value = new ChangeTrackingList<GlobalSchemaContractData>();
+            Value = new ChangeTrackingList<ApiManagementGlobalSchemaData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GlobalSchemaListResult"/>. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="count"> Total record count number. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GlobalSchemaListResult(IReadOnlyList<GlobalSchemaContractData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GlobalSchemaListResult(IReadOnlyList<ApiManagementGlobalSchemaData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             Count = count;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Global Schema Contract value. </summary>
         [WirePath("value")]
-        public IReadOnlyList<GlobalSchemaContractData> Value { get; }
+        public IReadOnlyList<ApiManagementGlobalSchemaData> Value { get; }
 
         /// <summary> Total record count number. </summary>
         [WirePath("count")]

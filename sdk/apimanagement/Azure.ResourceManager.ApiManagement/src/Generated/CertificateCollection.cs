@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, CertificateCreateOrUpdateContent.ToRequestContent(content), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<CertificateResource> operation = new ApiManagementArmOperation<CertificateResource>(Response.FromValue(new CertificateResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, CertificateCreateOrUpdateContent.ToRequestContent(content), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<CertificateResource> operation = new ApiManagementArmOperation<CertificateResource>(Response.FromValue(new CertificateResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CertificateContractData> response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                Response<ApiManagementCertificateData> response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CertificateContractData, CertificateResource>(new CertificateGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementCertificateData, CertificateResource>(new CertificateGetByServiceAsyncCollectionResultOfT(
                 _certificateRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CertificateContractData, CertificateResource>(new CertificateGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementCertificateData, CertificateResource>(new CertificateGetByServiceCollectionResultOfT(
                 _certificateRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -383,14 +383,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CertificateContractData> response = default;
+                Response<ApiManagementCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateContractData)null, result);
+                        response = Response.FromValue((ApiManagementCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -440,14 +440,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CertificateContractData> response = default;
+                Response<ApiManagementCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateContractData)null, result);
+                        response = Response.FromValue((ApiManagementCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -497,14 +497,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CertificateContractData> response = default;
+                Response<ApiManagementCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateContractData)null, result);
+                        response = Response.FromValue((ApiManagementCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -558,14 +558,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _certificateRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, certificateId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CertificateContractData> response = default;
+                Response<ApiManagementCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateContractData)null, result);
+                        response = Response.FromValue((ApiManagementCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

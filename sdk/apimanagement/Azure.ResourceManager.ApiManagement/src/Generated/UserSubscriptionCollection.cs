@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary>
     /// A class representing a collection of <see cref="UserSubscriptionResource"/> and their operations.
-    /// Each <see cref="UserSubscriptionResource"/> in the collection will belong to the same instance of <see cref="UserContractResource"/>.
-    /// To get a <see cref="UserSubscriptionCollection"/> instance call the GetUserSubscriptions method from an instance of <see cref="UserContractResource"/>.
+    /// Each <see cref="UserSubscriptionResource"/> in the collection will belong to the same instance of <see cref="ApiManagementUserResource"/>.
+    /// To get a <see cref="UserSubscriptionCollection"/> instance call the GetUserSubscriptions method from an instance of <see cref="ApiManagementUserResource"/>.
     /// </summary>
     public partial class UserSubscriptionCollection : ArmCollection, IEnumerable<UserSubscriptionResource>, IAsyncEnumerable<UserSubscriptionResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.ApiManagement
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != UserContractResource.ResourceType)
+            if (id.ResourceType != ApiManagementUserResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, UserContractResource.ResourceType), id);
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ApiManagementUserResource.ResourceType), id);
             }
         }
 
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SubscriptionContractData, UserSubscriptionResource>(new UserSubscriptionGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementSubscriptionData, UserSubscriptionResource>(new UserSubscriptionGetAllAsyncCollectionResultOfT(
                 _userSubscriptionRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SubscriptionContractData, UserSubscriptionResource>(new UserSubscriptionGetAllCollectionResultOfT(
+            return new PageableWrapper<ApiManagementSubscriptionData, UserSubscriptionResource>(new UserSubscriptionGetAllCollectionResultOfT(
                 _userSubscriptionRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -268,14 +268,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -325,14 +325,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -382,14 +382,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -443,14 +443,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

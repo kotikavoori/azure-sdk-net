@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (IssueContractData item in Value)
+                foreach (ApiManagementIssueData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<IssueContractData> value = default;
+            IReadOnlyList<ApiManagementIssueData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<IssueContractData> array = new List<IssueContractData>();
+                    List<ApiManagementIssueData> array = new List<ApiManagementIssueData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IssueContractData.DeserializeIssueContractData(item, options));
+                        array.Add(ApiManagementIssueData.DeserializeApiManagementIssueData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new IssueListResult(value ?? new ChangeTrackingList<IssueContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new IssueListResult(value ?? new ChangeTrackingList<ApiManagementIssueData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

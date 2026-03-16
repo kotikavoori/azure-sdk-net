@@ -7334,11 +7334,11 @@ namespace Azure.ResourceManager.ApiManagement
             return GetAuthorizationProviderContracts().Get(authorizationProviderId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of AuthorizationServerContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of AuthorizationServerContracts and their operations over a AuthorizationServerContractResource. </returns>
-        public virtual AuthorizationServerContractCollection GetAuthorizationServerContracts()
+        /// <summary> Gets a collection of ApiManagementAuthorizationServers in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementAuthorizationServers and their operations over a ApiManagementAuthorizationServerResource. </returns>
+        public virtual ApiManagementAuthorizationServerCollection GetApiManagementAuthorizationServers()
         {
-            return GetCachedClient(client => new AuthorizationServerContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementAuthorizationServerCollection(client, Id));
         }
 
         /// <summary> Gets the details of the authorization server specified by its identifier. </summary>
@@ -7347,11 +7347,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="authsid"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="authsid"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AuthorizationServerContractResource>> GetAuthorizationServerContractAsync(string authsid, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementAuthorizationServerResource>> GetApiManagementAuthorizationServerAsync(string authsid, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(authsid, nameof(authsid));
 
-            return await GetAuthorizationServerContracts().GetAsync(authsid, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementAuthorizationServers().GetAsync(authsid, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the authorization server specified by its identifier. </summary>
@@ -7360,11 +7360,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="authsid"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="authsid"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AuthorizationServerContractResource> GetAuthorizationServerContract(string authsid, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementAuthorizationServerResource> GetApiManagementAuthorizationServer(string authsid, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(authsid, nameof(authsid));
 
-            return GetAuthorizationServerContracts().Get(authsid, cancellationToken);
+            return GetApiManagementAuthorizationServers().Get(authsid, cancellationToken);
         }
 
         /// <summary> Gets a collection of Backends in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -7400,11 +7400,11 @@ namespace Azure.ResourceManager.ApiManagement
             return GetBackends().Get(backendId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of CacheContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of CacheContracts and their operations over a CacheContractResource. </returns>
-        public virtual CacheContractCollection GetCacheContracts()
+        /// <summary> Gets a collection of ApiManagementCaches in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementCaches and their operations over a ApiManagementCacheResource. </returns>
+        public virtual ApiManagementCacheCollection GetApiManagementCaches()
         {
-            return GetCachedClient(client => new CacheContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementCacheCollection(client, Id));
         }
 
         /// <summary> Gets the details of the Cache specified by its identifier. </summary>
@@ -7413,11 +7413,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="cacheId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="cacheId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CacheContractResource>> GetCacheContractAsync(string cacheId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementCacheResource>> GetApiManagementCacheAsync(string cacheId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(cacheId, nameof(cacheId));
 
-            return await GetCacheContracts().GetAsync(cacheId, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementCaches().GetAsync(cacheId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the Cache specified by its identifier. </summary>
@@ -7426,11 +7426,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="cacheId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="cacheId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CacheContractResource> GetCacheContract(string cacheId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementCacheResource> GetApiManagementCache(string cacheId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(cacheId, nameof(cacheId));
 
-            return GetCacheContracts().Get(cacheId, cancellationToken);
+            return GetApiManagementCaches().Get(cacheId, cancellationToken);
         }
 
         /// <summary> Gets a collection of Certificates in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -7532,36 +7532,36 @@ namespace Azure.ResourceManager.ApiManagement
             return GetDocumentationContracts().Get(documentationId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of EmailTemplateContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of EmailTemplateContracts and their operations over a EmailTemplateContractResource. </returns>
-        public virtual EmailTemplateContractCollection GetEmailTemplateContracts()
+        /// <summary> Gets a collection of ApiManagementEmailTemplates in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementEmailTemplates and their operations over a ApiManagementEmailTemplateResource. </returns>
+        public virtual ApiManagementEmailTemplateCollection GetApiManagementEmailTemplates()
         {
-            return GetCachedClient(client => new EmailTemplateContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementEmailTemplateCollection(client, Id));
         }
 
         /// <summary> Gets the details of the email template specified by its identifier. </summary>
         /// <param name="templateName"> Email Template Name Identifier. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<EmailTemplateContractResource>> GetEmailTemplateContractAsync(TemplateName templateName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementEmailTemplateResource>> GetApiManagementEmailTemplateAsync(TemplateName templateName, CancellationToken cancellationToken = default)
         {
-            return await GetEmailTemplateContracts().GetAsync(templateName, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementEmailTemplates().GetAsync(templateName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the email template specified by its identifier. </summary>
         /// <param name="templateName"> Email Template Name Identifier. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<EmailTemplateContractResource> GetEmailTemplateContract(TemplateName templateName, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementEmailTemplateResource> GetApiManagementEmailTemplate(TemplateName templateName, CancellationToken cancellationToken = default)
         {
-            return GetEmailTemplateContracts().Get(templateName, cancellationToken);
+            return GetApiManagementEmailTemplates().Get(templateName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of GatewayContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of GatewayContracts and their operations over a GatewayContractResource. </returns>
-        public virtual GatewayContractCollection GetGatewayContracts()
+        /// <summary> Gets a collection of ApiGateways in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiGateways and their operations over a ApiGatewayResource. </returns>
+        public virtual ApiGatewayCollection GetApiGateways()
         {
-            return GetCachedClient(client => new GatewayContractCollection(client, Id));
+            return GetCachedClient(client => new ApiGatewayCollection(client, Id));
         }
 
         /// <summary> Gets the details of the Gateway specified by its identifier. </summary>
@@ -7570,11 +7570,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="gatewayId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="gatewayId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<GatewayContractResource>> GetGatewayContractAsync(string gatewayId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiGatewayResource>> GetApiGatewayAsync(string gatewayId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(gatewayId, nameof(gatewayId));
 
-            return await GetGatewayContracts().GetAsync(gatewayId, cancellationToken).ConfigureAwait(false);
+            return await GetApiGateways().GetAsync(gatewayId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the Gateway specified by its identifier. </summary>
@@ -7583,11 +7583,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="gatewayId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="gatewayId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<GatewayContractResource> GetGatewayContract(string gatewayId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiGatewayResource> GetApiGateway(string gatewayId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(gatewayId, nameof(gatewayId));
 
-            return GetGatewayContracts().Get(gatewayId, cancellationToken);
+            return GetApiGateways().Get(gatewayId, cancellationToken);
         }
 
         /// <summary> Gets a collection of Groups in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -7623,29 +7623,29 @@ namespace Azure.ResourceManager.ApiManagement
             return GetGroups().Get(groupId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of IdentityProviderContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of IdentityProviderContracts and their operations over a IdentityProviderContractResource. </returns>
-        public virtual IdentityProviderContractCollection GetIdentityProviderContracts()
+        /// <summary> Gets a collection of ApiManagementIdentityProviders in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementIdentityProviders and their operations over a ApiManagementIdentityProviderResource. </returns>
+        public virtual ApiManagementIdentityProviderCollection GetApiManagementIdentityProviders()
         {
-            return GetCachedClient(client => new IdentityProviderContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementIdentityProviderCollection(client, Id));
         }
 
         /// <summary> Gets the configuration details of the identity Provider configured in specified service instance. </summary>
         /// <param name="identityProviderName"> Identity Provider Type identifier. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<IdentityProviderContractResource>> GetIdentityProviderContractAsync(IdentityProviderType identityProviderName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementIdentityProviderResource>> GetApiManagementIdentityProviderAsync(IdentityProviderType identityProviderName, CancellationToken cancellationToken = default)
         {
-            return await GetIdentityProviderContracts().GetAsync(identityProviderName, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementIdentityProviders().GetAsync(identityProviderName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the configuration details of the identity Provider configured in specified service instance. </summary>
         /// <param name="identityProviderName"> Identity Provider Type identifier. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<IdentityProviderContractResource> GetIdentityProviderContract(IdentityProviderType identityProviderName, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementIdentityProviderResource> GetApiManagementIdentityProvider(IdentityProviderType identityProviderName, CancellationToken cancellationToken = default)
         {
-            return GetIdentityProviderContracts().Get(identityProviderName, cancellationToken);
+            return GetApiManagementIdentityProviders().Get(identityProviderName, cancellationToken);
         }
 
         /// <summary> Gets a collection of Loggers in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -7906,11 +7906,11 @@ namespace Azure.ResourceManager.ApiManagement
             return GetClientApplicationContracts().Get(clientApplicationId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of PortalRevisionContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of PortalRevisionContracts and their operations over a PortalRevisionContractResource. </returns>
-        public virtual PortalRevisionContractCollection GetPortalRevisionContracts()
+        /// <summary> Gets a collection of ApiManagementPortalRevisions in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementPortalRevisions and their operations over a ApiManagementPortalRevisionResource. </returns>
+        public virtual ApiManagementPortalRevisionCollection GetApiManagementPortalRevisions()
         {
-            return GetCachedClient(client => new PortalRevisionContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementPortalRevisionCollection(client, Id));
         }
 
         /// <summary> Gets the developer portal's revision specified by its identifier. </summary>
@@ -7919,11 +7919,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="portalRevisionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="portalRevisionId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PortalRevisionContractResource>> GetPortalRevisionContractAsync(string portalRevisionId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementPortalRevisionResource>> GetApiManagementPortalRevisionAsync(string portalRevisionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(portalRevisionId, nameof(portalRevisionId));
 
-            return await GetPortalRevisionContracts().GetAsync(portalRevisionId, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementPortalRevisions().GetAsync(portalRevisionId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the developer portal's revision specified by its identifier. </summary>
@@ -7932,11 +7932,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="portalRevisionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="portalRevisionId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<PortalRevisionContractResource> GetPortalRevisionContract(string portalRevisionId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementPortalRevisionResource> GetApiManagementPortalRevision(string portalRevisionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(portalRevisionId, nameof(portalRevisionId));
 
-            return GetPortalRevisionContracts().Get(portalRevisionId, cancellationToken);
+            return GetApiManagementPortalRevisions().Get(portalRevisionId, cancellationToken);
         }
 
         /// <summary> Gets a collection of ApiManagementPrivateEndpointConnections in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -7972,11 +7972,11 @@ namespace Azure.ResourceManager.ApiManagement
             return GetApiManagementPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of PrivateLinkResources in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of PrivateLinkResources and their operations over a PrivateLinkResource. </returns>
-        public virtual PrivateLinkResourceCollection GetPrivateLinkResources()
+        /// <summary> Gets a collection of ApiManagementPrivateLinkResources in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementPrivateLinkResources and their operations over a ApiManagementPrivateLinkResource. </returns>
+        public virtual ApiManagementPrivateLinkResourceCollection GetApiManagementPrivateLinkResources()
         {
-            return GetCachedClient(client => new PrivateLinkResourceCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementPrivateLinkResourceCollection(client, Id));
         }
 
         /// <summary> Gets the private link resources. </summary>
@@ -7985,11 +7985,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="privateLinkSubResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateLinkSubResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PrivateLinkResource>> GetPrivateLinkResourceAsync(string privateLinkSubResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementPrivateLinkResource>> GetApiManagementPrivateLinkResourceAsync(string privateLinkSubResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateLinkSubResourceName, nameof(privateLinkSubResourceName));
 
-            return await GetPrivateLinkResources().GetAsync(privateLinkSubResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementPrivateLinkResources().GetAsync(privateLinkSubResourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the private link resources. </summary>
@@ -7998,11 +7998,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="privateLinkSubResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateLinkSubResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<PrivateLinkResource> GetPrivateLinkResource(string privateLinkSubResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementPrivateLinkResource> GetApiManagementPrivateLinkResource(string privateLinkSubResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateLinkSubResourceName, nameof(privateLinkSubResourceName));
 
-            return GetPrivateLinkResources().Get(privateLinkSubResourceName, cancellationToken);
+            return GetApiManagementPrivateLinkResources().Get(privateLinkSubResourceName, cancellationToken);
         }
 
         /// <summary> Gets a collection of GlobalSchemas in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -8038,29 +8038,29 @@ namespace Azure.ResourceManager.ApiManagement
             return GetGlobalSchemas().Get(schemaId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of TenantSettingsContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of TenantSettingsContracts and their operations over a TenantSettingsContractResource. </returns>
-        public virtual TenantSettingsContractCollection GetTenantSettingsContracts()
+        /// <summary> Gets a collection of ApiManagementTenantSettings in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementTenantSettings and their operations over a ApiManagementTenantSettingResource. </returns>
+        public virtual ApiManagementTenantSettingCollection GetApiManagementTenantSettings()
         {
-            return GetCachedClient(client => new TenantSettingsContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementTenantSettingCollection(client, Id));
         }
 
         /// <summary> Get tenant settings. </summary>
         /// <param name="settingsType"> The identifier of the settings. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<TenantSettingsContractResource>> GetTenantSettingsContractAsync(SettingsTypeName settingsType, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementTenantSettingResource>> GetApiManagementTenantSettingAsync(SettingsTypeName settingsType, CancellationToken cancellationToken = default)
         {
-            return await GetTenantSettingsContracts().GetAsync(settingsType, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementTenantSettings().GetAsync(settingsType, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get tenant settings. </summary>
         /// <param name="settingsType"> The identifier of the settings. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<TenantSettingsContractResource> GetTenantSettingsContract(SettingsTypeName settingsType, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementTenantSettingResource> GetApiManagementTenantSetting(SettingsTypeName settingsType, CancellationToken cancellationToken = default)
         {
-            return GetTenantSettingsContracts().Get(settingsType, cancellationToken);
+            return GetApiManagementTenantSettings().Get(settingsType, cancellationToken);
         }
 
         /// <summary> Gets a collection of Subscriptions in the <see cref="ApiManagementServiceResource"/>. </summary>
@@ -8096,36 +8096,36 @@ namespace Azure.ResourceManager.ApiManagement
             return GetSubscriptions().Get(sid, cancellationToken);
         }
 
-        /// <summary> Gets a collection of AccessInformationContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of AccessInformationContracts and their operations over a AccessInformationContractResource. </returns>
-        public virtual AccessInformationContractCollection GetAccessInformationContracts()
+        /// <summary> Gets a collection of TenantAccessInfos in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of TenantAccessInfos and their operations over a TenantAccessInfoResource. </returns>
+        public virtual TenantAccessInfoCollection GetTenantAccessInfos()
         {
-            return GetCachedClient(client => new AccessInformationContractCollection(client, Id));
+            return GetCachedClient(client => new TenantAccessInfoCollection(client, Id));
         }
 
         /// <summary> Get tenant access information details without secrets. </summary>
         /// <param name="accessName"> The identifier of the Access configuration. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AccessInformationContractResource>> GetAccessInformationContractAsync(AccessIdName accessName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<TenantAccessInfoResource>> GetTenantAccessInfoAsync(AccessIdName accessName, CancellationToken cancellationToken = default)
         {
-            return await GetAccessInformationContracts().GetAsync(accessName, cancellationToken).ConfigureAwait(false);
+            return await GetTenantAccessInfos().GetAsync(accessName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get tenant access information details without secrets. </summary>
         /// <param name="accessName"> The identifier of the Access configuration. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<AccessInformationContractResource> GetAccessInformationContract(AccessIdName accessName, CancellationToken cancellationToken = default)
+        public virtual Response<TenantAccessInfoResource> GetTenantAccessInfo(AccessIdName accessName, CancellationToken cancellationToken = default)
         {
-            return GetAccessInformationContracts().Get(accessName, cancellationToken);
+            return GetTenantAccessInfos().Get(accessName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of UserContracts in the <see cref="ApiManagementServiceResource"/>. </summary>
-        /// <returns> An object representing collection of UserContracts and their operations over a UserContractResource. </returns>
-        public virtual UserContractCollection GetUserContracts()
+        /// <summary> Gets a collection of ApiManagementUsers in the <see cref="ApiManagementServiceResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementUsers and their operations over a ApiManagementUserResource. </returns>
+        public virtual ApiManagementUserCollection GetApiManagementUsers()
         {
-            return GetCachedClient(client => new UserContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementUserCollection(client, Id));
         }
 
         /// <summary> Gets the details of the user specified by its identifier. </summary>
@@ -8134,11 +8134,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<UserContractResource>> GetUserContractAsync(string userId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementUserResource>> GetApiManagementUserAsync(string userId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return await GetUserContracts().GetAsync(userId, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementUsers().GetAsync(userId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the user specified by its identifier. </summary>
@@ -8147,11 +8147,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<UserContractResource> GetUserContract(string userId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementUserResource> GetApiManagementUser(string userId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
-            return GetUserContracts().Get(userId, cancellationToken);
+            return GetApiManagementUsers().Get(userId, cancellationToken);
         }
 
         /// <summary> Gets a collection of ApiManagementWorkspaceLinksResources in the <see cref="ApiManagementServiceResource"/>. </summary>

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (GatewayCertificateAuthorityContractData item in Value)
+                foreach (ApiManagementGatewayCertificateAuthorityData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<GatewayCertificateAuthorityContractData> value = default;
+            IReadOnlyList<ApiManagementGatewayCertificateAuthorityData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<GatewayCertificateAuthorityContractData> array = new List<GatewayCertificateAuthorityContractData>();
+                    List<ApiManagementGatewayCertificateAuthorityData> array = new List<ApiManagementGatewayCertificateAuthorityData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GatewayCertificateAuthorityContractData.DeserializeGatewayCertificateAuthorityContractData(item, options));
+                        array.Add(ApiManagementGatewayCertificateAuthorityData.DeserializeApiManagementGatewayCertificateAuthorityData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new GatewayCertificateAuthorityCollection(value ?? new ChangeTrackingList<GatewayCertificateAuthorityContractData>(), nextLink, additionalBinaryDataProperties);
+            return new GatewayCertificateAuthorityCollection(value ?? new ChangeTrackingList<ApiManagementGatewayCertificateAuthorityData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="IssueAttachmentCollection"/>. </summary>
         internal IssueAttachmentCollection()
         {
-            Value = new ChangeTrackingList<IssueAttachmentContractData>();
+            Value = new ChangeTrackingList<ApiIssueAttachmentData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="IssueAttachmentCollection"/>. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="count"> Total record count number across all pages. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal IssueAttachmentCollection(IReadOnlyList<IssueAttachmentContractData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal IssueAttachmentCollection(IReadOnlyList<ApiIssueAttachmentData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             Count = count;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Issue Attachment values. </summary>
         [WirePath("value")]
-        public IReadOnlyList<IssueAttachmentContractData> Value { get; }
+        public IReadOnlyList<ApiIssueAttachmentData> Value { get; }
 
         /// <summary> Total record count number across all pages. </summary>
         [WirePath("count")]

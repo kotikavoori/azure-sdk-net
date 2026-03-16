@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (TagDescriptionContractData item in Value)
+                foreach (ApiTagDescriptionData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<TagDescriptionContractData> value = default;
+            IList<ApiTagDescriptionData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<TagDescriptionContractData> array = new List<TagDescriptionContractData>();
+                    List<ApiTagDescriptionData> array = new List<ApiTagDescriptionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(TagDescriptionContractData.DeserializeTagDescriptionContractData(item, options));
+                        array.Add(ApiTagDescriptionData.DeserializeApiTagDescriptionData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new TagDescriptionCollection(value ?? new ChangeTrackingList<TagDescriptionContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new TagDescriptionCollection(value ?? new ChangeTrackingList<ApiTagDescriptionData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

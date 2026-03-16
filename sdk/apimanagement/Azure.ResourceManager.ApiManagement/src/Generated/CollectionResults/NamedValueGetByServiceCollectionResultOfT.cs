@@ -14,7 +14,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class NamedValueGetByServiceCollectionResultOfT : Pageable<NamedValueContractData>
+    internal partial class NamedValueGetByServiceCollectionResultOfT : Pageable<ApiManagementNamedValueData>
     {
         private readonly NamedValue _client;
         private readonly string _subscriptionId;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of NamedValueGetByServiceCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<NamedValueContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IEnumerable<Page<ApiManagementNamedValueData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 NamedValueListResult result = NamedValueListResult.FromResponse(response);
-                yield return Page<NamedValueContractData>.FromValues((IReadOnlyList<NamedValueContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiManagementNamedValueData>.FromValues((IReadOnlyList<ApiManagementNamedValueData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {

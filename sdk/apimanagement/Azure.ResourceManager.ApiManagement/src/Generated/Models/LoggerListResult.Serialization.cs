@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (LoggerContractData item in Value)
+                foreach (ApiManagementLoggerData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<LoggerContractData> value = default;
+            IList<ApiManagementLoggerData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<LoggerContractData> array = new List<LoggerContractData>();
+                    List<ApiManagementLoggerData> array = new List<ApiManagementLoggerData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(LoggerContractData.DeserializeLoggerContractData(item, options));
+                        array.Add(ApiManagementLoggerData.DeserializeApiManagementLoggerData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new LoggerListResult(value ?? new ChangeTrackingList<LoggerContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new LoggerListResult(value ?? new ChangeTrackingList<ApiManagementLoggerData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

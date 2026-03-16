@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly WorkspaceApiOperation _workspaceApiOperationRestClient;
         private readonly ClientDiagnostics _workspaceApiOperationPolicyClientDiagnostics;
         private readonly WorkspaceApiOperationPolicy _workspaceApiOperationPolicyRestClient;
-        private readonly OperationContractData _data;
+        private readonly ApiOperationData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/workspaces/apis/operations";
 
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="WorkspaceApiOperationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal WorkspaceApiOperationResource(ArmClient client, OperationContractData data) : this(client, data.Id)
+        internal WorkspaceApiOperationResource(ArmClient client, ApiOperationData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual OperationContractData Data
+        public virtual ApiOperationData Data
         {
             get
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiOperationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Parent.Name, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationContractData> response = Response.FromValue(OperationContractData.FromResponse(result), result);
+                Response<ApiOperationData> response = Response.FromValue(ApiOperationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiOperationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Parent.Name, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationContractData> response = Response.FromValue(OperationContractData.FromResponse(result), result);
+                Response<ApiOperationData> response = Response.FromValue(ApiOperationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiOperationRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Parent.Name, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, OperationUpdateContract.ToRequestContent(operationUpdateContract), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationContractData> response = Response.FromValue(OperationContractData.FromResponse(result), result);
+                Response<ApiOperationData> response = Response.FromValue(ApiOperationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiOperationRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Parent.Name, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, OperationUpdateContract.ToRequestContent(operationUpdateContract), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationContractData> response = Response.FromValue(OperationContractData.FromResponse(result), result);
+                Response<ApiOperationData> response = Response.FromValue(ApiOperationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

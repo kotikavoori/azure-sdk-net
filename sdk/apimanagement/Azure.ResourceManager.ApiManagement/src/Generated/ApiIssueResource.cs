@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly ApiIssueAttachment _apiIssueAttachmentRestClient;
         private readonly ClientDiagnostics _apiIssueCommentClientDiagnostics;
         private readonly ApiIssueComment _apiIssueCommentRestClient;
-        private readonly IssueContractData _data;
+        private readonly ApiManagementIssueData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/apis/issues";
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="ApiIssueResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ApiIssueResource(ArmClient client, IssueContractData data) : this(client, data.Id)
+        internal ApiIssueResource(ArmClient client, ApiManagementIssueData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual IssueContractData Data
+        public virtual ApiManagementIssueData Data
         {
             get
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiIssueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, expandCommentsAttachments, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<IssueContractData> response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                Response<ApiManagementIssueData> response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiIssueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, expandCommentsAttachments, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<IssueContractData> response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                Response<ApiManagementIssueData> response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="patch"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<ApiIssueResource>> UpdateAsync(string ifMatch, IssueContractPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiIssueResource>> UpdateAsync(string ifMatch, ApiManagementIssuePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
             Argument.AssertNotNull(patch, nameof(patch));
@@ -238,9 +238,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiIssueRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, IssueContractPatch.ToRequestContent(patch), context);
+                HttpMessage message = _apiIssueRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, ApiManagementIssuePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<IssueContractData> response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                Response<ApiManagementIssueData> response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="patch"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<ApiIssueResource> Update(string ifMatch, IssueContractPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<ApiIssueResource> Update(string ifMatch, ApiManagementIssuePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
             Argument.AssertNotNull(patch, nameof(patch));
@@ -293,9 +293,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiIssueRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, IssueContractPatch.ToRequestContent(patch), context);
+                HttpMessage message = _apiIssueRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, ApiManagementIssuePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<IssueContractData> response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                Response<ApiManagementIssueData> response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -613,11 +613,11 @@ namespace Azure.ResourceManager.ApiManagement
             }
         }
 
-        /// <summary> Gets a collection of IssueCommentContracts in the <see cref="ApiIssueResource"/>. </summary>
-        /// <returns> An object representing collection of IssueCommentContracts and their operations over a IssueCommentContractResource. </returns>
-        public virtual IssueCommentContractCollection GetIssueCommentContracts()
+        /// <summary> Gets a collection of ApiIssueComments in the <see cref="ApiIssueResource"/>. </summary>
+        /// <returns> An object representing collection of ApiIssueComments and their operations over a ApiIssueCommentResource. </returns>
+        public virtual ApiIssueCommentCollection GetApiIssueComments()
         {
-            return GetCachedClient(client => new IssueCommentContractCollection(client, Id));
+            return GetCachedClient(client => new ApiIssueCommentCollection(client, Id));
         }
 
         /// <summary> Gets the details of the issue Comment for an API specified by its identifier. </summary>
@@ -626,11 +626,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="commentId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="commentId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<IssueCommentContractResource>> GetIssueCommentContractAsync(string commentId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiIssueCommentResource>> GetApiIssueCommentAsync(string commentId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(commentId, nameof(commentId));
 
-            return await GetIssueCommentContracts().GetAsync(commentId, cancellationToken).ConfigureAwait(false);
+            return await GetApiIssueComments().GetAsync(commentId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the details of the issue Comment for an API specified by its identifier. </summary>
@@ -639,31 +639,18 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="commentId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="commentId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<IssueCommentContractResource> GetIssueCommentContract(string commentId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiIssueCommentResource> GetApiIssueComment(string commentId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(commentId, nameof(commentId));
 
-            return GetIssueCommentContracts().Get(commentId, cancellationToken);
+            return GetApiIssueComments().Get(commentId, cancellationToken);
         }
 
-        /// <summary> Gets a collection of IssueAttachmentContracts in the <see cref="ApiIssueResource"/>. </summary>
-        /// <returns> An object representing collection of IssueAttachmentContracts and their operations over a IssueAttachmentContractResource. </returns>
-        public virtual IssueAttachmentContractCollection GetIssueAttachmentContracts()
+        /// <summary> Gets a collection of ApiIssueAttachments in the <see cref="ApiIssueResource"/>. </summary>
+        /// <returns> An object representing collection of ApiIssueAttachments and their operations over a ApiIssueAttachmentResource. </returns>
+        public virtual ApiIssueAttachmentCollection GetApiIssueAttachments()
         {
-            return GetCachedClient(client => new IssueAttachmentContractCollection(client, Id));
-        }
-
-        /// <summary> Gets the details of the issue Attachment for an API specified by its identifier. </summary>
-        /// <param name="attachmentId"> Attachment identifier within an Issue. Must be unique in the current Issue. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="attachmentId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="attachmentId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<IssueAttachmentContractResource>> GetIssueAttachmentContractAsync(string attachmentId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(attachmentId, nameof(attachmentId));
-
-            return await GetIssueAttachmentContracts().GetAsync(attachmentId, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new ApiIssueAttachmentCollection(client, Id));
         }
 
         /// <summary> Gets the details of the issue Attachment for an API specified by its identifier. </summary>
@@ -672,11 +659,24 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="attachmentId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="attachmentId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<IssueAttachmentContractResource> GetIssueAttachmentContract(string attachmentId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiIssueAttachmentResource>> GetApiIssueAttachmentAsync(string attachmentId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(attachmentId, nameof(attachmentId));
 
-            return GetIssueAttachmentContracts().Get(attachmentId, cancellationToken);
+            return await GetApiIssueAttachments().GetAsync(attachmentId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets the details of the issue Attachment for an API specified by its identifier. </summary>
+        /// <param name="attachmentId"> Attachment identifier within an Issue. Must be unique in the current Issue. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="attachmentId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="attachmentId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ApiIssueAttachmentResource> GetApiIssueAttachment(string attachmentId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(attachmentId, nameof(attachmentId));
+
+            return GetApiIssueAttachments().Get(attachmentId, cancellationToken);
         }
     }
 }

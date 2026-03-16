@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, SubscriptionCreateContent.ToRequestContent(content), notify, ifMatch, appType?.ToString(), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceSubscriptionResource> operation = new ApiManagementArmOperation<WorkspaceSubscriptionResource>(Response.FromValue(new WorkspaceSubscriptionResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, SubscriptionCreateContent.ToRequestContent(content), notify, ifMatch, appType?.ToString(), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceSubscriptionResource> operation = new ApiManagementArmOperation<WorkspaceSubscriptionResource>(Response.FromValue(new WorkspaceSubscriptionResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SubscriptionContractData, WorkspaceSubscriptionResource>(new WorkspaceSubscriptionGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementSubscriptionData, WorkspaceSubscriptionResource>(new WorkspaceSubscriptionGetAllAsyncCollectionResultOfT(
                 _workspaceSubscriptionRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SubscriptionContractData, WorkspaceSubscriptionResource>(new WorkspaceSubscriptionGetAllCollectionResultOfT(
+            return new PageableWrapper<ApiManagementSubscriptionData, WorkspaceSubscriptionResource>(new WorkspaceSubscriptionGetAllCollectionResultOfT(
                 _workspaceSubscriptionRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -391,14 +391,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -448,14 +448,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -505,14 +505,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -566,14 +566,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, sid, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<SubscriptionContractData> response = default;
+                Response<ApiManagementSubscriptionData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((SubscriptionContractData)null, result);
+                        response = Response.FromValue((ApiManagementSubscriptionData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

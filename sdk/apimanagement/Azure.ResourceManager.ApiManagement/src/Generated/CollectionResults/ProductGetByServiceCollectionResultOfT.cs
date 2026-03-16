@@ -14,7 +14,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class ProductGetByServiceCollectionResultOfT : Pageable<ProductContractData>
+    internal partial class ProductGetByServiceCollectionResultOfT : Pageable<ApiManagementProductData>
     {
         private readonly Product _client;
         private readonly string _subscriptionId;
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of ProductGetByServiceCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<ProductContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IEnumerable<Page<ApiManagementProductData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 ProductListResult result = ProductListResult.FromResponse(response);
-                yield return Page<ProductContractData>.FromValues((IReadOnlyList<ProductContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiManagementProductData>.FromValues((IReadOnlyList<ApiManagementProductData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {

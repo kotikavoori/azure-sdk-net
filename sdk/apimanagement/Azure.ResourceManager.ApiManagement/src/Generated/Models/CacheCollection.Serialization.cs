@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CacheContractData item in Value)
+                foreach (ApiManagementCacheData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<CacheContractData> value = default;
+            IList<ApiManagementCacheData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<CacheContractData> array = new List<CacheContractData>();
+                    List<ApiManagementCacheData> array = new List<ApiManagementCacheData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CacheContractData.DeserializeCacheContractData(item, options));
+                        array.Add(ApiManagementCacheData.DeserializeApiManagementCacheData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new CacheCollection(value ?? new ChangeTrackingList<CacheContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new CacheCollection(value ?? new ChangeTrackingList<ApiManagementCacheData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

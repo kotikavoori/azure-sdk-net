@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ProductContractData item in Value)
+                foreach (ApiManagementProductData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<ProductContractData> value = default;
+            IList<ApiManagementProductData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<ProductContractData> array = new List<ProductContractData>();
+                    List<ApiManagementProductData> array = new List<ApiManagementProductData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProductContractData.DeserializeProductContractData(item, options));
+                        array.Add(ApiManagementProductData.DeserializeApiManagementProductData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new ProductListResult(value ?? new ChangeTrackingList<ProductContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new ProductListResult(value ?? new ChangeTrackingList<ApiManagementProductData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

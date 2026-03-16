@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="PortalRevisionCollection"/>. </summary>
         internal PortalRevisionCollection()
         {
-            Value = new ChangeTrackingList<PortalRevisionContractData>();
+            Value = new ChangeTrackingList<ApiManagementPortalRevisionData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PortalRevisionCollection"/>. </summary>
         /// <param name="value"> Collection of portal revisions. </param>
         /// <param name="nextLink"> Next page link, if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PortalRevisionCollection(IReadOnlyList<PortalRevisionContractData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PortalRevisionCollection(IReadOnlyList<ApiManagementPortalRevisionData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Collection of portal revisions. </summary>
         [WirePath("value")]
-        public IReadOnlyList<PortalRevisionContractData> Value { get; }
+        public IReadOnlyList<ApiManagementPortalRevisionData> Value { get; }
 
         /// <summary> Next page link, if any. </summary>
         [WirePath("nextLink")]

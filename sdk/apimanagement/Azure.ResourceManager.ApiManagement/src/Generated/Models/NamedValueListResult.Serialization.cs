@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (NamedValueContractData item in Value)
+                foreach (ApiManagementNamedValueData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<NamedValueContractData> value = default;
+            IList<ApiManagementNamedValueData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<NamedValueContractData> array = new List<NamedValueContractData>();
+                    List<ApiManagementNamedValueData> array = new List<ApiManagementNamedValueData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NamedValueContractData.DeserializeNamedValueContractData(item, options));
+                        array.Add(ApiManagementNamedValueData.DeserializeApiManagementNamedValueData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new NamedValueListResult(value ?? new ChangeTrackingList<NamedValueContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new NamedValueListResult(value ?? new ChangeTrackingList<ApiManagementNamedValueData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

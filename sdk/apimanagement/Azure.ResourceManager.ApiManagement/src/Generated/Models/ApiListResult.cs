@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="ApiListResult"/>. </summary>
         internal ApiListResult()
         {
-            Value = new ChangeTrackingList<ApiContractData>();
+            Value = new ChangeTrackingList<ApiData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiListResult"/>. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="count"> Total record count number across all pages. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApiListResult(IReadOnlyList<ApiContractData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiListResult(IReadOnlyList<ApiData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             Count = count;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Page values. </summary>
         [WirePath("value")]
-        public IReadOnlyList<ApiContractData> Value { get; }
+        public IReadOnlyList<ApiData> Value { get; }
 
         /// <summary> Total record count number across all pages. </summary>
         [WirePath("count")]

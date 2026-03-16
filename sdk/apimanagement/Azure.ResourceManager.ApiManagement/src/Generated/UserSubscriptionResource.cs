@@ -19,13 +19,13 @@ namespace Azure.ResourceManager.ApiManagement
     /// <summary>
     /// A class representing a UserSubscription along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="UserSubscriptionResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="UserContractResource"/> using the GetUserSubscriptions method.
+    /// Otherwise you can get one from its parent resource <see cref="ApiManagementUserResource"/> using the GetUserSubscriptions method.
     /// </summary>
     public partial class UserSubscriptionResource : ArmResource
     {
         private readonly ClientDiagnostics _userSubscriptionClientDiagnostics;
         private readonly UserSubscription _userSubscriptionRestClient;
-        private readonly SubscriptionContractData _data;
+        private readonly ApiManagementSubscriptionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/users/subscriptions";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="UserSubscriptionResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal UserSubscriptionResource(ArmClient client, SubscriptionContractData data) : this(client, data.Id)
+        internal UserSubscriptionResource(ArmClient client, ApiManagementSubscriptionData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual SubscriptionContractData Data
+        public virtual ApiManagementSubscriptionData Data
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _userSubscriptionRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
+                Response<ApiManagementSubscriptionData> response = Response.FromValue(ApiManagementSubscriptionData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

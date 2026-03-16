@@ -14,7 +14,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class WorkspaceApiVersionSetGetByServiceCollectionResultOfT : Pageable<ApiVersionSetContractData>
+    internal partial class WorkspaceApiVersionSetGetByServiceCollectionResultOfT : Pageable<ApiVersionSetData>
     {
         private readonly WorkspaceApiVersionSet _client;
         private readonly string _subscriptionId;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of WorkspaceApiVersionSetGetByServiceCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<ApiVersionSetContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IEnumerable<Page<ApiVersionSetData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 ApiVersionSetListResult result = ApiVersionSetListResult.FromResponse(response);
-                yield return Page<ApiVersionSetContractData>.FromValues((IReadOnlyList<ApiVersionSetContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiVersionSetData>.FromValues((IReadOnlyList<ApiVersionSetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {

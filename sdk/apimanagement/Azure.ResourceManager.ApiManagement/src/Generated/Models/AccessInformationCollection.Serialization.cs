@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (AccessInformationContractData item in Value)
+                foreach (TenantAccessInfoData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<AccessInformationContractData> value = default;
+            IReadOnlyList<TenantAccessInfoData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<AccessInformationContractData> array = new List<AccessInformationContractData>();
+                    List<TenantAccessInfoData> array = new List<TenantAccessInfoData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AccessInformationContractData.DeserializeAccessInformationContractData(item, options));
+                        array.Add(TenantAccessInfoData.DeserializeTenantAccessInfoData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new AccessInformationCollection(value ?? new ChangeTrackingList<AccessInformationContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new AccessInformationCollection(value ?? new ChangeTrackingList<TenantAccessInfoData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="loggerId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="loggerId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<WorkspaceLoggerResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string loggerId, LoggerContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<WorkspaceLoggerResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string loggerId, ApiManagementLoggerData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(loggerId, nameof(loggerId));
             Argument.AssertNotNull(data, nameof(data));
@@ -91,9 +91,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceLoggerRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, LoggerContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceLoggerRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, ApiManagementLoggerData.ToRequestContent(data), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<LoggerContractData> response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                Response<ApiManagementLoggerData> response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceLoggerResource> operation = new ApiManagementArmOperation<WorkspaceLoggerResource>(Response.FromValue(new WorkspaceLoggerResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="loggerId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="loggerId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<WorkspaceLoggerResource> CreateOrUpdate(WaitUntil waitUntil, string loggerId, LoggerContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<WorkspaceLoggerResource> CreateOrUpdate(WaitUntil waitUntil, string loggerId, ApiManagementLoggerData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(loggerId, nameof(loggerId));
             Argument.AssertNotNull(data, nameof(data));
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceLoggerRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, LoggerContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceLoggerRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, ApiManagementLoggerData.ToRequestContent(data), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<LoggerContractData> response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                Response<ApiManagementLoggerData> response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceLoggerResource> operation = new ApiManagementArmOperation<WorkspaceLoggerResource>(Response.FromValue(new WorkspaceLoggerResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceLoggerRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<LoggerContractData> response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                Response<ApiManagementLoggerData> response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -250,7 +250,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceLoggerRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<LoggerContractData> response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                Response<ApiManagementLoggerData> response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoggerContractData, WorkspaceLoggerResource>(new WorkspaceLoggerGetByWorkspaceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementLoggerData, WorkspaceLoggerResource>(new WorkspaceLoggerGetByWorkspaceAsyncCollectionResultOfT(
                 _workspaceLoggerRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoggerContractData, WorkspaceLoggerResource>(new WorkspaceLoggerGetByWorkspaceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementLoggerData, WorkspaceLoggerResource>(new WorkspaceLoggerGetByWorkspaceCollectionResultOfT(
                 _workspaceLoggerRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -380,14 +380,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceLoggerRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<LoggerContractData> response = default;
+                Response<ApiManagementLoggerData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((LoggerContractData)null, result);
+                        response = Response.FromValue((ApiManagementLoggerData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -437,14 +437,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceLoggerRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<LoggerContractData> response = default;
+                Response<ApiManagementLoggerData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((LoggerContractData)null, result);
+                        response = Response.FromValue((ApiManagementLoggerData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -494,14 +494,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceLoggerRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<LoggerContractData> response = default;
+                Response<ApiManagementLoggerData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((LoggerContractData)null, result);
+                        response = Response.FromValue((ApiManagementLoggerData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -555,14 +555,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceLoggerRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, loggerId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<LoggerContractData> response = default;
+                Response<ApiManagementLoggerData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(LoggerContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementLoggerData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((LoggerContractData)null, result);
+                        response = Response.FromValue((ApiManagementLoggerData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

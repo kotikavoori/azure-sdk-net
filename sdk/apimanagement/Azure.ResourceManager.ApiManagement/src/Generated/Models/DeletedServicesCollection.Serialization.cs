@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DeletedServiceContractData item in Value)
+                foreach (ApiManagementDeletedServiceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<DeletedServiceContractData> value = default;
+            IReadOnlyList<ApiManagementDeletedServiceData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<DeletedServiceContractData> array = new List<DeletedServiceContractData>();
+                    List<ApiManagementDeletedServiceData> array = new List<ApiManagementDeletedServiceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeletedServiceContractData.DeserializeDeletedServiceContractData(item, options));
+                        array.Add(ApiManagementDeletedServiceData.DeserializeApiManagementDeletedServiceData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new DeletedServicesCollection(value ?? new ChangeTrackingList<DeletedServiceContractData>(), nextLink, additionalBinaryDataProperties);
+            return new DeletedServicesCollection(value ?? new ChangeTrackingList<ApiManagementDeletedServiceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

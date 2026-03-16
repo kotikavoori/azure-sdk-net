@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<NotificationResource> operation = new ApiManagementArmOperation<NotificationResource>(Response.FromValue(new NotificationResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<NotificationResource> operation = new ApiManagementArmOperation<NotificationResource>(Response.FromValue(new NotificationResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NotificationContractData, NotificationResource>(new NotificationGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementNotificationData, NotificationResource>(new NotificationGetByServiceAsyncCollectionResultOfT(
                 _notificationRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NotificationContractData, NotificationResource>(new NotificationGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementNotificationData, NotificationResource>(new NotificationGetByServiceCollectionResultOfT(
                 _notificationRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -359,14 +359,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<NotificationContractData> response = default;
+                Response<ApiManagementNotificationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationContractData)null, result);
+                        response = Response.FromValue((ApiManagementNotificationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -412,14 +412,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<NotificationContractData> response = default;
+                Response<ApiManagementNotificationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationContractData)null, result);
+                        response = Response.FromValue((ApiManagementNotificationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -465,14 +465,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<NotificationContractData> response = default;
+                Response<ApiManagementNotificationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationContractData)null, result);
+                        response = Response.FromValue((ApiManagementNotificationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -522,14 +522,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, notificationName.ToString(), context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<NotificationContractData> response = default;
+                Response<ApiManagementNotificationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NotificationContractData)null, result);
+                        response = Response.FromValue((ApiManagementNotificationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

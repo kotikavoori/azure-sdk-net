@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary></summary>
-    public partial class LoggerResource : IJsonModel<LoggerContractData>
+    public partial class LoggerResource : IJsonModel<ApiManagementLoggerData>
     {
-        private static IJsonModel<LoggerContractData> s_dataDeserializationInstance;
+        private static IJsonModel<ApiManagementLoggerData> s_dataDeserializationInstance;
 
-        private static IJsonModel<LoggerContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new LoggerContractData();
+        private static IJsonModel<ApiManagementLoggerData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ApiManagementLoggerData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<LoggerContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<LoggerContractData>)Data).Write(writer, options);
+        void IJsonModel<ApiManagementLoggerData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiManagementLoggerData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LoggerContractData IJsonModel<LoggerContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ApiManagementLoggerData IJsonModel<ApiManagementLoggerData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LoggerContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<LoggerContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        BinaryData IPersistableModel<ApiManagementLoggerData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiManagementLoggerData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LoggerContractData IPersistableModel<LoggerContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<LoggerContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        ApiManagementLoggerData IPersistableModel<ApiManagementLoggerData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiManagementLoggerData>(data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<LoggerContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ApiManagementLoggerData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary></summary>
-    public partial class GlobalSchemaResource : IJsonModel<GlobalSchemaContractData>
+    public partial class GlobalSchemaResource : IJsonModel<ApiManagementGlobalSchemaData>
     {
-        private static IJsonModel<GlobalSchemaContractData> s_dataDeserializationInstance;
+        private static IJsonModel<ApiManagementGlobalSchemaData> s_dataDeserializationInstance;
 
-        private static IJsonModel<GlobalSchemaContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new GlobalSchemaContractData();
+        private static IJsonModel<ApiManagementGlobalSchemaData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ApiManagementGlobalSchemaData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<GlobalSchemaContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<GlobalSchemaContractData>)Data).Write(writer, options);
+        void IJsonModel<ApiManagementGlobalSchemaData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiManagementGlobalSchemaData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GlobalSchemaContractData IJsonModel<GlobalSchemaContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ApiManagementGlobalSchemaData IJsonModel<ApiManagementGlobalSchemaData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GlobalSchemaContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<GlobalSchemaContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        BinaryData IPersistableModel<ApiManagementGlobalSchemaData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiManagementGlobalSchemaData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GlobalSchemaContractData IPersistableModel<GlobalSchemaContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<GlobalSchemaContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        ApiManagementGlobalSchemaData IPersistableModel<ApiManagementGlobalSchemaData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiManagementGlobalSchemaData>(data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<GlobalSchemaContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ApiManagementGlobalSchemaData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="releaseId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="releaseId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<ApiReleaseResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string releaseId, ApiReleaseContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ApiReleaseResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string releaseId, ApiReleaseData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(releaseId, nameof(releaseId));
             Argument.AssertNotNull(data, nameof(data));
@@ -91,9 +91,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiReleaseRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, ApiReleaseContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _apiReleaseRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, ApiReleaseData.ToRequestContent(data), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiReleaseContractData> response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                Response<ApiReleaseData> response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<ApiReleaseResource> operation = new ApiManagementArmOperation<ApiReleaseResource>(Response.FromValue(new ApiReleaseResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="releaseId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="releaseId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<ApiReleaseResource> CreateOrUpdate(WaitUntil waitUntil, string releaseId, ApiReleaseContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ApiReleaseResource> CreateOrUpdate(WaitUntil waitUntil, string releaseId, ApiReleaseData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(releaseId, nameof(releaseId));
             Argument.AssertNotNull(data, nameof(data));
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiReleaseRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, ApiReleaseContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _apiReleaseRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, ApiReleaseData.ToRequestContent(data), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiReleaseContractData> response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                Response<ApiReleaseData> response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<ApiReleaseResource> operation = new ApiManagementArmOperation<ApiReleaseResource>(Response.FromValue(new ApiReleaseResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiReleaseRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiReleaseContractData> response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                Response<ApiReleaseData> response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -250,7 +250,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiReleaseRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiReleaseContractData> response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                Response<ApiReleaseData> response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiReleaseContractData, ApiReleaseResource>(new ApiReleaseGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiReleaseData, ApiReleaseResource>(new ApiReleaseGetByServiceAsyncCollectionResultOfT(
                 _apiReleaseRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiReleaseContractData, ApiReleaseResource>(new ApiReleaseGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiReleaseData, ApiReleaseResource>(new ApiReleaseGetByServiceCollectionResultOfT(
                 _apiReleaseRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -380,14 +380,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _apiReleaseRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ApiReleaseContractData> response = default;
+                Response<ApiReleaseData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiReleaseContractData)null, result);
+                        response = Response.FromValue((ApiReleaseData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -437,14 +437,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _apiReleaseRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ApiReleaseContractData> response = default;
+                Response<ApiReleaseData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiReleaseContractData)null, result);
+                        response = Response.FromValue((ApiReleaseData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -494,14 +494,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _apiReleaseRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ApiReleaseContractData> response = default;
+                Response<ApiReleaseData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiReleaseContractData)null, result);
+                        response = Response.FromValue((ApiReleaseData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -555,14 +555,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _apiReleaseRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, releaseId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ApiReleaseContractData> response = default;
+                Response<ApiReleaseData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiReleaseContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiReleaseData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiReleaseContractData)null, result);
+                        response = Response.FromValue((ApiReleaseData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

@@ -14,7 +14,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class GroupGetByServiceCollectionResultOfT : Pageable<GroupContractData>
+    internal partial class GroupGetByServiceCollectionResultOfT : Pageable<ApiManagementGroupData>
     {
         private readonly Group _client;
         private readonly string _subscriptionId;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of GroupGetByServiceCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<GroupContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IEnumerable<Page<ApiManagementGroupData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 GroupListResult result = GroupListResult.FromResponse(response);
-                yield return Page<GroupContractData>.FromValues((IReadOnlyList<GroupContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiManagementGroupData>.FromValues((IReadOnlyList<ApiManagementGroupData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {

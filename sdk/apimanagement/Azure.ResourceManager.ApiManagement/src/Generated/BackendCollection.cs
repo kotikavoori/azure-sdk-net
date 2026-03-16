@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="backendId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="backendId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<BackendResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string backendId, BackendContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BackendResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string backendId, ApiManagementBackendData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(backendId, nameof(backendId));
             Argument.AssertNotNull(data, nameof(data));
@@ -91,9 +91,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _backendRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, BackendContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _backendRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, ApiManagementBackendData.ToRequestContent(data), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BackendContractData> response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                Response<ApiManagementBackendData> response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<BackendResource> operation = new ApiManagementArmOperation<BackendResource>(Response.FromValue(new BackendResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="backendId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="backendId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<BackendResource> CreateOrUpdate(WaitUntil waitUntil, string backendId, BackendContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BackendResource> CreateOrUpdate(WaitUntil waitUntil, string backendId, ApiManagementBackendData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(backendId, nameof(backendId));
             Argument.AssertNotNull(data, nameof(data));
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _backendRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, BackendContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _backendRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, ApiManagementBackendData.ToRequestContent(data), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BackendContractData> response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                Response<ApiManagementBackendData> response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<BackendResource> operation = new ApiManagementArmOperation<BackendResource>(Response.FromValue(new BackendResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _backendRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BackendContractData> response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                Response<ApiManagementBackendData> response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -250,7 +250,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _backendRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BackendContractData> response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                Response<ApiManagementBackendData> response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackendContractData, BackendResource>(new BackendGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementBackendData, BackendResource>(new BackendGetByServiceAsyncCollectionResultOfT(
                 _backendRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackendContractData, BackendResource>(new BackendGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementBackendData, BackendResource>(new BackendGetByServiceCollectionResultOfT(
                 _backendRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -378,14 +378,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _backendRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<BackendContractData> response = default;
+                Response<ApiManagementBackendData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((BackendContractData)null, result);
+                        response = Response.FromValue((ApiManagementBackendData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -435,14 +435,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _backendRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<BackendContractData> response = default;
+                Response<ApiManagementBackendData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((BackendContractData)null, result);
+                        response = Response.FromValue((ApiManagementBackendData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -492,14 +492,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _backendRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<BackendContractData> response = default;
+                Response<ApiManagementBackendData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((BackendContractData)null, result);
+                        response = Response.FromValue((ApiManagementBackendData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -553,14 +553,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _backendRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, backendId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<BackendContractData> response = default;
+                Response<ApiManagementBackendData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(BackendContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementBackendData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((BackendContractData)null, result);
+                        response = Response.FromValue((ApiManagementBackendData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

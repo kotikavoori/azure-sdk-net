@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (AuthorizationServerContractData item in Value)
+                foreach (ApiManagementAuthorizationServerData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<AuthorizationServerContractData> value = default;
+            IList<ApiManagementAuthorizationServerData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<AuthorizationServerContractData> array = new List<AuthorizationServerContractData>();
+                    List<ApiManagementAuthorizationServerData> array = new List<ApiManagementAuthorizationServerData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AuthorizationServerContractData.DeserializeAuthorizationServerContractData(item, options));
+                        array.Add(ApiManagementAuthorizationServerData.DeserializeApiManagementAuthorizationServerData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new AuthorizationServerCollection(value ?? new ChangeTrackingList<AuthorizationServerContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new AuthorizationServerCollection(value ?? new ChangeTrackingList<ApiManagementAuthorizationServerData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

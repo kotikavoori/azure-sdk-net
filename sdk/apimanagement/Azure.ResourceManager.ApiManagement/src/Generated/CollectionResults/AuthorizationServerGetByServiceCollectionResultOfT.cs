@@ -14,7 +14,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class AuthorizationServerGetByServiceCollectionResultOfT : Pageable<AuthorizationServerContractData>
+    internal partial class AuthorizationServerGetByServiceCollectionResultOfT : Pageable<ApiManagementAuthorizationServerData>
     {
         private readonly AuthorizationServer _client;
         private readonly string _subscriptionId;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of AuthorizationServerGetByServiceCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<AuthorizationServerContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IEnumerable<Page<ApiManagementAuthorizationServerData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 AuthorizationServerCollection result = AuthorizationServerCollection.FromResponse(response);
-                yield return Page<AuthorizationServerContractData>.FromValues((IReadOnlyList<AuthorizationServerContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiManagementAuthorizationServerData>.FromValues((IReadOnlyList<ApiManagementAuthorizationServerData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.ApiManagement
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetByServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _filter, _top, _skip, _context) : _client.CreateGetByServiceRequest(_subscriptionId, _resourceGroupName, _serviceName, _filter, _top, _skip, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("AuthorizationServerContractCollection.GetAll");
+            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("ApiManagementAuthorizationServerCollection.GetAll");
             scope.Start();
             try
             {

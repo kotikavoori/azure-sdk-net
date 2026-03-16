@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly ProductWiki _productWikiRestClient;
         private readonly ClientDiagnostics _productTagClientDiagnostics;
         private readonly ProductTag _productTagRestClient;
-        private readonly ProductContractData _data;
+        private readonly ApiManagementProductData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/products";
 
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="ProductResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ProductResource(ArmClient client, ProductContractData data) : this(client, data.Id)
+        internal ProductResource(ArmClient client, ApiManagementProductData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual ProductContractData Data
+        public virtual ApiManagementProductData Data
         {
             get
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, ProductPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, ProductPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ProductContractData> response = Response.FromValue(ProductContractData.FromResponse(result), result);
+                Response<ApiManagementProductData> response = Response.FromValue(ApiManagementProductData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -564,7 +564,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SubscriptionContractData, UserSubscriptionResource>(new ProductSubscriptionsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementSubscriptionData, UserSubscriptionResource>(new ProductSubscriptionsGetAllAsyncCollectionResultOfT(
                 _productSubscriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -608,7 +608,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SubscriptionContractData, UserSubscriptionResource>(new ProductSubscriptionsGetAllCollectionResultOfT(
+            return new PageableWrapper<ApiManagementSubscriptionData, UserSubscriptionResource>(new ProductSubscriptionsGetAllCollectionResultOfT(
                 _productSubscriptionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -652,7 +652,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiContractData, WorkspaceApiResource>(new ProductApiProductApiGetByProductAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiData, WorkspaceApiResource>(new ProductApiProductApiGetByProductAsyncCollectionResultOfT(
                 _productApiRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -696,7 +696,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiContractData, WorkspaceApiResource>(new ProductApiProductApiGetByProductCollectionResultOfT(
+            return new PageableWrapper<ApiData, WorkspaceApiResource>(new ProductApiProductApiGetByProductCollectionResultOfT(
                 _productApiRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -747,7 +747,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productApiRestClient.CreateProductApiCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, apiId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -800,7 +800,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productApiRestClient.CreateProductApiCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, apiId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1045,7 +1045,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productGroupRestClient.CreateProductGroupCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, groupId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1098,7 +1098,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _productGroupRestClient.CreateProductGroupCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, groupId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1240,7 +1240,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GroupContractData, WorkspaceGroupResource>(new ProductGroupProductGroupGetByProductAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementGroupData, WorkspaceGroupResource>(new ProductGroupProductGroupGetByProductAsyncCollectionResultOfT(
                 _productGroupRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1284,7 +1284,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GroupContractData, WorkspaceGroupResource>(new ProductGroupProductGroupGetByProductCollectionResultOfT(
+            return new PageableWrapper<ApiManagementGroupData, WorkspaceGroupResource>(new ProductGroupProductGroupGetByProductCollectionResultOfT(
                 _productGroupRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

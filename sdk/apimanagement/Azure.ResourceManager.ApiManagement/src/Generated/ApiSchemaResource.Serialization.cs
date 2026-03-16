@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary></summary>
-    public partial class ApiSchemaResource : IJsonModel<SchemaContractData>
+    public partial class ApiSchemaResource : IJsonModel<ApiSchemaData>
     {
-        private static IJsonModel<SchemaContractData> s_dataDeserializationInstance;
+        private static IJsonModel<ApiSchemaData> s_dataDeserializationInstance;
 
-        private static IJsonModel<SchemaContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new SchemaContractData();
+        private static IJsonModel<ApiSchemaData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ApiSchemaData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SchemaContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<SchemaContractData>)Data).Write(writer, options);
+        void IJsonModel<ApiSchemaData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiSchemaData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SchemaContractData IJsonModel<SchemaContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ApiSchemaData IJsonModel<ApiSchemaData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SchemaContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<SchemaContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        BinaryData IPersistableModel<ApiSchemaData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiSchemaData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SchemaContractData IPersistableModel<SchemaContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<SchemaContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        ApiSchemaData IPersistableModel<ApiSchemaData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiSchemaData>(data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SchemaContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ApiSchemaData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

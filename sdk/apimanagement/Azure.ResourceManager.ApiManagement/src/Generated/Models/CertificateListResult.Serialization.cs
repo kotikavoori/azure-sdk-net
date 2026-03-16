@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CertificateContractData item in Value)
+                foreach (ApiManagementCertificateData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<CertificateContractData> value = default;
+            IList<ApiManagementCertificateData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<CertificateContractData> array = new List<CertificateContractData>();
+                    List<ApiManagementCertificateData> array = new List<ApiManagementCertificateData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CertificateContractData.DeserializeCertificateContractData(item, options));
+                        array.Add(ApiManagementCertificateData.DeserializeApiManagementCertificateData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new CertificateListResult(value ?? new ChangeTrackingList<CertificateContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new CertificateListResult(value ?? new ChangeTrackingList<ApiManagementCertificateData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

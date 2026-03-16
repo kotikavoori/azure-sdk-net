@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DiagnosticContractData item in Value)
+                foreach (ApiManagementDiagnosticData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<DiagnosticContractData> value = default;
+            IList<ApiManagementDiagnosticData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<DiagnosticContractData> array = new List<DiagnosticContractData>();
+                    List<ApiManagementDiagnosticData> array = new List<ApiManagementDiagnosticData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiagnosticContractData.DeserializeDiagnosticContractData(item, options));
+                        array.Add(ApiManagementDiagnosticData.DeserializeApiManagementDiagnosticData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new DiagnosticListResult(value ?? new ChangeTrackingList<DiagnosticContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new DiagnosticListResult(value ?? new ChangeTrackingList<ApiManagementDiagnosticData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

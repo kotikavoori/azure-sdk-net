@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement
         ApiResource IOperationSource<ApiResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            ApiContractData data = ApiContractData.DeserializeApiContractData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            ApiData data = ApiData.DeserializeApiData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new ApiResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement
         async ValueTask<ApiResource> IOperationSource<ApiResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            ApiContractData data = ApiContractData.DeserializeApiContractData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            ApiData data = ApiData.DeserializeApiData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new ApiResource(_client, data);
         }
     }

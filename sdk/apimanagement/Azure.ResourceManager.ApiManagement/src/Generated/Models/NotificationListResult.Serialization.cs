@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (NotificationContractData item in Value)
+                foreach (ApiManagementNotificationData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<NotificationContractData> value = default;
+            IList<ApiManagementNotificationData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<NotificationContractData> array = new List<NotificationContractData>();
+                    List<ApiManagementNotificationData> array = new List<ApiManagementNotificationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NotificationContractData.DeserializeNotificationContractData(item, options));
+                        array.Add(ApiManagementNotificationData.DeserializeApiManagementNotificationData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new NotificationListResult(value ?? new ChangeTrackingList<NotificationContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new NotificationListResult(value ?? new ChangeTrackingList<ApiManagementNotificationData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

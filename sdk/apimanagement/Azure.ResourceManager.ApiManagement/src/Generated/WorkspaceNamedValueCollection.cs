@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNamedValueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, namedValueId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NamedValueContractData> response = Response.FromValue(NamedValueContractData.FromResponse(result), result);
+                Response<ApiManagementNamedValueData> response = Response.FromValue(ApiManagementNamedValueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNamedValueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, namedValueId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NamedValueContractData> response = Response.FromValue(NamedValueContractData.FromResponse(result), result);
+                Response<ApiManagementNamedValueData> response = Response.FromValue(ApiManagementNamedValueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NamedValueContractData, WorkspaceNamedValueResource>(new WorkspaceNamedValueGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementNamedValueData, WorkspaceNamedValueResource>(new WorkspaceNamedValueGetByServiceAsyncCollectionResultOfT(
                 _workspaceNamedValueRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NamedValueContractData, WorkspaceNamedValueResource>(new WorkspaceNamedValueGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementNamedValueData, WorkspaceNamedValueResource>(new WorkspaceNamedValueGetByServiceCollectionResultOfT(
                 _workspaceNamedValueRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -391,14 +391,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceNamedValueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, namedValueId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<NamedValueContractData> response = default;
+                Response<ApiManagementNamedValueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NamedValueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNamedValueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NamedValueContractData)null, result);
+                        response = Response.FromValue((ApiManagementNamedValueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -448,14 +448,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceNamedValueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, namedValueId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<NamedValueContractData> response = default;
+                Response<ApiManagementNamedValueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NamedValueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNamedValueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NamedValueContractData)null, result);
+                        response = Response.FromValue((ApiManagementNamedValueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -505,14 +505,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceNamedValueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, namedValueId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<NamedValueContractData> response = default;
+                Response<ApiManagementNamedValueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NamedValueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNamedValueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NamedValueContractData)null, result);
+                        response = Response.FromValue((ApiManagementNamedValueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -566,14 +566,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceNamedValueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, namedValueId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<NamedValueContractData> response = default;
+                Response<ApiManagementNamedValueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(NamedValueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementNamedValueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((NamedValueContractData)null, result);
+                        response = Response.FromValue((ApiManagementNamedValueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

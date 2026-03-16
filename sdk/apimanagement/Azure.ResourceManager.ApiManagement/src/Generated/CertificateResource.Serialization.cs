@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.ApiManagement
 {
     /// <summary></summary>
-    public partial class CertificateResource : IJsonModel<CertificateContractData>
+    public partial class CertificateResource : IJsonModel<ApiManagementCertificateData>
     {
-        private static IJsonModel<CertificateContractData> s_dataDeserializationInstance;
+        private static IJsonModel<ApiManagementCertificateData> s_dataDeserializationInstance;
 
-        private static IJsonModel<CertificateContractData> DataDeserializationInstance => s_dataDeserializationInstance ??= new CertificateContractData();
+        private static IJsonModel<ApiManagementCertificateData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ApiManagementCertificateData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<CertificateContractData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<CertificateContractData>)Data).Write(writer, options);
+        void IJsonModel<ApiManagementCertificateData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ApiManagementCertificateData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CertificateContractData IJsonModel<CertificateContractData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ApiManagementCertificateData IJsonModel<ApiManagementCertificateData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CertificateContractData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CertificateContractData>(Data, options, AzureResourceManagerApiManagementContext.Default);
+        BinaryData IPersistableModel<ApiManagementCertificateData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ApiManagementCertificateData>(Data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CertificateContractData IPersistableModel<CertificateContractData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CertificateContractData>(data, options, AzureResourceManagerApiManagementContext.Default);
+        ApiManagementCertificateData IPersistableModel<ApiManagementCertificateData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ApiManagementCertificateData>(data, options, AzureResourceManagerApiManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<CertificateContractData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ApiManagementCertificateData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (PortalRevisionContractData item in Value)
+                foreach (ApiManagementPortalRevisionData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<PortalRevisionContractData> value = default;
+            IReadOnlyList<ApiManagementPortalRevisionData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<PortalRevisionContractData> array = new List<PortalRevisionContractData>();
+                    List<ApiManagementPortalRevisionData> array = new List<ApiManagementPortalRevisionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PortalRevisionContractData.DeserializePortalRevisionContractData(item, options));
+                        array.Add(ApiManagementPortalRevisionData.DeserializeApiManagementPortalRevisionData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new PortalRevisionCollection(value ?? new ChangeTrackingList<PortalRevisionContractData>(), nextLink, additionalBinaryDataProperties);
+            return new PortalRevisionCollection(value ?? new ChangeTrackingList<ApiManagementPortalRevisionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

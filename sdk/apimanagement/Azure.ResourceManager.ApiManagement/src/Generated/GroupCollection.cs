@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, GroupCreateContent.ToRequestContent(content), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<GroupResource> operation = new ApiManagementArmOperation<GroupResource>(Response.FromValue(new GroupResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, GroupCreateContent.ToRequestContent(content), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<GroupResource> operation = new ApiManagementArmOperation<GroupResource>(Response.FromValue(new GroupResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<GroupContractData> response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                Response<ApiManagementGroupData> response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GroupContractData, GroupResource>(new GroupGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementGroupData, GroupResource>(new GroupGetByServiceAsyncCollectionResultOfT(
                 _groupRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GroupContractData, GroupResource>(new GroupGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementGroupData, GroupResource>(new GroupGetByServiceCollectionResultOfT(
                 _groupRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -383,14 +383,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<GroupContractData> response = default;
+                Response<ApiManagementGroupData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GroupContractData)null, result);
+                        response = Response.FromValue((ApiManagementGroupData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -440,14 +440,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<GroupContractData> response = default;
+                Response<ApiManagementGroupData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GroupContractData)null, result);
+                        response = Response.FromValue((ApiManagementGroupData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -497,14 +497,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<GroupContractData> response = default;
+                Response<ApiManagementGroupData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GroupContractData)null, result);
+                        response = Response.FromValue((ApiManagementGroupData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -558,14 +558,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _groupRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, groupId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<GroupContractData> response = default;
+                Response<ApiManagementGroupData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(GroupContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementGroupData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((GroupContractData)null, result);
+                        response = Response.FromValue((ApiManagementGroupData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

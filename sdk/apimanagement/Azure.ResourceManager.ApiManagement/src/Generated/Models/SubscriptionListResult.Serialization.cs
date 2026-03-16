@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (SubscriptionContractData item in Value)
+                foreach (ApiManagementSubscriptionData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<SubscriptionContractData> value = default;
+            IList<ApiManagementSubscriptionData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<SubscriptionContractData> array = new List<SubscriptionContractData>();
+                    List<ApiManagementSubscriptionData> array = new List<ApiManagementSubscriptionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SubscriptionContractData.DeserializeSubscriptionContractData(item, options));
+                        array.Add(ApiManagementSubscriptionData.DeserializeApiManagementSubscriptionData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new SubscriptionListResult(value ?? new ChangeTrackingList<SubscriptionContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new SubscriptionListResult(value ?? new ChangeTrackingList<ApiManagementSubscriptionData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -15,7 +15,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class TenantSettingsGetByServiceAsyncCollectionResultOfT : AsyncPageable<TenantSettingsContractData>
+    internal partial class TenantSettingsGetByServiceAsyncCollectionResultOfT : AsyncPageable<ApiManagementTenantSettingData>
     {
         private readonly TenantSettings _client;
         private readonly string _subscriptionId;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of TenantSettingsGetByServiceAsyncCollectionResultOfT as an enumerable collection. </returns>
-        public override async IAsyncEnumerable<Page<TenantSettingsContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override async IAsyncEnumerable<Page<ApiManagementTenantSettingData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 TenantSettingsCollection result = TenantSettingsCollection.FromResponse(response);
-                yield return Page<TenantSettingsContractData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiManagementTenantSettingData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.ApiManagement
         private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetByServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _filter, _context) : _client.CreateGetByServiceRequest(_subscriptionId, _resourceGroupName, _serviceName, _filter, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("TenantSettingsContractCollection.GetAll");
+            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("ApiManagementTenantSettingCollection.GetAll");
             scope.Start();
             try
             {

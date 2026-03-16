@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="versionSetId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="versionSetId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<WorkspaceApiVersionSetResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string versionSetId, ApiVersionSetContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<WorkspaceApiVersionSetResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string versionSetId, ApiVersionSetData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(versionSetId, nameof(versionSetId));
             Argument.AssertNotNull(data, nameof(data));
@@ -91,9 +91,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceApiVersionSetRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, ApiVersionSetContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceApiVersionSetRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, ApiVersionSetData.ToRequestContent(data), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiVersionSetContractData> response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                Response<ApiVersionSetData> response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceApiVersionSetResource> operation = new ApiManagementArmOperation<WorkspaceApiVersionSetResource>(Response.FromValue(new WorkspaceApiVersionSetResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="versionSetId"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="versionSetId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<WorkspaceApiVersionSetResource> CreateOrUpdate(WaitUntil waitUntil, string versionSetId, ApiVersionSetContractData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<WorkspaceApiVersionSetResource> CreateOrUpdate(WaitUntil waitUntil, string versionSetId, ApiVersionSetData data, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(versionSetId, nameof(versionSetId));
             Argument.AssertNotNull(data, nameof(data));
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceApiVersionSetRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, ApiVersionSetContractData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _workspaceApiVersionSetRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, ApiVersionSetData.ToRequestContent(data), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiVersionSetContractData> response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                Response<ApiVersionSetData> response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceApiVersionSetResource> operation = new ApiManagementArmOperation<WorkspaceApiVersionSetResource>(Response.FromValue(new WorkspaceApiVersionSetResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiVersionSetRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiVersionSetContractData> response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                Response<ApiVersionSetData> response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -250,7 +250,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceApiVersionSetRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiVersionSetContractData> response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                Response<ApiVersionSetData> response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiVersionSetContractData, WorkspaceApiVersionSetResource>(new WorkspaceApiVersionSetGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiVersionSetData, WorkspaceApiVersionSetResource>(new WorkspaceApiVersionSetGetByServiceAsyncCollectionResultOfT(
                 _workspaceApiVersionSetRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiVersionSetContractData, WorkspaceApiVersionSetResource>(new WorkspaceApiVersionSetGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiVersionSetData, WorkspaceApiVersionSetResource>(new WorkspaceApiVersionSetGetByServiceCollectionResultOfT(
                 _workspaceApiVersionSetRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -380,14 +380,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiVersionSetRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ApiVersionSetContractData> response = default;
+                Response<ApiVersionSetData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiVersionSetContractData)null, result);
+                        response = Response.FromValue((ApiVersionSetData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -437,14 +437,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiVersionSetRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ApiVersionSetContractData> response = default;
+                Response<ApiVersionSetData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiVersionSetContractData)null, result);
+                        response = Response.FromValue((ApiVersionSetData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -494,14 +494,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiVersionSetRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ApiVersionSetContractData> response = default;
+                Response<ApiVersionSetData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiVersionSetContractData)null, result);
+                        response = Response.FromValue((ApiVersionSetData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -555,14 +555,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _workspaceApiVersionSetRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, versionSetId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ApiVersionSetContractData> response = default;
+                Response<ApiVersionSetData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApiVersionSetContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiVersionSetData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApiVersionSetContractData)null, result);
+                        response = Response.FromValue((ApiVersionSetData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

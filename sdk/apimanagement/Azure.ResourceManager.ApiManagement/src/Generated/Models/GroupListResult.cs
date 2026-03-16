@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="GroupListResult"/>. </summary>
         internal GroupListResult()
         {
-            Value = new ChangeTrackingList<GroupContractData>();
+            Value = new ChangeTrackingList<ApiManagementGroupData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GroupListResult"/>. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="count"> Total record count number across all pages. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GroupListResult(IList<GroupContractData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GroupListResult(IList<ApiManagementGroupData> value, long? count, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             Count = count;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Page values. </summary>
         [WirePath("value")]
-        public IList<GroupContractData> Value { get; }
+        public IList<ApiManagementGroupData> Value { get; }
 
         /// <summary> Total record count number across all pages. </summary>
         [WirePath("count")]

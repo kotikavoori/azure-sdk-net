@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _issueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, issueId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<IssueContractData> response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                Response<ApiManagementIssueData> response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _issueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, issueId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<IssueContractData> response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                Response<ApiManagementIssueData> response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IssueContractData, IssueResource>(new IssueGetByServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementIssueData, IssueResource>(new IssueGetByServiceAsyncCollectionResultOfT(
                 _issueRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IssueContractData, IssueResource>(new IssueGetByServiceCollectionResultOfT(
+            return new PageableWrapper<ApiManagementIssueData, IssueResource>(new IssueGetByServiceCollectionResultOfT(
                 _issueRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -266,14 +266,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _issueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, issueId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<IssueContractData> response = default;
+                Response<ApiManagementIssueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((IssueContractData)null, result);
+                        response = Response.FromValue((ApiManagementIssueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -323,14 +323,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _issueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, issueId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<IssueContractData> response = default;
+                Response<ApiManagementIssueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((IssueContractData)null, result);
+                        response = Response.FromValue((ApiManagementIssueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -380,14 +380,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _issueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, issueId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<IssueContractData> response = default;
+                Response<ApiManagementIssueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((IssueContractData)null, result);
+                        response = Response.FromValue((ApiManagementIssueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -441,14 +441,14 @@ namespace Azure.ResourceManager.ApiManagement
                 HttpMessage message = _issueRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, issueId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<IssueContractData> response = default;
+                Response<ApiManagementIssueData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(IssueContractData.FromResponse(result), result);
+                        response = Response.FromValue(ApiManagementIssueData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((IssueContractData)null, result);
+                        response = Response.FromValue((ApiManagementIssueData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

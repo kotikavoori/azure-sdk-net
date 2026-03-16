@@ -503,31 +503,31 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new ApiIssueResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="IssueCommentContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiIssueCommentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="IssueCommentContractResource"/> object. </returns>
-        public virtual IssueCommentContractResource GetIssueCommentContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiIssueCommentResource"/> object. </returns>
+        public virtual ApiIssueCommentResource GetApiIssueCommentResource(ResourceIdentifier id)
         {
-            IssueCommentContractResource.ValidateResourceId(id);
-            return new IssueCommentContractResource(Client, id);
+            ApiIssueCommentResource.ValidateResourceId(id);
+            return new ApiIssueCommentResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="IssueAttachmentContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiIssueAttachmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="IssueAttachmentContractResource"/> object. </returns>
-        public virtual IssueAttachmentContractResource GetIssueAttachmentContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiIssueAttachmentResource"/> object. </returns>
+        public virtual ApiIssueAttachmentResource GetApiIssueAttachmentResource(ResourceIdentifier id)
         {
-            IssueAttachmentContractResource.ValidateResourceId(id);
-            return new IssueAttachmentContractResource(Client, id);
+            ApiIssueAttachmentResource.ValidateResourceId(id);
+            return new ApiIssueAttachmentResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="TagDescriptionContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiTagDescriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="TagDescriptionContractResource"/> object. </returns>
-        public virtual TagDescriptionContractResource GetTagDescriptionContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiTagDescriptionResource"/> object. </returns>
+        public virtual ApiTagDescriptionResource GetApiTagDescriptionResource(ResourceIdentifier id)
         {
-            TagDescriptionContractResource.ValidateResourceId(id);
-            return new TagDescriptionContractResource(Client, id);
+            ApiTagDescriptionResource.ValidateResourceId(id);
+            return new ApiTagDescriptionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ApiWikiResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -584,13 +584,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new AuthorizationAccessPolicyContractResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AuthorizationServerContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementAuthorizationServerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AuthorizationServerContractResource"/> object. </returns>
-        public virtual AuthorizationServerContractResource GetAuthorizationServerContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementAuthorizationServerResource"/> object. </returns>
+        public virtual ApiManagementAuthorizationServerResource GetApiManagementAuthorizationServerResource(ResourceIdentifier id)
         {
-            AuthorizationServerContractResource.ValidateResourceId(id);
-            return new AuthorizationServerContractResource(Client, id);
+            ApiManagementAuthorizationServerResource.ValidateResourceId(id);
+            return new ApiManagementAuthorizationServerResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="BackendResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -602,13 +602,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new BackendResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CacheContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementCacheResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CacheContractResource"/> object. </returns>
-        public virtual CacheContractResource GetCacheContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementCacheResource"/> object. </returns>
+        public virtual ApiManagementCacheResource GetApiManagementCacheResource(ResourceIdentifier id)
         {
-            CacheContractResource.ValidateResourceId(id);
-            return new CacheContractResource(Client, id);
+            ApiManagementCacheResource.ValidateResourceId(id);
+            return new ApiManagementCacheResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CertificateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -638,13 +638,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new ContentItemContractResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DeletedServiceContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementDeletedServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeletedServiceContractResource"/> object. </returns>
-        public virtual DeletedServiceContractResource GetDeletedServiceContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementDeletedServiceResource"/> object. </returns>
+        public virtual ApiManagementDeletedServiceResource GetApiManagementDeletedServiceResource(ResourceIdentifier id)
         {
-            DeletedServiceContractResource.ValidateResourceId(id);
-            return new DeletedServiceContractResource(Client, id);
+            ApiManagementDeletedServiceResource.ValidateResourceId(id);
+            return new ApiManagementDeletedServiceResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DocumentationContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -656,13 +656,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new DocumentationContractResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EmailTemplateContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementEmailTemplateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EmailTemplateContractResource"/> object. </returns>
-        public virtual EmailTemplateContractResource GetEmailTemplateContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementEmailTemplateResource"/> object. </returns>
+        public virtual ApiManagementEmailTemplateResource GetApiManagementEmailTemplateResource(ResourceIdentifier id)
         {
-            EmailTemplateContractResource.ValidateResourceId(id);
-            return new EmailTemplateContractResource(Client, id);
+            ApiManagementEmailTemplateResource.ValidateResourceId(id);
+            return new ApiManagementEmailTemplateResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ApiManagementGatewayConfigConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -683,31 +683,31 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new GatewayHostnameBindingResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="GatewayContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiGatewayResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GatewayContractResource"/> object. </returns>
-        public virtual GatewayContractResource GetGatewayContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiGatewayResource"/> object. </returns>
+        public virtual ApiGatewayResource GetApiGatewayResource(ResourceIdentifier id)
         {
-            GatewayContractResource.ValidateResourceId(id);
-            return new GatewayContractResource(Client, id);
+            ApiGatewayResource.ValidateResourceId(id);
+            return new ApiGatewayResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="GatewayHostnameConfigurationContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementGatewayHostnameConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GatewayHostnameConfigurationContractResource"/> object. </returns>
-        public virtual GatewayHostnameConfigurationContractResource GetGatewayHostnameConfigurationContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementGatewayHostnameConfigurationResource"/> object. </returns>
+        public virtual ApiManagementGatewayHostnameConfigurationResource GetApiManagementGatewayHostnameConfigurationResource(ResourceIdentifier id)
         {
-            GatewayHostnameConfigurationContractResource.ValidateResourceId(id);
-            return new GatewayHostnameConfigurationContractResource(Client, id);
+            ApiManagementGatewayHostnameConfigurationResource.ValidateResourceId(id);
+            return new ApiManagementGatewayHostnameConfigurationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="GatewayCertificateAuthorityContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementGatewayCertificateAuthorityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GatewayCertificateAuthorityContractResource"/> object. </returns>
-        public virtual GatewayCertificateAuthorityContractResource GetGatewayCertificateAuthorityContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementGatewayCertificateAuthorityResource"/> object. </returns>
+        public virtual ApiManagementGatewayCertificateAuthorityResource GetApiManagementGatewayCertificateAuthorityResource(ResourceIdentifier id)
         {
-            GatewayCertificateAuthorityContractResource.ValidateResourceId(id);
-            return new GatewayCertificateAuthorityContractResource(Client, id);
+            ApiManagementGatewayCertificateAuthorityResource.ValidateResourceId(id);
+            return new ApiManagementGatewayCertificateAuthorityResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="GroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -719,13 +719,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new GroupResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="IdentityProviderContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementIdentityProviderResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="IdentityProviderContractResource"/> object. </returns>
-        public virtual IdentityProviderContractResource GetIdentityProviderContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementIdentityProviderResource"/> object. </returns>
+        public virtual ApiManagementIdentityProviderResource GetApiManagementIdentityProviderResource(ResourceIdentifier id)
         {
-            IdentityProviderContractResource.ValidateResourceId(id);
-            return new IdentityProviderContractResource(Client, id);
+            ApiManagementIdentityProviderResource.ValidateResourceId(id);
+            return new ApiManagementIdentityProviderResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="LoggerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -809,13 +809,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new ClientApplicationProductLinkContractResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="PortalRevisionContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementPortalRevisionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PortalRevisionContractResource"/> object. </returns>
-        public virtual PortalRevisionContractResource GetPortalRevisionContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementPortalRevisionResource"/> object. </returns>
+        public virtual ApiManagementPortalRevisionResource GetApiManagementPortalRevisionResource(ResourceIdentifier id)
         {
-            PortalRevisionContractResource.ValidateResourceId(id);
-            return new PortalRevisionContractResource(Client, id);
+            ApiManagementPortalRevisionResource.ValidateResourceId(id);
+            return new ApiManagementPortalRevisionResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ApiManagementPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -827,13 +827,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new ApiManagementPrivateEndpointConnectionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="PrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="PrivateLinkResource"/> object. </returns>
-        public virtual PrivateLinkResource GetPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementPrivateLinkResource"/> object. </returns>
+        public virtual ApiManagementPrivateLinkResource GetApiManagementPrivateLinkResource(ResourceIdentifier id)
         {
-            PrivateLinkResource.ValidateResourceId(id);
-            return new PrivateLinkResource(Client, id);
+            ApiManagementPrivateLinkResource.ValidateResourceId(id);
+            return new ApiManagementPrivateLinkResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ProductApiLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -863,13 +863,13 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new GlobalSchemaResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="TenantSettingsContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementTenantSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="TenantSettingsContractResource"/> object. </returns>
-        public virtual TenantSettingsContractResource GetTenantSettingsContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementTenantSettingResource"/> object. </returns>
+        public virtual ApiManagementTenantSettingResource GetApiManagementTenantSettingResource(ResourceIdentifier id)
         {
-            TenantSettingsContractResource.ValidateResourceId(id);
-            return new TenantSettingsContractResource(Client, id);
+            ApiManagementTenantSettingResource.ValidateResourceId(id);
+            return new ApiManagementTenantSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SubscriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -908,22 +908,22 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
             return new TagProductLinkResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AccessInformationContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="TenantAccessInfoResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AccessInformationContractResource"/> object. </returns>
-        public virtual AccessInformationContractResource GetAccessInformationContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="TenantAccessInfoResource"/> object. </returns>
+        public virtual TenantAccessInfoResource GetTenantAccessInfoResource(ResourceIdentifier id)
         {
-            AccessInformationContractResource.ValidateResourceId(id);
-            return new AccessInformationContractResource(Client, id);
+            TenantAccessInfoResource.ValidateResourceId(id);
+            return new TenantAccessInfoResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="UserContractResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ApiManagementUserResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="UserContractResource"/> object. </returns>
-        public virtual UserContractResource GetUserContractResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ApiManagementUserResource"/> object. </returns>
+        public virtual ApiManagementUserResource GetApiManagementUserResource(ResourceIdentifier id)
         {
-            UserContractResource.ValidateResourceId(id);
-            return new UserContractResource(Client, id);
+            ApiManagementUserResource.ValidateResourceId(id);
+            return new ApiManagementUserResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ApiManagementWorkspaceLinksResource"/> along with the instance operations that can be performed on it but with no data. </summary>

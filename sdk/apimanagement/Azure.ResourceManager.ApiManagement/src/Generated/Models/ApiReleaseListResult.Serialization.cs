@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ApiReleaseContractData item in Value)
+                foreach (ApiReleaseData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<ApiReleaseContractData> value = default;
+            IReadOnlyList<ApiReleaseData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<ApiReleaseContractData> array = new List<ApiReleaseContractData>();
+                    List<ApiReleaseData> array = new List<ApiReleaseData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApiReleaseContractData.DeserializeApiReleaseContractData(item, options));
+                        array.Add(ApiReleaseData.DeserializeApiReleaseData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new ApiReleaseListResult(value ?? new ChangeTrackingList<ApiReleaseContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new ApiReleaseListResult(value ?? new ChangeTrackingList<ApiReleaseData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

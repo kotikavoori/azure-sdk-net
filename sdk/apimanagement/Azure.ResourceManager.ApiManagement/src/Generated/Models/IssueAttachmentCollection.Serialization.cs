@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (IssueAttachmentContractData item in Value)
+                foreach (ApiIssueAttachmentData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<IssueAttachmentContractData> value = default;
+            IReadOnlyList<ApiIssueAttachmentData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<IssueAttachmentContractData> array = new List<IssueAttachmentContractData>();
+                    List<ApiIssueAttachmentData> array = new List<ApiIssueAttachmentData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(IssueAttachmentContractData.DeserializeIssueAttachmentContractData(item, options));
+                        array.Add(ApiIssueAttachmentData.DeserializeApiIssueAttachmentData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new IssueAttachmentCollection(value ?? new ChangeTrackingList<IssueAttachmentContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new IssueAttachmentCollection(value ?? new ChangeTrackingList<ApiIssueAttachmentData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

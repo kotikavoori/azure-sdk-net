@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly ApiTool _apiToolRestClient;
         private readonly ClientDiagnostics _apiWikiClientDiagnostics;
         private readonly ApiWiki _apiWikiRestClient;
-        private readonly ApiContractData _data;
+        private readonly ApiData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/apis";
 
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="ApiResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ApiResource(ArmClient client, ApiContractData data) : this(client, data.Id)
+        internal ApiResource(ArmClient client, ApiData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual ApiContractData Data
+        public virtual ApiData Data
         {
             get
             {
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -230,7 +230,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, ApiUpdateContract.ToRequestContent(apiUpdateContract), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -340,7 +340,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _apiRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, ApiUpdateContract.ToRequestContent(apiUpdateContract), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApiContractData> response = Response.FromValue(ApiContractData.FromResponse(result), result);
+                Response<ApiData> response = Response.FromValue(ApiData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ProductContractData, WorkspaceProductResource>(new ApiProductGetByApisAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementProductData, WorkspaceProductResource>(new ApiProductGetByApisAsyncCollectionResultOfT(
                 _apiProductRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -628,7 +628,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ProductContractData, WorkspaceProductResource>(new ApiProductGetByApisCollectionResultOfT(
+            return new PageableWrapper<ApiManagementProductData, WorkspaceProductResource>(new ApiProductGetByApisCollectionResultOfT(
                 _apiProductRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -2030,11 +2030,11 @@ namespace Azure.ResourceManager.ApiManagement
             return GetApiIssues().Get(issueId, expandCommentsAttachments, cancellationToken);
         }
 
-        /// <summary> Gets a collection of TagDescriptionContracts in the <see cref="ApiResource"/>. </summary>
-        /// <returns> An object representing collection of TagDescriptionContracts and their operations over a TagDescriptionContractResource. </returns>
-        public virtual TagDescriptionContractCollection GetTagDescriptionContracts()
+        /// <summary> Gets a collection of ApiTagDescriptions in the <see cref="ApiResource"/>. </summary>
+        /// <returns> An object representing collection of ApiTagDescriptions and their operations over a ApiTagDescriptionResource. </returns>
+        public virtual ApiTagDescriptionCollection GetApiTagDescriptions()
         {
-            return GetCachedClient(client => new TagDescriptionContractCollection(client, Id));
+            return GetCachedClient(client => new ApiTagDescriptionCollection(client, Id));
         }
 
         /// <summary> Get Tag description in scope of API. </summary>
@@ -2043,11 +2043,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="tagDescriptionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="tagDescriptionId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<TagDescriptionContractResource>> GetTagDescriptionContractAsync(string tagDescriptionId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiTagDescriptionResource>> GetApiTagDescriptionAsync(string tagDescriptionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(tagDescriptionId, nameof(tagDescriptionId));
 
-            return await GetTagDescriptionContracts().GetAsync(tagDescriptionId, cancellationToken).ConfigureAwait(false);
+            return await GetApiTagDescriptions().GetAsync(tagDescriptionId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get Tag description in scope of API. </summary>
@@ -2056,11 +2056,11 @@ namespace Azure.ResourceManager.ApiManagement
         /// <exception cref="ArgumentNullException"> <paramref name="tagDescriptionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="tagDescriptionId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<TagDescriptionContractResource> GetTagDescriptionContract(string tagDescriptionId, CancellationToken cancellationToken = default)
+        public virtual Response<ApiTagDescriptionResource> GetApiTagDescription(string tagDescriptionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(tagDescriptionId, nameof(tagDescriptionId));
 
-            return GetTagDescriptionContracts().Get(tagDescriptionId, cancellationToken);
+            return GetApiTagDescriptions().Get(tagDescriptionId, cancellationToken);
         }
 
         /// <summary> Gets an object representing a <see cref="ApiWikiResource"/> along with the instance operations that can be performed on it in the <see cref="ApiResource"/>. </summary>

@@ -15,7 +15,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class ApiIssueAttachmentGetByServiceAsyncCollectionResultOfT : AsyncPageable<IssueAttachmentContractData>
+    internal partial class ApiIssueAttachmentGetByServiceAsyncCollectionResultOfT : AsyncPageable<ApiIssueAttachmentData>
     {
         private readonly ApiIssueAttachment _client;
         private readonly string _subscriptionId;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of ApiIssueAttachmentGetByServiceAsyncCollectionResultOfT as an enumerable collection. </returns>
-        public override async IAsyncEnumerable<Page<IssueAttachmentContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override async IAsyncEnumerable<Page<ApiIssueAttachmentData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 IssueAttachmentCollection result = IssueAttachmentCollection.FromResponse(response);
-                yield return Page<IssueAttachmentContractData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiIssueAttachmentData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.ApiManagement
         private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetByServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _serviceName, _apiId, _issueId, _filter, _top, _skip, _context) : _client.CreateGetByServiceRequest(_subscriptionId, _resourceGroupName, _serviceName, _apiId, _issueId, _filter, _top, _skip, _context);
-            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("IssueAttachmentContractCollection.GetAll");
+            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope("ApiIssueAttachmentCollection.GetAll");
             scope.Start();
             try
             {

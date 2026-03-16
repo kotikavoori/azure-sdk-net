@@ -72,11 +72,11 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
 
         private OperationsResults OperationsResultsRestClient => _operationsResultsRestClient ??= new OperationsResults(OperationsResultsClientDiagnostics, Pipeline, Endpoint, "2025-03-01-preview");
 
-        /// <summary> Gets a collection of DeletedServiceContracts in the <see cref="Resources.SubscriptionResource"/>. </summary>
-        /// <returns> An object representing collection of DeletedServiceContracts and their operations over a DeletedServiceContractResource. </returns>
-        public virtual DeletedServiceContractCollection GetDeletedServiceContracts()
+        /// <summary> Gets a collection of ApiManagementDeletedServices in the <see cref="Resources.SubscriptionResource"/>. </summary>
+        /// <returns> An object representing collection of ApiManagementDeletedServices and their operations over a ApiManagementDeletedServiceResource. </returns>
+        public virtual ApiManagementDeletedServiceCollection GetApiManagementDeletedServices()
         {
-            return GetCachedClient(client => new DeletedServiceContractCollection(client, Id));
+            return GetCachedClient(client => new ApiManagementDeletedServiceCollection(client, Id));
         }
 
         /// <summary>
@@ -102,11 +102,11 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DeletedServiceContractResource>> GetDeletedServiceContractAsync(AzureLocation location, string serviceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementDeletedServiceResource>> GetApiManagementDeletedServiceAsync(AzureLocation location, string serviceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
 
-            return await GetDeletedServiceContracts().GetAsync(location, serviceName, cancellationToken).ConfigureAwait(false);
+            return await GetApiManagementDeletedServices().GetAsync(location, serviceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -132,11 +132,11 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="serviceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serviceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DeletedServiceContractResource> GetDeletedServiceContract(AzureLocation location, string serviceName, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementDeletedServiceResource> GetApiManagementDeletedService(AzureLocation location, string serviceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serviceName, nameof(serviceName));
 
-            return GetDeletedServiceContracts().Get(location, serviceName, cancellationToken);
+            return GetApiManagementDeletedServices().Get(location, serviceName, cancellationToken);
         }
 
         /// <summary>
@@ -453,14 +453,14 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DeletedServiceContractResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DeletedServiceContractResource> GetBySubscriptionAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApiManagementDeletedServiceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ApiManagementDeletedServiceResource> GetBySubscriptionAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeletedServiceContractData, DeletedServiceContractResource>(new DeletedServicesGetBySubscriptionAsyncCollectionResultOfT(DeletedServicesRestClient, Id.SubscriptionId, context), data => new DeletedServiceContractResource(Client, data));
+            return new AsyncPageableWrapper<ApiManagementDeletedServiceData, ApiManagementDeletedServiceResource>(new DeletedServicesGetBySubscriptionAsyncCollectionResultOfT(DeletedServicesRestClient, Id.SubscriptionId, context), data => new ApiManagementDeletedServiceResource(Client, data));
         }
 
         /// <summary>
@@ -481,14 +481,14 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DeletedServiceContractResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DeletedServiceContractResource> GetBySubscription(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApiManagementDeletedServiceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ApiManagementDeletedServiceResource> GetBySubscription(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeletedServiceContractData, DeletedServiceContractResource>(new DeletedServicesGetBySubscriptionCollectionResultOfT(DeletedServicesRestClient, Id.SubscriptionId, context), data => new DeletedServiceContractResource(Client, data));
+            return new PageableWrapper<ApiManagementDeletedServiceData, ApiManagementDeletedServiceResource>(new DeletedServicesGetBySubscriptionCollectionResultOfT(DeletedServicesRestClient, Id.SubscriptionId, context), data => new ApiManagementDeletedServiceResource(Client, data));
         }
 
         /// <summary>

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (GlobalSchemaContractData item in Value)
+                foreach (ApiManagementGlobalSchemaData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<GlobalSchemaContractData> value = default;
+            IReadOnlyList<ApiManagementGlobalSchemaData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<GlobalSchemaContractData> array = new List<GlobalSchemaContractData>();
+                    List<ApiManagementGlobalSchemaData> array = new List<ApiManagementGlobalSchemaData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GlobalSchemaContractData.DeserializeGlobalSchemaContractData(item, options));
+                        array.Add(ApiManagementGlobalSchemaData.DeserializeApiManagementGlobalSchemaData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new GlobalSchemaListResult(value ?? new ChangeTrackingList<GlobalSchemaContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new GlobalSchemaListResult(value ?? new ChangeTrackingList<ApiManagementGlobalSchemaData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (EmailTemplateContractData item in Value)
+                foreach (ApiManagementEmailTemplateData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<EmailTemplateContractData> value = default;
+            IList<ApiManagementEmailTemplateData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<EmailTemplateContractData> array = new List<EmailTemplateContractData>();
+                    List<ApiManagementEmailTemplateData> array = new List<ApiManagementEmailTemplateData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmailTemplateContractData.DeserializeEmailTemplateContractData(item, options));
+                        array.Add(ApiManagementEmailTemplateData.DeserializeApiManagementEmailTemplateData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new EmailTemplateCollection(value ?? new ChangeTrackingList<EmailTemplateContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new EmailTemplateCollection(value ?? new ChangeTrackingList<ApiManagementEmailTemplateData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

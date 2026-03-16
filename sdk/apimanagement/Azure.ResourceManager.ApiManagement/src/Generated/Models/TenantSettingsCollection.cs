@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="TenantSettingsCollection"/>. </summary>
         internal TenantSettingsCollection()
         {
-            Value = new ChangeTrackingList<TenantSettingsContractData>();
+            Value = new ChangeTrackingList<ApiManagementTenantSettingData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="TenantSettingsCollection"/>. </summary>
         /// <param name="value"> Page values. </param>
         /// <param name="nextLink"> Next page link if any. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TenantSettingsCollection(IReadOnlyList<TenantSettingsContractData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TenantSettingsCollection(IReadOnlyList<ApiManagementTenantSettingData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Page values. </summary>
         [WirePath("value")]
-        public IReadOnlyList<TenantSettingsContractData> Value { get; }
+        public IReadOnlyList<ApiManagementTenantSettingData> Value { get; }
 
         /// <summary> Next page link if any. </summary>
         [WirePath("nextLink")]

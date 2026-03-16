@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="GlobalSchemaContractProperties"/>. </summary>
         /// <param name="schemaType"> Schema Type. Immutable. </param>
-        public GlobalSchemaContractProperties(SchemaType schemaType)
+        public GlobalSchemaContractProperties(ApiSchemaType schemaType)
         {
             SchemaType = schemaType;
         }
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="document"> Global Schema document object for json-based schema formats(e.g. json schema). </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GlobalSchemaContractProperties(SchemaType schemaType, string description, BinaryData value, BinaryData document, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GlobalSchemaContractProperties(ApiSchemaType schemaType, string description, BinaryData value, BinaryData document, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SchemaType = schemaType;
             Description = description;
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Schema Type. Immutable. </summary>
         [WirePath("schemaType")]
-        public SchemaType SchemaType { get; set; }
+        public ApiSchemaType SchemaType { get; set; }
 
         /// <summary> Free-form schema entity description. </summary>
         [WirePath("description")]

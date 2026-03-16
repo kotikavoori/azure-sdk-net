@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly NotificationRecipientUser _notificationRecipientUserRestClient;
         private readonly ClientDiagnostics _notificationRecipientEmailClientDiagnostics;
         private readonly NotificationRecipientEmail _notificationRecipientEmailRestClient;
-        private readonly NotificationContractData _data;
+        private readonly ApiManagementNotificationData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/notifications";
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="NotificationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal NotificationResource(ArmClient client, NotificationContractData data) : this(client, data.Id)
+        internal NotificationResource(ArmClient client, ApiManagementNotificationData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual NotificationContractData Data
+        public virtual ApiManagementNotificationData Data
         {
             get
             {
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1020,7 +1020,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<NotificationResource> operation = new ApiManagementArmOperation<NotificationResource>(Response.FromValue(new NotificationResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -1073,7 +1073,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _notificationRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<NotificationResource> operation = new ApiManagementArmOperation<NotificationResource>(Response.FromValue(new NotificationResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);

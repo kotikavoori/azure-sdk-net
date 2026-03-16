@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (GroupContractData item in Value)
+                foreach (ApiManagementGroupData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IList<GroupContractData> value = default;
+            IList<ApiManagementGroupData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<GroupContractData> array = new List<GroupContractData>();
+                    List<ApiManagementGroupData> array = new List<ApiManagementGroupData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GroupContractData.DeserializeGroupContractData(item, options));
+                        array.Add(ApiManagementGroupData.DeserializeApiManagementGroupData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new GroupListResult(value ?? new ChangeTrackingList<GroupContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new GroupListResult(value ?? new ChangeTrackingList<ApiManagementGroupData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

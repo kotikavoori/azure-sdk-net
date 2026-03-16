@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (OperationContractData item in Value)
+                foreach (ApiOperationData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<OperationContractData> value = default;
+            IReadOnlyList<ApiOperationData> value = default;
             long? count = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,10 +156,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<OperationContractData> array = new List<OperationContractData>();
+                    List<ApiOperationData> array = new List<ApiOperationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OperationContractData.DeserializeOperationContractData(item, options));
+                        array.Add(ApiOperationData.DeserializeApiOperationData(item, options));
                     }
                     value = array;
                     continue;
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new OperationCollection(value ?? new ChangeTrackingList<OperationContractData>(), count, nextLink, additionalBinaryDataProperties);
+            return new OperationCollection(value ?? new ChangeTrackingList<ApiOperationData>(), count, nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -14,7 +14,7 @@ using Azure.ResourceManager.ApiManagement.Models;
 
 namespace Azure.ResourceManager.ApiManagement
 {
-    internal partial class WorkspaceApiOperationGetByApiCollectionResultOfT : Pageable<OperationContractData>
+    internal partial class WorkspaceApiOperationGetByApiCollectionResultOfT : Pageable<ApiOperationData>
     {
         private readonly WorkspaceApiOperation _client;
         private readonly string _subscriptionId;
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <returns> The pages of WorkspaceApiOperationGetByApiCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<OperationContractData>> AsPages(string continuationToken, int? pageSizeHint)
+        public override IEnumerable<Page<ApiOperationData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken) : null;
             while (true)
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.ApiManagement
                     yield break;
                 }
                 OperationCollection result = OperationCollection.FromResponse(response);
-                yield return Page<OperationContractData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<ApiOperationData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
                 {

@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ApiManagement
         private readonly WorkspaceNotificationRecipientUser _workspaceNotificationRecipientUserRestClient;
         private readonly ClientDiagnostics _workspaceNotificationRecipientEmailClientDiagnostics;
         private readonly WorkspaceNotificationRecipientEmail _workspaceNotificationRecipientEmailRestClient;
-        private readonly NotificationContractData _data;
+        private readonly ApiManagementNotificationData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/service/workspaces/notifications";
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <summary> Initializes a new instance of <see cref="WorkspaceNotificationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal WorkspaceNotificationResource(ArmClient client, NotificationContractData data) : this(client, data.Id)
+        internal WorkspaceNotificationResource(ArmClient client, ApiManagementNotificationData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ApiManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual NotificationContractData Data
+        public virtual ApiManagementNotificationData Data
         {
             get
             {
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1021,7 +1021,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceNotificationResource> operation = new ApiManagementArmOperation<WorkspaceNotificationResource>(Response.FromValue(new WorkspaceNotificationResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -1074,7 +1074,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<NotificationContractData> response = Response.FromValue(NotificationContractData.FromResponse(result), result);
+                Response<ApiManagementNotificationData> response = Response.FromValue(ApiManagementNotificationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 ApiManagementArmOperation<WorkspaceNotificationResource> operation = new ApiManagementArmOperation<WorkspaceNotificationResource>(Response.FromValue(new WorkspaceNotificationResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
