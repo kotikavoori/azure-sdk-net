@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Describes on which protocols the operations in this API can be invoked. </summary>
-        public IList<Protocol> Protocols
+        public IList<ApiOperationInvokableProtocol> Protocols
         {
             get
             {

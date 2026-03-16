@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.PolicyFragmentCollection result = Models.PolicyFragmentCollection.FromResponse(response);
+                PolicyFragmentListResult result = PolicyFragmentListResult.FromResponse(response);
                 yield return Page<PolicyFragmentContractData>.FromValues((IReadOnlyList<PolicyFragmentContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

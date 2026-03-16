@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.ProductApiLinkCollection result = Models.ProductApiLinkCollection.FromResponse(response);
+                ProductApiLinkListResult result = ProductApiLinkListResult.FromResponse(response);
                 yield return Page<ProductApiLinkContractData>.FromValues((IReadOnlyList<ProductApiLinkContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

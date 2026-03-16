@@ -919,7 +919,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> Parameters supplied to the Apply Network Configuration operation. If the parameters are empty, all the regions in which the Api Management service is deployed will be updated sequentially without incurring downtime in the region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<ArmOperation<ApiManagementServiceResource>> ApplyNetworkConfigurationUpdatesAsync(WaitUntil waitUntil, ApiManagementServiceApplyNetworkConfigurationParameters content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ApiManagementServiceResource>> ApplyNetworkConfigurationUpdatesAsync(WaitUntil waitUntil, ApiManagementServiceApplyNetworkConfigurationContent content = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _apiManagementServiceClientDiagnostics.CreateScope("ApiManagementServiceResource.ApplyNetworkConfigurationUpdates");
             scope.Start();
@@ -929,7 +929,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceRestClient.CreateApplyNetworkConfigurationUpdatesRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceApplyNetworkConfigurationParameters.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceRestClient.CreateApplyNetworkConfigurationUpdatesRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceApplyNetworkConfigurationContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<ApiManagementServiceResource> operation = new ApiManagementArmOperation<ApiManagementServiceResource>(
                     new ApiManagementServiceResourceOperationSource(Client),
@@ -975,7 +975,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> Parameters supplied to the Apply Network Configuration operation. If the parameters are empty, all the regions in which the Api Management service is deployed will be updated sequentially without incurring downtime in the region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual ArmOperation<ApiManagementServiceResource> ApplyNetworkConfigurationUpdates(WaitUntil waitUntil, ApiManagementServiceApplyNetworkConfigurationParameters content = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ApiManagementServiceResource> ApplyNetworkConfigurationUpdates(WaitUntil waitUntil, ApiManagementServiceApplyNetworkConfigurationContent content = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _apiManagementServiceClientDiagnostics.CreateScope("ApiManagementServiceResource.ApplyNetworkConfigurationUpdates");
             scope.Start();
@@ -985,7 +985,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceRestClient.CreateApplyNetworkConfigurationUpdatesRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceApplyNetworkConfigurationParameters.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceRestClient.CreateApplyNetworkConfigurationUpdatesRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceApplyNetworkConfigurationContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<ApiManagementServiceResource> operation = new ApiManagementArmOperation<ApiManagementServiceResource>(
                     new ApiManagementServiceResourceOperationSource(Client),
@@ -1032,7 +1032,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Parameters supplied to the ApiManagementService_Backup operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<ApiManagementServiceResource>> BackupAsync(WaitUntil waitUntil, ApiManagementServiceBackupRestoreParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ApiManagementServiceResource>> BackupAsync(WaitUntil waitUntil, ApiManagementServiceBackupRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1044,7 +1044,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceRestClient.CreateBackupRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreParameters.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceRestClient.CreateBackupRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<ApiManagementServiceResource> operation = new ApiManagementArmOperation<ApiManagementServiceResource>(
                     new ApiManagementServiceResourceOperationSource(Client),
@@ -1091,7 +1091,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Parameters supplied to the ApiManagementService_Backup operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<ApiManagementServiceResource> Backup(WaitUntil waitUntil, ApiManagementServiceBackupRestoreParameters content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ApiManagementServiceResource> Backup(WaitUntil waitUntil, ApiManagementServiceBackupRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1103,7 +1103,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceRestClient.CreateBackupRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreParameters.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceRestClient.CreateBackupRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<ApiManagementServiceResource> operation = new ApiManagementArmOperation<ApiManagementServiceResource>(
                     new ApiManagementServiceResourceOperationSource(Client),
@@ -2732,7 +2732,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Connectivity Check request parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<ConnectivityCheckResponse>> PerformConnectivityCheckAsyncAsync(WaitUntil waitUntil, ConnectivityCheckRequest content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ConnectivityCheckResult>> PerformConnectivityCheckAsyncAsync(WaitUntil waitUntil, ConnectivityCheckContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -2744,10 +2744,10 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceResourcesRestClient.CreatePerformConnectivityCheckAsyncRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ConnectivityCheckRequest.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceResourcesRestClient.CreatePerformConnectivityCheckAsyncRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ConnectivityCheckContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ApiManagementArmOperation<ConnectivityCheckResponse> operation = new ApiManagementArmOperation<ConnectivityCheckResponse>(
-                    new ConnectivityCheckResponseOperationSource(),
+                ApiManagementArmOperation<ConnectivityCheckResult> operation = new ApiManagementArmOperation<ConnectivityCheckResult>(
+                    new ConnectivityCheckResultOperationSource(),
                     _apiManagementServiceResourcesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -2791,7 +2791,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Connectivity Check request parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<ConnectivityCheckResponse> PerformConnectivityCheckAsync(WaitUntil waitUntil, ConnectivityCheckRequest content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ConnectivityCheckResult> PerformConnectivityCheckAsync(WaitUntil waitUntil, ConnectivityCheckContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -2803,10 +2803,10 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceResourcesRestClient.CreatePerformConnectivityCheckAsyncRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ConnectivityCheckRequest.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceResourcesRestClient.CreatePerformConnectivityCheckAsyncRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ConnectivityCheckContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ApiManagementArmOperation<ConnectivityCheckResponse> operation = new ApiManagementArmOperation<ConnectivityCheckResponse>(
-                    new ConnectivityCheckResponseOperationSource(),
+                ApiManagementArmOperation<ConnectivityCheckResult> operation = new ApiManagementArmOperation<ConnectivityCheckResult>(
+                    new ConnectivityCheckResultOperationSource(),
                     _apiManagementServiceResourcesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -2848,7 +2848,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </summary>
         /// <param name="scope"> Policy scope. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<PolicyDescriptionCollection>> GetByServiceAsync(PolicyScopeContract? scope = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PolicyDescriptionListResult>> GetByServiceAsync(PolicyScopeContract? scope = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope0 = _policyDescriptionClientDiagnostics.CreateScope("ApiManagementServiceResource.GetByService");
             scope0.Start();
@@ -2860,7 +2860,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _policyDescriptionRestClient.CreateGetByServiceRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, scope?.ToString(), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PolicyDescriptionCollection> response = Response.FromValue(PolicyDescriptionCollection.FromResponse(result), result);
+                Response<PolicyDescriptionListResult> response = Response.FromValue(PolicyDescriptionListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -2897,7 +2897,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </summary>
         /// <param name="scope"> Policy scope. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<PolicyDescriptionCollection> GetByService(PolicyScopeContract? scope = default, CancellationToken cancellationToken = default)
+        public virtual Response<PolicyDescriptionListResult> GetByService(PolicyScopeContract? scope = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope0 = _policyDescriptionClientDiagnostics.CreateScope("ApiManagementServiceResource.GetByService");
             scope0.Start();
@@ -2909,7 +2909,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _policyDescriptionRestClient.CreateGetByServiceRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, scope?.ToString(), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PolicyDescriptionCollection> response = Response.FromValue(PolicyDescriptionCollection.FromResponse(result), result);
+                Response<PolicyDescriptionListResult> response = Response.FromValue(PolicyDescriptionListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -2945,7 +2945,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<PortalSettingsCollection>> PortalSettingsGetByServiceAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PortalSettingsListResult>> PortalSettingsGetByServiceAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _portalSettingsClientDiagnostics.CreateScope("ApiManagementServiceResource.PortalSettingsGetByService");
             scope.Start();
@@ -2957,7 +2957,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _portalSettingsRestClient.CreatePortalSettingsGetByServiceRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PortalSettingsCollection> response = Response.FromValue(PortalSettingsCollection.FromResponse(result), result);
+                Response<PortalSettingsListResult> response = Response.FromValue(PortalSettingsListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -2993,7 +2993,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<PortalSettingsCollection> PortalSettingsGetByService(CancellationToken cancellationToken = default)
+        public virtual Response<PortalSettingsListResult> PortalSettingsGetByService(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _portalSettingsClientDiagnostics.CreateScope("ApiManagementServiceResource.PortalSettingsGetByService");
             scope.Start();
@@ -3005,7 +3005,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _portalSettingsRestClient.CreatePortalSettingsGetByServiceRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PortalSettingsCollection> response = Response.FromValue(PortalSettingsCollection.FromResponse(result), result);
+                Response<PortalSettingsListResult> response = Response.FromValue(PortalSettingsListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -3134,7 +3134,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="quotaCounterKey"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="quotaCounterKey"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<QuotaCounterCollection>> GetByServiceAsync(string quotaCounterKey, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<QuotaCounterListResult>> GetByServiceAsync(string quotaCounterKey, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(quotaCounterKey, nameof(quotaCounterKey));
 
@@ -3148,7 +3148,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _quotaByCounterKeysRestClient.CreateGetByServiceRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, quotaCounterKey, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<QuotaCounterCollection> response = Response.FromValue(QuotaCounterCollection.FromResponse(result), result);
+                Response<QuotaCounterListResult> response = Response.FromValue(QuotaCounterListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -3187,7 +3187,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="quotaCounterKey"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="quotaCounterKey"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<QuotaCounterCollection> GetByService(string quotaCounterKey, CancellationToken cancellationToken = default)
+        public virtual Response<QuotaCounterListResult> GetByService(string quotaCounterKey, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(quotaCounterKey, nameof(quotaCounterKey));
 
@@ -3201,7 +3201,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _quotaByCounterKeysRestClient.CreateGetByServiceRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, quotaCounterKey, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<QuotaCounterCollection> response = Response.FromValue(QuotaCounterCollection.FromResponse(result), result);
+                Response<QuotaCounterListResult> response = Response.FromValue(QuotaCounterListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -3241,7 +3241,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="quotaCounterKey"/> or <paramref name="quotaCounterValueUpdateContract"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="quotaCounterKey"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<QuotaCounterCollection>> UpdateAsync(string quotaCounterKey, QuotaCounterValueUpdateContract quotaCounterValueUpdateContract, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<QuotaCounterListResult>> UpdateAsync(string quotaCounterKey, QuotaCounterValueUpdateContract quotaCounterValueUpdateContract, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(quotaCounterKey, nameof(quotaCounterKey));
             Argument.AssertNotNull(quotaCounterValueUpdateContract, nameof(quotaCounterValueUpdateContract));
@@ -3256,7 +3256,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _quotaByCounterKeysRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, quotaCounterKey, QuotaCounterValueUpdateContract.ToRequestContent(quotaCounterValueUpdateContract), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<QuotaCounterCollection> response = Response.FromValue(QuotaCounterCollection.FromResponse(result), result);
+                Response<QuotaCounterListResult> response = Response.FromValue(QuotaCounterListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -3296,7 +3296,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="quotaCounterKey"/> or <paramref name="quotaCounterValueUpdateContract"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="quotaCounterKey"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<QuotaCounterCollection> Update(string quotaCounterKey, QuotaCounterValueUpdateContract quotaCounterValueUpdateContract, CancellationToken cancellationToken = default)
+        public virtual Response<QuotaCounterListResult> Update(string quotaCounterKey, QuotaCounterValueUpdateContract quotaCounterValueUpdateContract, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(quotaCounterKey, nameof(quotaCounterKey));
             Argument.AssertNotNull(quotaCounterValueUpdateContract, nameof(quotaCounterValueUpdateContract));
@@ -3311,7 +3311,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _quotaByCounterKeysRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, quotaCounterKey, QuotaCounterValueUpdateContract.ToRequestContent(quotaCounterValueUpdateContract), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<QuotaCounterCollection> response = Response.FromValue(QuotaCounterCollection.FromResponse(result), result);
+                Response<QuotaCounterListResult> response = Response.FromValue(QuotaCounterListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -3748,7 +3748,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Parameters supplied to the Restore API Management service from backup operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<ApiManagementServiceResource>> RestoreAsync(WaitUntil waitUntil, ApiManagementServiceBackupRestoreParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ApiManagementServiceResource>> RestoreAsync(WaitUntil waitUntil, ApiManagementServiceBackupRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -3760,7 +3760,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceRestClient.CreateRestoreRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreParameters.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceRestClient.CreateRestoreRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<ApiManagementServiceResource> operation = new ApiManagementArmOperation<ApiManagementServiceResource>(
                     new ApiManagementServiceResourceOperationSource(Client),
@@ -3807,7 +3807,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Parameters supplied to the Restore API Management service from backup operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<ApiManagementServiceResource> Restore(WaitUntil waitUntil, ApiManagementServiceBackupRestoreParameters content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ApiManagementServiceResource> Restore(WaitUntil waitUntil, ApiManagementServiceBackupRestoreContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -3819,7 +3819,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _apiManagementServiceRestClient.CreateRestoreRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreParameters.ToRequestContent(content), context);
+                HttpMessage message = _apiManagementServiceRestClient.CreateRestoreRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ApiManagementServiceBackupRestoreContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<ApiManagementServiceResource> operation = new ApiManagementArmOperation<ApiManagementServiceResource>(
                     new ApiManagementServiceResourceOperationSource(Client),
@@ -6032,7 +6032,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<ApiManagementPrivateEndpointConnectionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string privateEndpointConnectionName, PrivateEndpointConnectionRequest content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ApiManagementPrivateEndpointConnectionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string privateEndpointConnectionName, PrivateEndpointConnectionContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
             Argument.AssertNotNull(content, nameof(content));
@@ -6045,7 +6045,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _privateEndpointConnectionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, privateEndpointConnectionName, PrivateEndpointConnectionRequest.ToRequestContent(content), context);
+                HttpMessage message = _privateEndpointConnectionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, privateEndpointConnectionName, PrivateEndpointConnectionContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<ApiManagementPrivateEndpointConnectionResource> operation = new ApiManagementArmOperation<ApiManagementPrivateEndpointConnectionResource>(
                     new ApiManagementPrivateEndpointConnectionOperationSource(Client),
@@ -6094,7 +6094,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<ApiManagementPrivateEndpointConnectionResource> CreateOrUpdate(WaitUntil waitUntil, string privateEndpointConnectionName, PrivateEndpointConnectionRequest content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ApiManagementPrivateEndpointConnectionResource> CreateOrUpdate(WaitUntil waitUntil, string privateEndpointConnectionName, PrivateEndpointConnectionContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
             Argument.AssertNotNull(content, nameof(content));
@@ -6107,7 +6107,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _privateEndpointConnectionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, privateEndpointConnectionName, PrivateEndpointConnectionRequest.ToRequestContent(content), context);
+                HttpMessage message = _privateEndpointConnectionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, privateEndpointConnectionName, PrivateEndpointConnectionContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<ApiManagementPrivateEndpointConnectionResource> operation = new ApiManagementArmOperation<ApiManagementPrivateEndpointConnectionResource>(
                     new ApiManagementPrivateEndpointConnectionOperationSource(Client),

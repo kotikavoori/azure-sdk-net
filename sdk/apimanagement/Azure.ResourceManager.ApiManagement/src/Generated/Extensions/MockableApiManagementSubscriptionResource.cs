@@ -271,7 +271,7 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ApiManagementServiceNameAvailabilityResult>> CheckNameAvailabilityAsync(ApiManagementServiceCheckNameAvailabilityParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementServiceNameAvailabilityResult>> CheckNameAvailabilityAsync(ApiManagementServiceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -283,7 +283,7 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ApiManagementServiceRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, ApiManagementServiceCheckNameAvailabilityParameters.ToRequestContent(content), context);
+                HttpMessage message = ApiManagementServiceRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, ApiManagementServiceNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ApiManagementServiceNameAvailabilityResult> response = Response.FromValue(ApiManagementServiceNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ApiManagementServiceNameAvailabilityResult> CheckNameAvailability(ApiManagementServiceCheckNameAvailabilityParameters content, CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementServiceNameAvailabilityResult> CheckNameAvailability(ApiManagementServiceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ApiManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ApiManagementServiceRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, ApiManagementServiceCheckNameAvailabilityParameters.ToRequestContent(content), context);
+                HttpMessage message = ApiManagementServiceRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, ApiManagementServiceNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ApiManagementServiceNameAvailabilityResult> response = Response.FromValue(ApiManagementServiceNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)

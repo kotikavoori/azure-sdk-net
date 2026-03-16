@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="apiVersionSet"> Version set details. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <returns> A new <see cref="ApiManagement.ApiContractData"/> instance for mocking. </returns>
-        public static ApiContractData ApiContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<Protocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default)
+        public static ApiContractData ApiContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default)
         {
             return new ApiContractData(
                 id,
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     displayName,
                     serviceUri,
                     path,
-                    (protocols ?? new ChangeTrackingList<Protocol>()).ToList(),
+                    (protocols ?? new ChangeTrackingList<ApiOperationInvokableProtocol>()).ToList(),
                     apiVersionSet,
                     provisioningState));
         }
@@ -105,9 +105,9 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="apiVersionSet"> Version set details. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <returns> A new <see cref="Models.ApiContractProperties"/> instance for mocking. </returns>
-        public static ApiContractProperties ApiContractProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<Protocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default)
+        public static ApiContractProperties ApiContractProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default)
         {
-            protocols ??= new ChangeTrackingList<Protocol>();
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
 
             return new ApiContractProperties(
                 description,
@@ -234,9 +234,9 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// </param>
         /// <param name="translateRequiredQueryParametersConduct"> Strategy of translating required query parameters to template ones. By default has value 'template'. Possible values: 'template', 'query'. </param>
         /// <returns> A new <see cref="Models.ApiCreateOrUpdateProperties"/> instance for mocking. </returns>
-        public static ApiCreateOrUpdateProperties ApiCreateOrUpdateProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<Protocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default, string value = default, ContentFormat? format = default, ApiCreateOrUpdatePropertiesWsdlSelector wsdlSelector = default, SoapApiType? soapApiType = default, TranslateRequiredQueryParametersConduct? translateRequiredQueryParametersConduct = default)
+        public static ApiCreateOrUpdateProperties ApiCreateOrUpdateProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string sourceApiId = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default, ApiVersionSetContractDetails apiVersionSet = default, string provisioningState = default, string value = default, ContentFormat? format = default, ApiCreateOrUpdatePropertiesWsdlSelector wsdlSelector = default, SoapApiType? soapApiType = default, TranslateRequiredQueryParametersConduct? translateRequiredQueryParametersConduct = default)
         {
-            protocols ??= new ChangeTrackingList<Protocol>();
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
 
             return new ApiCreateOrUpdateProperties(
                 description,
@@ -290,9 +290,9 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
         /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
         /// <returns> A new <see cref="Models.ApiContractUpdateProperties"/> instance for mocking. </returns>
-        public static ApiContractUpdateProperties ApiContractUpdateProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<Protocol> protocols = default)
+        public static ApiContractUpdateProperties ApiContractUpdateProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string displayName = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default)
         {
-            protocols ??= new ChangeTrackingList<Protocol>();
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
 
             return new ApiContractUpdateProperties(
                 description,
@@ -317,27 +317,15 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 protocols.ToList());
         }
 
-        /// <summary> Paged API list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ApiCollection"/> instance for mocking. </returns>
-        public static ApiCollection ApiCollection(IEnumerable<ApiContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ApiContractData>();
-
-            return new ApiCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="source"> Definitions about the connectivity check origin. </param>
         /// <param name="destination"> The connectivity check operation destination. </param>
         /// <param name="preferredIPVersion"> The IP version to be used. Only IPv4 is supported for now. </param>
         /// <param name="protocol"> The request's protocol. Specific protocol configuration can be available based on this selection. The specified destination address must be coherent with this value. </param>
         /// <param name="protocolHttpConfiguration"> Configuration for HTTP or HTTPS requests. </param>
-        /// <returns> A new <see cref="Models.ConnectivityCheckRequest"/> instance for mocking. </returns>
-        public static ConnectivityCheckRequest ConnectivityCheckRequest(ConnectivityCheckRequestSource source = default, ConnectivityCheckRequestDestination destination = default, PreferredIPVersion? preferredIPVersion = default, ConnectivityCheckProtocol? protocol = default, ConnectivityCheckRequestProtocolConfigurationHttpConfiguration protocolHttpConfiguration = default)
+        /// <returns> A new <see cref="Models.ConnectivityCheckContent"/> instance for mocking. </returns>
+        public static ConnectivityCheckContent ConnectivityCheckContent(ConnectivityCheckRequestSource source = default, ConnectivityCheckRequestDestination destination = default, PreferredIPVersion? preferredIPVersion = default, ConnectivityCheckProtocol? protocol = default, ConnectivityCheckRequestProtocolConfigurationHttpConfiguration protocolHttpConfiguration = default)
         {
-            return new ConnectivityCheckRequest(
+            return new ConnectivityCheckContent(
                 source,
                 destination,
                 preferredIPVersion,
@@ -394,12 +382,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="maxLatencyInMs"> Maximum latency in milliseconds. </param>
         /// <param name="probesSent"> Total number of probes sent. </param>
         /// <param name="probesFailed"> Number of failed probes. </param>
-        /// <returns> A new <see cref="Models.ConnectivityCheckResponse"/> instance for mocking. </returns>
-        public static ConnectivityCheckResponse ConnectivityCheckResponse(IEnumerable<ConnectivityHop> hops = default, ConnectionStatus? connectionStatus = default, long? avgLatencyInMs = default, long? minLatencyInMs = default, long? maxLatencyInMs = default, long? probesSent = default, long? probesFailed = default)
+        /// <returns> A new <see cref="Models.ConnectivityCheckResult"/> instance for mocking. </returns>
+        public static ConnectivityCheckResult ConnectivityCheckResult(IEnumerable<ConnectivityHop> hops = default, ConnectionStatus? connectionStatus = default, long? avgLatencyInMs = default, long? minLatencyInMs = default, long? maxLatencyInMs = default, long? probesSent = default, long? probesFailed = default)
         {
             hops ??= new ChangeTrackingList<ConnectivityHop>();
 
-            return new ConnectivityCheckResponse(
+            return new ConnectivityCheckResult(
                 hops.ToList(),
                 connectionStatus,
                 avgLatencyInMs,
@@ -464,18 +452,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 systemData,
                 additionalBinaryDataProperties: null,
                 apiId is null && createdOn is null && updatedOn is null && notes is null ? default : new ApiReleaseContractProperties(apiId, createdOn, updatedOn, notes, null));
-        }
-
-        /// <summary> Paged ApiRelease list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ApiReleaseCollection"/> instance for mocking. </returns>
-        public static ApiReleaseCollection ApiReleaseCollection(IEnumerable<ApiReleaseContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ApiReleaseContractData>();
-
-            return new ApiReleaseCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -608,18 +584,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 value is null && format is null ? default : new PolicyContractProperties(value, format, null));
         }
 
-        /// <summary> The response of the list policy operation. </summary>
-        /// <param name="value"> Policy Contract value. </param>
-        /// <param name="count"> Total record count number. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.PolicyCollection"/> instance for mocking. </returns>
-        public static PolicyCollection PolicyCollection(IEnumerable<PolicyContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<PolicyContractData>();
-
-            return new PolicyCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -720,18 +684,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
             return new DataMasking(queryParams.ToList(), headers.ToList(), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Paged Diagnostic list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.DiagnosticCollection"/> instance for mocking. </returns>
-        public static DiagnosticCollection DiagnosticCollection(IEnumerable<DiagnosticContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<DiagnosticContractData>();
-
-            return new DiagnosticCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -798,18 +750,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     userId));
         }
 
-        /// <summary> Paged Issue list representation. </summary>
-        /// <param name="value"> Issue values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.IssueCollection"/> instance for mocking. </returns>
-        public static IssueCollection IssueCollection(IEnumerable<IssueContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<IssueContractData>();
-
-            return new IssueCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -852,18 +792,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     null,
                     displayName,
                     versioningScheme.Value));
-        }
-
-        /// <summary> Paged API Version Set list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ApiVersionSetCollection"/> instance for mocking. </returns>
-        public static ApiVersionSetCollection ApiVersionSetCollection(IEnumerable<ApiVersionSetContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ApiVersionSetContractData>();
-
-            return new ApiVersionSetCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1013,18 +941,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
             return new BackendPool(services.ToList(), failureResponseStatusCode is null ? default : new BackendFailureResponse(failureResponseStatusCode, null), sessionId is null ? default : new BackendSessionAffinity(sessionId, null), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Paged Backend list representation. </summary>
-        /// <param name="value"> Backend values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.BackendCollection"/> instance for mocking. </returns>
-        public static BackendCollection BackendCollection(IEnumerable<BackendContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<BackendContractData>();
-
-            return new BackendCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1063,18 +979,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public static KeyVaultLastAccessStatusContractProperties KeyVaultLastAccessStatusContractProperties(string code = default, string message = default, DateTimeOffset? timeStampUtc = default)
         {
             return new KeyVaultLastAccessStatusContractProperties(code, message, timeStampUtc, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Paged Certificates list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.CertificateCollection"/> instance for mocking. </returns>
-        public static CertificateCollection CertificateCollection(IEnumerable<CertificateContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<CertificateContractData>();
-
-            return new CertificateCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1122,18 +1026,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Paged Group list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.GroupCollection"/> instance for mocking. </returns>
-        public static GroupCollection GroupCollection(IEnumerable<GroupContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<GroupContractData>();
-
-            return new GroupCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1162,18 +1054,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     isBuffered,
                     resourceId,
                     null));
-        }
-
-        /// <summary> Paged Logger list representation. </summary>
-        /// <param name="value"> Logger values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.LoggerCollection"/> instance for mocking. </returns>
-        public static LoggerCollection LoggerCollection(IEnumerable<LoggerContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<LoggerContractData>();
-
-            return new LoggerCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1232,18 +1112,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     keyVault));
         }
 
-        /// <summary> Paged NamedValue list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.NamedValueCollection"/> instance for mocking. </returns>
-        public static NamedValueCollection NamedValueCollection(IEnumerable<NamedValueContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<NamedValueContractData>();
-
-            return new NamedValueCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Client or app secret used in IdentityProviders, Aad, OpenID or OAuth. </summary>
         /// <param name="value"> This is secret value of the NamedValue entity. </param>
         /// <returns> A new <see cref="Models.NamedValueSecretContract"/> instance for mocking. </returns>
@@ -1283,18 +1151,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
             return new RecipientsContractProperties(emails.ToList(), users.ToList(), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Paged Notification list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.NotificationCollection"/> instance for mocking. </returns>
-        public static NotificationCollection NotificationCollection(IEnumerable<NotificationContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<NotificationContractData>();
-
-            return new NotificationCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1315,28 +1171,16 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 value is null && description is null && format is null && provisioningState is null ? default : new PolicyFragmentContractProperties(value, description, format, provisioningState, null));
         }
 
-        /// <summary> The response of the get policy fragments operation. </summary>
-        /// <param name="value"> Policy fragment contract value. </param>
-        /// <param name="count"> Total record count number. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.PolicyFragmentCollection"/> instance for mocking. </returns>
-        public static PolicyFragmentCollection PolicyFragmentCollection(IEnumerable<PolicyFragmentContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<PolicyFragmentContractData>();
-
-            return new PolicyFragmentCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <summary> A collection of resources. </summary>
         /// <param name="value"> A collection of resources. </param>
         /// <param name="count"> Total record count number. </param>
         /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ResourceCollection"/> instance for mocking. </returns>
-        public static ResourceCollection ResourceCollection(IEnumerable<ResourceCollectionValueItem> value = default, long? count = default, string nextLink = default)
+        /// <returns> A new <see cref="Models.ResourceListResult"/> instance for mocking. </returns>
+        public static ResourceListResult ResourceListResult(IEnumerable<ResourceCollectionValueItem> value = default, long? count = default, string nextLink = default)
         {
             value ??= new ChangeTrackingList<ResourceCollectionValueItem>();
 
-            return new ResourceCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
+            return new ResourceListResult(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The ResourceCollectionValueItem. </summary>
@@ -1427,7 +1271,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="applicationEntra"> Specifies Microsoft Entra settings needed to authorize product API calls using client application with Microsoft Entra OAuth token. </param>
         /// <param name="displayName"> Product name. </param>
         /// <returns> A new <see cref="ApiManagement.ProductContractData"/> instance for mocking. </returns>
-        public static ProductContractData ProductContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductState? state = default, ProductApplicationContractEntra applicationEntra = default, string displayName = default)
+        public static ProductContractData ProductContractData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ApiManagementProductState? state = default, ProductApplicationContractEntra applicationEntra = default, string displayName = default)
         {
             return new ProductContractData(
                 id,
@@ -1458,7 +1302,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
         /// <param name="displayName"> Product name. </param>
         /// <returns> A new <see cref="Models.ProductContractProperties"/> instance for mocking. </returns>
-        public static ProductContractProperties ProductContractProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ProductState? state = default, string displayName = default)
+        public static ProductContractProperties ProductContractProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ApiManagementProductState? state = default, string displayName = default)
         {
             authenticationType ??= new ChangeTrackingList<ProductAuthType>();
 
@@ -1483,12 +1327,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="authenticationType"> Type of supported authentication for the product. The application configuration is required for application-token authentication type. The subscription-key authentication type is used by default. If the property is omitted, the subscription-key authentication type is used. </param>
         /// <param name="applicationEntra"> Specifies Microsoft Entra settings needed to authorize product API calls using client application with Microsoft Entra OAuth token. </param>
         /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
-        /// <returns> A new <see cref="Models.ProductEntityBaseParameters"/> instance for mocking. </returns>
-        public static ProductEntityBaseParameters ProductEntityBaseParameters(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ProductState? state = default)
+        /// <returns> A new <see cref="Models.ProductEntityBaseProperties"/> instance for mocking. </returns>
+        public static ProductEntityBaseProperties ProductEntityBaseProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ApiManagementProductState? state = default)
         {
             authenticationType ??= new ChangeTrackingList<ProductAuthType>();
 
-            return new ProductEntityBaseParameters(
+            return new ProductEntityBaseProperties(
                 description,
                 terms,
                 subscriptionRequired,
@@ -1510,7 +1354,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
         /// <param name="displayName"> Product name. </param>
         /// <returns> A new <see cref="Models.ProductUpdateProperties"/> instance for mocking. </returns>
-        public static ProductUpdateProperties ProductUpdateProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ProductState? state = default, string displayName = default)
+        public static ProductUpdateProperties ProductUpdateProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ApiManagementProductState? state = default, string displayName = default)
         {
             authenticationType ??= new ChangeTrackingList<ProductAuthType>();
 
@@ -1525,18 +1369,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 state,
                 additionalBinaryDataProperties: null,
                 displayName);
-        }
-
-        /// <summary> Paged Products list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ProductCollection"/> instance for mocking. </returns>
-        public static ProductCollection ProductCollection(IEnumerable<ProductContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ProductContractData>();
-
-            return new ProductCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1556,18 +1388,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 apiId is null ? default : new ProductApiLinkContractProperties(apiId, null));
         }
 
-        /// <summary> Paged Product-API link list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ProductApiLinkCollection"/> instance for mocking. </returns>
-        public static ProductApiLinkCollection ProductApiLinkCollection(IEnumerable<ProductApiLinkContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ProductApiLinkContractData>();
-
-            return new ProductApiLinkCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1583,18 +1403,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 systemData,
                 additionalBinaryDataProperties: null,
                 groupId is null ? default : new ProductGroupLinkContractProperties(groupId, null));
-        }
-
-        /// <summary> Paged Product-group link list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.ProductGroupLinkCollection"/> instance for mocking. </returns>
-        public static ProductGroupLinkCollection ProductGroupLinkCollection(IEnumerable<ProductGroupLinkContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ProductGroupLinkContractData>();
-
-            return new ProductGroupLinkCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1622,18 +1430,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     document,
                     provisioningState,
                     null));
-        }
-
-        /// <summary> The response of the list schema operation. </summary>
-        /// <param name="value"> Global Schema Contract value. </param>
-        /// <param name="count"> Total record count number. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.GlobalSchemaCollection"/> instance for mocking. </returns>
-        public static GlobalSchemaCollection GlobalSchemaCollection(IEnumerable<GlobalSchemaContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<GlobalSchemaContractData>();
-
-            return new GlobalSchemaCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1679,18 +1475,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     null));
         }
 
-        /// <summary> Paged Subscriptions list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.SubscriptionCollection"/> instance for mocking. </returns>
-        public static SubscriptionCollection SubscriptionCollection(IEnumerable<SubscriptionContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<SubscriptionContractData>();
-
-            return new SubscriptionCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Subscription keys. </summary>
         /// <param name="primaryKey"> Subscription primary key. </param>
         /// <param name="secondaryKey"> Subscription secondary key. </param>
@@ -1717,18 +1501,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 apiId is null ? default : new TagApiLinkContractProperties(apiId, null));
         }
 
-        /// <summary> Paged Tag-API link list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.TagApiLinkCollection"/> instance for mocking. </returns>
-        public static TagApiLinkCollection TagApiLinkCollection(IEnumerable<TagApiLinkContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<TagApiLinkContractData>();
-
-            return new TagApiLinkCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1746,18 +1518,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 operationId is null ? default : new TagOperationLinkContractProperties(operationId, null));
         }
 
-        /// <summary> Paged Tag-operation link list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.TagOperationLinkCollection"/> instance for mocking. </returns>
-        public static TagOperationLinkCollection TagOperationLinkCollection(IEnumerable<TagOperationLinkContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<TagOperationLinkContractData>();
-
-            return new TagOperationLinkCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
-        }
-
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -1773,18 +1533,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 systemData,
                 additionalBinaryDataProperties: null,
                 productId is null ? default : new TagProductLinkContractProperties(productId, null));
-        }
-
-        /// <summary> Paged Tag-product link list representation. </summary>
-        /// <param name="value"> Page values. </param>
-        /// <param name="count"> Total record count number across all pages. </param>
-        /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.TagProductLinkCollection"/> instance for mocking. </returns>
-        public static TagProductLinkCollection TagProductLinkCollection(IEnumerable<TagProductLinkContractData> value = default, long? count = default, string nextLink = default)
-        {
-            value ??= new ChangeTrackingList<TagProductLinkContractData>();
-
-            return new TagProductLinkCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1940,9 +1688,9 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
         /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
         /// <returns> A new <see cref="Models.ApiTagResourceContractProperties"/> instance for mocking. </returns>
-        public static ApiTagResourceContractProperties ApiTagResourceContractProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string id = default, string name = default, string serviceUri = default, string path = default, IEnumerable<Protocol> protocols = default)
+        public static ApiTagResourceContractProperties ApiTagResourceContractProperties(string description = default, AuthenticationSettingsContract authenticationSettings = default, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames = default, ApiType? apiType = default, string apiRevision = default, string apiVersion = default, bool? isCurrent = default, bool? isOnline = default, string apiRevisionDescription = default, string apiVersionDescription = default, string apiVersionSetId = default, bool? subscriptionRequired = default, Uri termsOfServiceUri = default, ApiContactInformation contact = default, ApiLicenseInformation license = default, string id = default, string name = default, string serviceUri = default, string path = default, IEnumerable<ApiOperationInvokableProtocol> protocols = default)
         {
-            protocols ??= new ChangeTrackingList<Protocol>();
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
 
             return new ApiTagResourceContractProperties(
                 description,
@@ -2003,7 +1751,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="id"> Identifier of the product in the form of /products/{productId}. </param>
         /// <param name="name"> Product name. </param>
         /// <returns> A new <see cref="Models.ProductTagResourceContractProperties"/> instance for mocking. </returns>
-        public static ProductTagResourceContractProperties ProductTagResourceContractProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ProductState? state = default, string id = default, string name = default)
+        public static ProductTagResourceContractProperties ProductTagResourceContractProperties(string description = default, string terms = default, bool? subscriptionRequired = default, bool? approvalRequired = default, int? subscriptionsLimit = default, IEnumerable<ProductAuthType> authenticationType = default, ProductApplicationContractEntra applicationEntra = default, ApiManagementProductState? state = default, string id = default, string name = default)
         {
             authenticationType ??= new ChangeTrackingList<ProductAuthType>();
 
@@ -2318,10 +2066,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="accessType"> The type of access to be used for the storage account. </param>
         /// <param name="accessKey"> Storage account access key. Required only if `accessType` is set to `AccessKey`. </param>
         /// <param name="clientId"> The Client ID of user assigned managed identity. Required only if `accessType` is set to `UserAssignedManagedIdentity`. </param>
-        /// <returns> A new <see cref="Models.ApiManagementServiceBackupRestoreParameters"/> instance for mocking. </returns>
-        public static ApiManagementServiceBackupRestoreParameters ApiManagementServiceBackupRestoreParameters(string storageAccount = default, string containerName = default, string backupName = default, AccessType? accessType = default, string accessKey = default, string clientId = default)
+        /// <returns> A new <see cref="Models.ApiManagementServiceBackupRestoreContent"/> instance for mocking. </returns>
+        public static ApiManagementServiceBackupRestoreContent ApiManagementServiceBackupRestoreContent(string storageAccount = default, string containerName = default, string backupName = default, AccessType? accessType = default, string accessKey = default, string clientId = default)
         {
-            return new ApiManagementServiceBackupRestoreParameters(
+            return new ApiManagementServiceBackupRestoreContent(
                 storageAccount,
                 containerName,
                 backupName,
@@ -2341,10 +2089,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Parameters supplied to the CheckNameAvailability operation. </summary>
         /// <param name="name"> The name to check for availability. </param>
-        /// <returns> A new <see cref="Models.ApiManagementServiceCheckNameAvailabilityParameters"/> instance for mocking. </returns>
-        public static ApiManagementServiceCheckNameAvailabilityParameters ApiManagementServiceCheckNameAvailabilityParameters(string name = default)
+        /// <returns> A new <see cref="Models.ApiManagementServiceNameAvailabilityContent"/> instance for mocking. </returns>
+        public static ApiManagementServiceNameAvailabilityContent ApiManagementServiceNameAvailabilityContent(string name = default)
         {
-            return new ApiManagementServiceCheckNameAvailabilityParameters(name, additionalBinaryDataProperties: null);
+            return new ApiManagementServiceNameAvailabilityContent(name, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Response of the CheckNameAvailability operation. </summary>
@@ -2491,12 +2239,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Descriptions of API Management policies. </summary>
         /// <param name="value"> Descriptions of API Management policies. </param>
         /// <param name="count"> Total record count number. </param>
-        /// <returns> A new <see cref="Models.PolicyDescriptionCollection"/> instance for mocking. </returns>
-        public static PolicyDescriptionCollection PolicyDescriptionCollection(IEnumerable<PolicyDescriptionContract> value = default, long? count = default)
+        /// <returns> A new <see cref="Models.PolicyDescriptionListResult"/> instance for mocking. </returns>
+        public static PolicyDescriptionListResult PolicyDescriptionListResult(IEnumerable<PolicyDescriptionContract> value = default, long? count = default)
         {
             value ??= new ChangeTrackingList<PolicyDescriptionContract>();
 
-            return new PolicyDescriptionCollection(value.ToList(), count, additionalBinaryDataProperties: null);
+            return new PolicyDescriptionListResult(value.ToList(), count, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -2583,12 +2331,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Descriptions of API Management policies. </summary>
         /// <param name="value"> Descriptions of API Management policies. </param>
         /// <param name="count"> Total record count number. </param>
-        /// <returns> A new <see cref="Models.PortalSettingsCollection"/> instance for mocking. </returns>
-        public static PortalSettingsCollection PortalSettingsCollection(IEnumerable<PortalSettingsContract> value = default, long? count = default)
+        /// <returns> A new <see cref="Models.PortalSettingsListResult"/> instance for mocking. </returns>
+        public static PortalSettingsListResult PortalSettingsListResult(IEnumerable<PortalSettingsContract> value = default, long? count = default)
         {
             value ??= new ChangeTrackingList<PortalSettingsContract>();
 
-            return new PortalSettingsCollection(value.ToList(), count, additionalBinaryDataProperties: null);
+            return new PortalSettingsListResult(value.ToList(), count, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -2624,12 +2372,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="value"> Quota counter values. </param>
         /// <param name="count"> Total record count number across all pages. </param>
         /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.QuotaCounterCollection"/> instance for mocking. </returns>
-        public static QuotaCounterCollection QuotaCounterCollection(IEnumerable<QuotaCounterContract> value = default, long? count = default, string nextLink = default)
+        /// <returns> A new <see cref="Models.QuotaCounterListResult"/> instance for mocking. </returns>
+        public static QuotaCounterListResult QuotaCounterListResult(IEnumerable<QuotaCounterContract> value = default, long? count = default, string nextLink = default)
         {
             value ??= new ChangeTrackingList<QuotaCounterContract>();
 
-            return new QuotaCounterCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
+            return new QuotaCounterListResult(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Quota counter details. </summary>
@@ -2725,7 +2473,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="operationId"> Operation identifier path. /apis/{apiId}/operations/{operationId}. </param>
         /// <param name="productId"> Product identifier path. /products/{productId}. </param>
         /// <param name="userId"> User identifier path. /users/{userId}. </param>
-        /// <param name="method"> The HTTP method associated with this request.. </param>
+        /// <param name="httpMethod"> The HTTP method associated with this request.. </param>
         /// <param name="uri"> The full URL associated with this request. </param>
         /// <param name="ipAddress"> The client IP address associated with this request. </param>
         /// <param name="backendResponseCode"> The HTTP status code received by the gateway as a result of forwarding this request to the backend. </param>
@@ -2740,14 +2488,14 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="requestId"> Request Identifier. </param>
         /// <param name="requestSize"> The size of this request.. </param>
         /// <returns> A new <see cref="Models.RequestReportRecordContract"/> instance for mocking. </returns>
-        public static RequestReportRecordContract RequestReportRecordContract(string apiId = default, string operationId = default, string productId = default, string userId = default, string @method = default, Uri uri = default, IPAddress ipAddress = default, string backendResponseCode = default, int? responseCode = default, int? responseSize = default, DateTimeOffset? timestamp = default, string cache = default, double? apiTime = default, double? serviceTime = default, string apiRegion = default, string subscriptionId = default, string requestId = default, int? requestSize = default)
+        public static RequestReportRecordContract RequestReportRecordContract(string apiId = default, string operationId = default, string productId = default, string userId = default, string httpMethod = default, Uri uri = default, IPAddress ipAddress = default, string backendResponseCode = default, int? responseCode = default, int? responseSize = default, DateTimeOffset? timestamp = default, string cache = default, double? apiTime = default, double? serviceTime = default, string apiRegion = default, string subscriptionId = default, string requestId = default, int? requestSize = default)
         {
             return new RequestReportRecordContract(
                 apiId,
                 operationId,
                 productId,
                 userId,
-                @method,
+                httpMethod,
                 uri,
                 ipAddress,
                 backendResponseCode,
@@ -3559,12 +3307,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="value"> Page values. </param>
         /// <param name="count"> Total record count number across all pages. </param>
         /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.RecipientUserCollection"/> instance for mocking. </returns>
-        public static RecipientUserCollection RecipientUserCollection(IEnumerable<RecipientUserContract> value = default, long? count = default, string nextLink = default)
+        /// <returns> A new <see cref="Models.RecipientUserListResult"/> instance for mocking. </returns>
+        public static RecipientUserListResult RecipientUserListResult(IEnumerable<RecipientUserContract> value = default, long? count = default, string nextLink = default)
         {
             value ??= new ChangeTrackingList<RecipientUserContract>();
 
-            return new RecipientUserCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
+            return new RecipientUserListResult(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3588,12 +3336,12 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="value"> Page values. </param>
         /// <param name="count"> Total record count number across all pages. </param>
         /// <param name="nextLink"> Next page link if any. </param>
-        /// <returns> A new <see cref="Models.RecipientEmailCollection"/> instance for mocking. </returns>
-        public static RecipientEmailCollection RecipientEmailCollection(IEnumerable<RecipientEmailContract> value = default, long? count = default, string nextLink = default)
+        /// <returns> A new <see cref="Models.RecipientEmailListResult"/> instance for mocking. </returns>
+        public static RecipientEmailListResult RecipientEmailListResult(IEnumerable<RecipientEmailContract> value = default, long? count = default, string nextLink = default)
         {
             value ??= new ChangeTrackingList<RecipientEmailContract>();
 
-            return new RecipientEmailCollection(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
+            return new RecipientEmailListResult(value.ToList(), count, nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -3805,17 +3553,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 systemData,
                 additionalBinaryDataProperties: null,
                 groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new ApiManagementPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), null));
-        }
-
-        /// <summary> The response of a PrivateLinkResource list operation. </summary>
-        /// <param name="value"> The PrivateLinkResource items on this page. </param>
-        /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Models.ApiManagementPrivateLinkResourceListResult"/> instance for mocking. </returns>
-        public static ApiManagementPrivateLinkResourceListResult ApiManagementPrivateLinkResourceListResult(IEnumerable<ApiManagementPrivateLinkResourceData> value = default, Uri nextLink = default)
-        {
-            value ??= new ChangeTrackingList<ApiManagementPrivateLinkResourceData>();
-
-            return new ApiManagementPrivateLinkResourceListResult(value.ToList(), nextLink, additionalBinaryDataProperties: null);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -4136,6 +3873,47 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Initializes a new instance of <see cref="Models.ApiCreateOrUpdateContent"/>. </summary>
+        /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
+        /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
+        /// <param name="subscriptionKeyParameterNames"> Protocols over which API is made available. </param>
+        /// <param name="apiType"> Type of API. </param>
+        /// <param name="apiRevision"> Describes the revision of the API. If no value is provided, default revision 1 is created. </param>
+        /// <param name="apiVersion"> Indicates the version identifier of the API if the API is versioned. </param>
+        /// <param name="isCurrent"> Indicates if API revision is current api revision. </param>
+        /// <param name="isOnline"> Indicates if API revision is accessible via the gateway. </param>
+        /// <param name="apiRevisionDescription"> Description of the API Revision. </param>
+        /// <param name="apiVersionDescription"> Description of the API Version. </param>
+        /// <param name="apiVersionSetId"> A resource identifier for the related ApiVersionSet. </param>
+        /// <param name="isSubscriptionRequired"> Specifies whether an API or Product subscription is required for accessing the API. </param>
+        /// <param name="termsOfServiceUri"> A URL to the Terms of Service for the API. MUST be in the format of a URL. </param>
+        /// <param name="contact"> Contact information for the API. </param>
+        /// <param name="license"> License information for the API. </param>
+        /// <param name="sourceApiId"> API identifier of the source API. </param>
+        /// <param name="displayName"> API name. Must be 1 to 300 characters long. </param>
+        /// <param name="serviceUri"> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </param>
+        /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
+        /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
+        /// <param name="apiVersionSet"> Version set details. </param>
+        /// <param name="value"> Content value when Importing an API. </param>
+        /// <param name="format"> Format of the Content in which the API is getting imported. </param>
+        /// <param name="wsdlSelector"> Criteria to limit import of WSDL to a subset of the document. </param>
+        /// <param name="soapApiType">
+        /// Type of API to create.
+        ///              * `http` creates a REST API
+        ///              * `soap` creates a SOAP pass-through API
+        ///              * `websocket` creates websocket API
+        ///              * `graphql` creates GraphQL API.
+        /// </param>
+        /// <returns> A new <see cref="Models.ApiCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCreateOrUpdateContent ApiCreateOrUpdateContent(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, ResourceIdentifier apiVersionSetId, bool? isSubscriptionRequired, Uri termsOfServiceUri, ApiContactInformation contact, ApiLicenseInformation license, ResourceIdentifier sourceApiId, string displayName, Uri serviceUri, string path, IEnumerable<ApiOperationInvokableProtocol> protocols, ApiVersionSetContractDetails apiVersionSet, string value, ContentFormat? format, ApiCreateOrUpdatePropertiesWsdlSelector wsdlSelector, SoapApiType? soapApiType)
+        {
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
+
+            return new ApiCreateOrUpdateContent(default, additionalBinaryDataProperties: null);
+        }
+
         /// <summary> Initializes a new instance of <see cref="Models.ApiEntityBaseContract"/>. </summary>
         /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
         /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
@@ -4172,6 +3950,73 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 default,
                 contact,
                 license,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.ApiCreateOrUpdateContent"/>. </summary>
+        /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
+        /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
+        /// <param name="subscriptionKeyParameterNames"> Protocols over which API is made available. </param>
+        /// <param name="apiType"> Type of API. </param>
+        /// <param name="apiRevision"> Describes the revision of the API. If no value is provided, default revision 1 is created. </param>
+        /// <param name="apiVersion"> Indicates the version identifier of the API if the API is versioned. </param>
+        /// <param name="isCurrent"> Indicates if API revision is current api revision. </param>
+        /// <param name="isOnline"> Indicates if API revision is accessible via the gateway. </param>
+        /// <param name="apiRevisionDescription"> Description of the API Revision. </param>
+        /// <param name="apiVersionDescription"> Description of the API Version. </param>
+        /// <param name="apiVersionSetId"> A resource identifier for the related ApiVersionSet. </param>
+        /// <param name="isSubscriptionRequired"> Specifies whether an API or Product subscription is required for accessing the API. </param>
+        /// <param name="termsOfServiceLink"> A URL to the Terms of Service for the API. MUST be in the format of a URL. </param>
+        /// <param name="contact"> Contact information for the API. </param>
+        /// <param name="license"> License information for the API. </param>
+        /// <param name="sourceApiId"> API identifier of the source API. </param>
+        /// <param name="displayName"> API name. Must be 1 to 300 characters long. </param>
+        /// <param name="serviceLink"> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </param>
+        /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
+        /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
+        /// <param name="apiVersionSet"> Version set details. </param>
+        /// <param name="provisioningState"> The provisioning state. </param>
+        /// <param name="value"> Content value when Importing an API. </param>
+        /// <param name="format"> Format of the Content in which the API is getting imported. New formats can be added in the future. </param>
+        /// <param name="wsdlSelector"> Criteria to limit import of WSDL to a subset of the document. </param>
+        /// <param name="soapApiType">
+        /// Type of API to create.
+        ///              * `http` creates a REST API
+        ///              * `soap` creates a SOAP pass-through API
+        ///              * `websocket` creates websocket API
+        ///              * `graphql` creates GraphQL API.
+        ///              New types can be added in the future.
+        /// </param>
+        /// <param name="translateRequiredQueryParametersConduct"> Strategy of translating required query parameters to template ones. By default has value 'template'. Possible values: 'template', 'query'. </param>
+        /// <returns> A new <see cref="Models.ApiCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCreateOrUpdateContent ApiCreateOrUpdateContent(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, ResourceIdentifier apiVersionSetId, bool? isSubscriptionRequired, string termsOfServiceLink, ApiContactInformation contact, ApiLicenseInformation license, ResourceIdentifier sourceApiId, string displayName, string serviceLink, string path, IEnumerable<ApiOperationInvokableProtocol> protocols, ApiVersionSetContractDetails apiVersionSet, string provisioningState, string value, ContentFormat? format, ApiCreateOrUpdatePropertiesWsdlSelector wsdlSelector, SoapApiType? soapApiType, TranslateRequiredQueryParametersConduct? translateRequiredQueryParametersConduct)
+        {
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
+
+            return new ApiCreateOrUpdateContent(default, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.ProductEntityBaseProperties"/>. </summary>
+        /// <param name="description"> Product description. May include HTML formatting tags. </param>
+        /// <param name="terms"> Product terms of use. Developers trying to subscribe to the product will be presented and required to accept these terms before they can complete the subscription process. </param>
+        /// <param name="isSubscriptionRequired"> Whether a product subscription is required for accessing APIs included in this product. If true, the product is referred to as "protected" and a valid subscription key is required for a request to an API included in the product to succeed. If false, the product is referred to as "open" and requests to an API included in the product can be made without a subscription key. If property is omitted when creating a new product it's value is assumed to be true. </param>
+        /// <param name="isApprovalRequired"> whether subscription approval is required. If false, new subscriptions will be approved automatically enabling developers to call the product’s APIs immediately after subscribing. If true, administrators must manually approve the subscription before the developer can any of the product’s APIs. Can be present only if subscriptionRequired property is present and has a value of false. </param>
+        /// <param name="subscriptionsLimit"> Whether the number of subscriptions a user can have to this product at the same time. Set to null or omit to allow unlimited per user subscriptions. Can be present only if subscriptionRequired property is present and has a value of false. </param>
+        /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
+        /// <returns> A new <see cref="Models.ProductEntityBaseProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProductEntityBaseProperties ProductEntityBaseProperties(string description, string terms, bool? isSubscriptionRequired, bool? isApprovalRequired, int? subscriptionsLimit, ApiManagementProductState? state)
+        {
+            return new ProductEntityBaseProperties(
+                description,
+                terms,
+                default,
+                default,
+                subscriptionsLimit,
+                new ChangeTrackingList<ProductAuthType>(),
+                default,
+                state,
                 additionalBinaryDataProperties: null);
         }
 
@@ -4414,7 +4259,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 operationId,
                 productId,
                 userId,
-                @method,
+                default,
                 uri,
                 ipAddress,
                 backendResponseCode,
@@ -4429,6 +4274,48 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 requestId,
                 requestSize,
                 additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.ApiCreateOrUpdateContent"/>. </summary>
+        /// <param name="description"> Description of the API. May include HTML formatting tags. </param>
+        /// <param name="authenticationSettings"> Collection of authentication settings included into this API. </param>
+        /// <param name="subscriptionKeyParameterNames"> Protocols over which API is made available. </param>
+        /// <param name="apiType"> Type of API. </param>
+        /// <param name="apiRevision"> Describes the revision of the API. If no value is provided, default revision 1 is created. </param>
+        /// <param name="apiVersion"> Indicates the version identifier of the API if the API is versioned. </param>
+        /// <param name="isCurrent"> Indicates if API revision is current api revision. </param>
+        /// <param name="isOnline"> Indicates if API revision is accessible via the gateway. </param>
+        /// <param name="apiRevisionDescription"> Description of the API Revision. </param>
+        /// <param name="apiVersionDescription"> Description of the API Version. </param>
+        /// <param name="apiVersionSetId"> A resource identifier for the related ApiVersionSet. </param>
+        /// <param name="isSubscriptionRequired"> Specifies whether an API or Product subscription is required for accessing the API. </param>
+        /// <param name="termsOfServiceLink"> A URL to the Terms of Service for the API. MUST be in the format of a URL. </param>
+        /// <param name="contact"> Contact information for the API. </param>
+        /// <param name="license"> License information for the API. </param>
+        /// <param name="sourceApiId"> API identifier of the source API. </param>
+        /// <param name="displayName"> API name. Must be 1 to 300 characters long. </param>
+        /// <param name="serviceLink"> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </param>
+        /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
+        /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
+        /// <param name="apiVersionSet"> Version set details. </param>
+        /// <param name="value"> Content value when Importing an API. </param>
+        /// <param name="format"> Format of the Content in which the API is getting imported. </param>
+        /// <param name="wsdlSelector"> Criteria to limit import of WSDL to a subset of the document. </param>
+        /// <param name="soapApiType">
+        /// Type of API to create.
+        ///             * `http` creates a REST API
+        ///             * `soap` creates a SOAP pass-through API
+        ///             * `websocket` creates websocket API
+        ///             * `graphql` creates GraphQL API.
+        /// </param>
+        /// <param name="translateRequiredQueryParametersConduct"> Strategy of translating required query parameters to template ones. By default has value 'template'. Possible values: 'template', 'query'. </param>
+        /// <returns> A new <see cref="Models.ApiCreateOrUpdateContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiCreateOrUpdateContent ApiCreateOrUpdateContent(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, ResourceIdentifier apiVersionSetId, bool? isSubscriptionRequired, string termsOfServiceLink, ApiContactInformation contact, ApiLicenseInformation license, ResourceIdentifier sourceApiId, string displayName, string serviceLink, string path, IEnumerable<ApiOperationInvokableProtocol> protocols, ApiVersionSetContractDetails apiVersionSet, string value, ContentFormat? format, ApiCreateOrUpdatePropertiesWsdlSelector wsdlSelector, SoapApiType? soapApiType, TranslateRequiredQueryParametersConduct? translateRequiredQueryParametersConduct)
+        {
+            protocols ??= new ChangeTrackingList<ApiOperationInvokableProtocol>();
+
+            return new ApiCreateOrUpdateContent(default, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiManagement.AuthorizationAccessPolicyContractData"/>. </summary>

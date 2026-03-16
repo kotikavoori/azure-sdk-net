@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.GroupCollection result = Models.GroupCollection.FromResponse(response);
+                GroupListResult result = GroupListResult.FromResponse(response);
                 yield return Page<GroupContractData>.FromValues((IReadOnlyList<GroupContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

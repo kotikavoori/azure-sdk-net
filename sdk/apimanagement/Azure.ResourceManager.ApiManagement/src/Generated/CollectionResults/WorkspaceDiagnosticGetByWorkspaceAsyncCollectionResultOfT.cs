@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.DiagnosticCollection result = Models.DiagnosticCollection.FromResponse(response);
+                DiagnosticListResult result = DiagnosticListResult.FromResponse(response);
                 yield return Page<DiagnosticContractData>.FromValues((IReadOnlyList<DiagnosticContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

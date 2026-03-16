@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="ApiContractUpdateProperties"/>. </summary>
         public ApiContractUpdateProperties()
         {
-            Protocols = new ChangeTrackingList<Protocol>();
+            Protocols = new ChangeTrackingList<ApiOperationInvokableProtocol>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiContractUpdateProperties"/>. </summary>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="serviceUri"> Absolute URL of the backend service implementing this API. </param>
         /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
         /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
-        internal ApiContractUpdateProperties(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, string apiVersionSetId, bool? subscriptionRequired, Uri termsOfServiceUri, ApiContactInformation contact, ApiLicenseInformation license, IDictionary<string, BinaryData> additionalBinaryDataProperties, string displayName, string serviceUri, string path, IList<Protocol> protocols) : base(description, authenticationSettings, subscriptionKeyParameterNames, apiType, apiRevision, apiVersion, isCurrent, isOnline, apiRevisionDescription, apiVersionDescription, apiVersionSetId, subscriptionRequired, termsOfServiceUri, contact, license, additionalBinaryDataProperties)
+        internal ApiContractUpdateProperties(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, string apiVersionSetId, bool? subscriptionRequired, Uri termsOfServiceUri, ApiContactInformation contact, ApiLicenseInformation license, IDictionary<string, BinaryData> additionalBinaryDataProperties, string displayName, string serviceUri, string path, IList<ApiOperationInvokableProtocol> protocols) : base(description, authenticationSettings, subscriptionKeyParameterNames, apiType, apiRevision, apiVersion, isCurrent, isOnline, apiRevisionDescription, apiVersionDescription, apiVersionSetId, subscriptionRequired, termsOfServiceUri, contact, license, additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             ServiceUri = serviceUri;
@@ -59,6 +59,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public string Path { get; set; }
 
         /// <summary> Describes on which protocols the operations in this API can be invoked. </summary>
-        public IList<Protocol> Protocols { get; } = new ChangeTrackingList<Protocol>();
+        public IList<ApiOperationInvokableProtocol> Protocols { get; } = new ChangeTrackingList<ApiOperationInvokableProtocol>();
     }
 }

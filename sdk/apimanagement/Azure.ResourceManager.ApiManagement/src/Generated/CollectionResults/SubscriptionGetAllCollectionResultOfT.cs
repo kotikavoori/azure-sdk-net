@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.SubscriptionCollection result = Models.SubscriptionCollection.FromResponse(response);
+                SubscriptionListResult result = SubscriptionListResult.FromResponse(response);
                 yield return Page<SubscriptionContractData>.FromValues((IReadOnlyList<SubscriptionContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

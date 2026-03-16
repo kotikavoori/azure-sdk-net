@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Deploy Configuration parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<OperationResultContract>> DeployAsync(WaitUntil waitUntil, DeployConfigurationParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<OperationResultContract>> DeployAsync(WaitUntil waitUntil, ConfigurationDeployContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantConfigurationRestClient.CreateDeployRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, DeployConfigurationParameters.ToRequestContent(content), context);
+                HttpMessage message = _tenantConfigurationRestClient.CreateDeployRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ConfigurationDeployContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<OperationResultContract> operation = new ApiManagementArmOperation<OperationResultContract>(
                     new OperationResultContractOperationSource(),
@@ -390,7 +390,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Deploy Configuration parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<OperationResultContract> Deploy(WaitUntil waitUntil, DeployConfigurationParameters content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<OperationResultContract> Deploy(WaitUntil waitUntil, ConfigurationDeployContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -402,7 +402,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantConfigurationRestClient.CreateDeployRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, DeployConfigurationParameters.ToRequestContent(content), context);
+                HttpMessage message = _tenantConfigurationRestClient.CreateDeployRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ConfigurationDeployContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<OperationResultContract> operation = new ApiManagementArmOperation<OperationResultContract>(
                     new OperationResultContractOperationSource(),
@@ -810,12 +810,12 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="saveConfigurationParameter"> Save Configuration parameters. </param>
+        /// <param name="content"> Save Configuration parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="saveConfigurationParameter"/> is null. </exception>
-        public virtual async Task<ArmOperation<OperationResultContract>> SaveAsync(WaitUntil waitUntil, SaveConfigurationParameter saveConfigurationParameter, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual async Task<ArmOperation<OperationResultContract>> SaveAsync(WaitUntil waitUntil, ConfigurationSaveContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(saveConfigurationParameter, nameof(saveConfigurationParameter));
+            Argument.AssertNotNull(content, nameof(content));
 
             using DiagnosticScope scope = _tenantConfigurationClientDiagnostics.CreateScope("AccessInformationContractResource.Save");
             scope.Start();
@@ -825,7 +825,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantConfigurationRestClient.CreateSaveRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, SaveConfigurationParameter.ToRequestContent(saveConfigurationParameter), context);
+                HttpMessage message = _tenantConfigurationRestClient.CreateSaveRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ConfigurationSaveContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<OperationResultContract> operation = new ApiManagementArmOperation<OperationResultContract>(
                     new OperationResultContractOperationSource(),
@@ -869,12 +869,12 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="saveConfigurationParameter"> Save Configuration parameters. </param>
+        /// <param name="content"> Save Configuration parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="saveConfigurationParameter"/> is null. </exception>
-        public virtual ArmOperation<OperationResultContract> Save(WaitUntil waitUntil, SaveConfigurationParameter saveConfigurationParameter, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual ArmOperation<OperationResultContract> Save(WaitUntil waitUntil, ConfigurationSaveContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(saveConfigurationParameter, nameof(saveConfigurationParameter));
+            Argument.AssertNotNull(content, nameof(content));
 
             using DiagnosticScope scope = _tenantConfigurationClientDiagnostics.CreateScope("AccessInformationContractResource.Save");
             scope.Start();
@@ -884,7 +884,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantConfigurationRestClient.CreateSaveRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, SaveConfigurationParameter.ToRequestContent(saveConfigurationParameter), context);
+                HttpMessage message = _tenantConfigurationRestClient.CreateSaveRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ConfigurationSaveContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<OperationResultContract> operation = new ApiManagementArmOperation<OperationResultContract>(
                     new OperationResultContractOperationSource(),
@@ -1103,7 +1103,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Validate Configuration parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<OperationResultContract>> ValidateAsync(WaitUntil waitUntil, DeployConfigurationParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<OperationResultContract>> ValidateAsync(WaitUntil waitUntil, ConfigurationDeployContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1115,7 +1115,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantConfigurationRestClient.CreateValidateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, DeployConfigurationParameters.ToRequestContent(content), context);
+                HttpMessage message = _tenantConfigurationRestClient.CreateValidateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ConfigurationDeployContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 ApiManagementArmOperation<OperationResultContract> operation = new ApiManagementArmOperation<OperationResultContract>(
                     new OperationResultContractOperationSource(),
@@ -1162,7 +1162,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Validate Configuration parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<OperationResultContract> Validate(WaitUntil waitUntil, DeployConfigurationParameters content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<OperationResultContract> Validate(WaitUntil waitUntil, ConfigurationDeployContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -1174,7 +1174,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantConfigurationRestClient.CreateValidateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, DeployConfigurationParameters.ToRequestContent(content), context);
+                HttpMessage message = _tenantConfigurationRestClient.CreateValidateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, ConfigurationDeployContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 ApiManagementArmOperation<OperationResultContract> operation = new ApiManagementArmOperation<OperationResultContract>(
                     new OperationResultContractOperationSource(),

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="operationId"> Operation identifier path. /apis/{apiId}/operations/{operationId}. </param>
         /// <param name="productId"> Product identifier path. /products/{productId}. </param>
         /// <param name="userId"> User identifier path. /users/{userId}. </param>
-        /// <param name="method"> The HTTP method associated with this request.. </param>
+        /// <param name="httpMethod"> The HTTP method associated with this request.. </param>
         /// <param name="uri"> The full URL associated with this request. </param>
         /// <param name="ipAddress"> The client IP address associated with this request. </param>
         /// <param name="backendResponseCode"> The HTTP status code received by the gateway as a result of forwarding this request to the backend. </param>
@@ -42,13 +42,13 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="requestId"> Request Identifier. </param>
         /// <param name="requestSize"> The size of this request.. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RequestReportRecordContract(string apiId, string operationId, string productId, string userId, string @method, Uri uri, IPAddress ipAddress, string backendResponseCode, int? responseCode, int? responseSize, DateTimeOffset? timestamp, string cache, double? apiTime, double? serviceTime, string apiRegion, string subscriptionId, string requestId, int? requestSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RequestReportRecordContract(string apiId, string operationId, string productId, string userId, string httpMethod, Uri uri, IPAddress ipAddress, string backendResponseCode, int? responseCode, int? responseSize, DateTimeOffset? timestamp, string cache, double? apiTime, double? serviceTime, string apiRegion, string subscriptionId, string requestId, int? requestSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ApiId = apiId;
             OperationId = operationId;
             ProductId = productId;
             UserId = userId;
-            Method = @method;
+            HttpMethod = httpMethod;
             Uri = uri;
             IpAddress = ipAddress;
             BackendResponseCode = backendResponseCode;
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public string UserId { get; }
 
         /// <summary> The HTTP method associated with this request.. </summary>
-        public string Method { get; }
+        public string HttpMethod { get; }
 
         /// <summary> The full URL associated with this request. </summary>
         public Uri Uri { get; }

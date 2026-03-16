@@ -12,7 +12,7 @@ using Azure.ResourceManager.ApiManagement;
 namespace Azure.ResourceManager.ApiManagement.Models
 {
     /// <summary> Product profile. </summary>
-    public partial class ProductContractProperties : ProductEntityBaseParameters
+    public partial class ProductContractProperties : ProductEntityBaseProperties
     {
         /// <summary> Initializes a new instance of <see cref="ProductContractProperties"/>. </summary>
         /// <param name="displayName"> Product name. </param>
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="state"> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="displayName"> Product name. </param>
-        internal ProductContractProperties(string description, string terms, bool? subscriptionRequired, bool? approvalRequired, int? subscriptionsLimit, IList<ProductAuthType> authenticationType, ProductEntityBaseParametersApplication application, ProductState? state, IDictionary<string, BinaryData> additionalBinaryDataProperties, string displayName) : base(description, terms, subscriptionRequired, approvalRequired, subscriptionsLimit, authenticationType, application, state, additionalBinaryDataProperties)
+        internal ProductContractProperties(string description, string terms, bool? subscriptionRequired, bool? approvalRequired, int? subscriptionsLimit, IList<ProductAuthType> authenticationType, ProductEntityBaseParametersApplication application, ApiManagementProductState? state, IDictionary<string, BinaryData> additionalBinaryDataProperties, string displayName) : base(description, terms, subscriptionRequired, approvalRequired, subscriptionsLimit, authenticationType, application, state, additionalBinaryDataProperties)
         {
             DisplayName = displayName;
         }

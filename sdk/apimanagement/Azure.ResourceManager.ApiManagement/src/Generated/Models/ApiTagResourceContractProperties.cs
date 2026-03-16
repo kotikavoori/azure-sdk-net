@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <summary> Initializes a new instance of <see cref="ApiTagResourceContractProperties"/>. </summary>
         internal ApiTagResourceContractProperties()
         {
-            Protocols = new ChangeTrackingList<Protocol>();
+            Protocols = new ChangeTrackingList<ApiOperationInvokableProtocol>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ApiTagResourceContractProperties"/>. </summary>
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="serviceUri"> Absolute URL of the backend service implementing this API. </param>
         /// <param name="path"> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </param>
         /// <param name="protocols"> Describes on which protocols the operations in this API can be invoked. </param>
-        internal ApiTagResourceContractProperties(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, string apiVersionSetId, bool? subscriptionRequired, Uri termsOfServiceUri, ApiContactInformation contact, ApiLicenseInformation license, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id, string name, string serviceUri, string path, IList<Protocol> protocols) : base(description, authenticationSettings, subscriptionKeyParameterNames, apiType, apiRevision, apiVersion, isCurrent, isOnline, apiRevisionDescription, apiVersionDescription, apiVersionSetId, subscriptionRequired, termsOfServiceUri, contact, license, additionalBinaryDataProperties)
+        internal ApiTagResourceContractProperties(string description, AuthenticationSettingsContract authenticationSettings, SubscriptionKeyParameterNamesContract subscriptionKeyParameterNames, ApiType? apiType, string apiRevision, string apiVersion, bool? isCurrent, bool? isOnline, string apiRevisionDescription, string apiVersionDescription, string apiVersionSetId, bool? subscriptionRequired, Uri termsOfServiceUri, ApiContactInformation contact, ApiLicenseInformation license, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id, string name, string serviceUri, string path, IList<ApiOperationInvokableProtocol> protocols) : base(description, authenticationSettings, subscriptionKeyParameterNames, apiType, apiRevision, apiVersion, isCurrent, isOnline, apiRevisionDescription, apiVersionDescription, apiVersionSetId, subscriptionRequired, termsOfServiceUri, contact, license, additionalBinaryDataProperties)
         {
             Id = id;
             Name = name;
@@ -64,6 +64,6 @@ namespace Azure.ResourceManager.ApiManagement.Models
         public string Path { get; }
 
         /// <summary> Describes on which protocols the operations in this API can be invoked. </summary>
-        public IList<Protocol> Protocols { get; }
+        public IList<ApiOperationInvokableProtocol> Protocols { get; }
     }
 }

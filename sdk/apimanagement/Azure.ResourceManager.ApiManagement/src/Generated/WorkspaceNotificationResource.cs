@@ -411,7 +411,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<RecipientUserCollection>> WorkspaceNotificationRecipientUserGetByNotificationAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RecipientUserListResult>> WorkspaceNotificationRecipientUserGetByNotificationAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _workspaceNotificationRecipientUserClientDiagnostics.CreateScope("WorkspaceNotificationResource.WorkspaceNotificationRecipientUserGetByNotification");
             scope.Start();
@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRecipientUserRestClient.CreateWorkspaceNotificationRecipientUserGetByNotificationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<RecipientUserCollection> response = Response.FromValue(RecipientUserCollection.FromResponse(result), result);
+                Response<RecipientUserListResult> response = Response.FromValue(RecipientUserListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -459,7 +459,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<RecipientUserCollection> WorkspaceNotificationRecipientUserGetByNotification(CancellationToken cancellationToken = default)
+        public virtual Response<RecipientUserListResult> WorkspaceNotificationRecipientUserGetByNotification(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _workspaceNotificationRecipientUserClientDiagnostics.CreateScope("WorkspaceNotificationResource.WorkspaceNotificationRecipientUserGetByNotification");
             scope.Start();
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRecipientUserRestClient.CreateWorkspaceNotificationRecipientUserGetByNotificationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<RecipientUserCollection> response = Response.FromValue(RecipientUserCollection.FromResponse(result), result);
+                Response<RecipientUserListResult> response = Response.FromValue(RecipientUserListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -805,7 +805,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<RecipientEmailCollection>> WorkspaceNotificationRecipientEmailGetByNotificationAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RecipientEmailListResult>> WorkspaceNotificationRecipientEmailGetByNotificationAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _workspaceNotificationRecipientEmailClientDiagnostics.CreateScope("WorkspaceNotificationResource.WorkspaceNotificationRecipientEmailGetByNotification");
             scope.Start();
@@ -817,7 +817,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRecipientEmailRestClient.CreateWorkspaceNotificationRecipientEmailGetByNotificationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<RecipientEmailCollection> response = Response.FromValue(RecipientEmailCollection.FromResponse(result), result);
+                Response<RecipientEmailListResult> response = Response.FromValue(RecipientEmailListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -853,7 +853,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<RecipientEmailCollection> WorkspaceNotificationRecipientEmailGetByNotification(CancellationToken cancellationToken = default)
+        public virtual Response<RecipientEmailListResult> WorkspaceNotificationRecipientEmailGetByNotification(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _workspaceNotificationRecipientEmailClientDiagnostics.CreateScope("WorkspaceNotificationResource.WorkspaceNotificationRecipientEmailGetByNotification");
             scope.Start();
@@ -865,7 +865,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspaceNotificationRecipientEmailRestClient.CreateWorkspaceNotificationRecipientEmailGetByNotificationRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<RecipientEmailCollection> response = Response.FromValue(RecipientEmailCollection.FromResponse(result), result);
+                Response<RecipientEmailListResult> response = Response.FromValue(RecipientEmailListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

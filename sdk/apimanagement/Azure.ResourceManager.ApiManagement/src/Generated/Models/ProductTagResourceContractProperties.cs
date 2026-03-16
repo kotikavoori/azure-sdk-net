@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.ApiManagement.Models
 {
     /// <summary> Product profile. </summary>
-    public partial class ProductTagResourceContractProperties : ProductEntityBaseParameters
+    public partial class ProductTagResourceContractProperties : ProductEntityBaseProperties
     {
         /// <summary> Initializes a new instance of <see cref="ProductTagResourceContractProperties"/>. </summary>
         /// <param name="name"> Product name. </param>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="id"> Identifier of the product in the form of /products/{productId}. </param>
         /// <param name="name"> Product name. </param>
-        internal ProductTagResourceContractProperties(string description, string terms, bool? subscriptionRequired, bool? approvalRequired, int? subscriptionsLimit, IList<ProductAuthType> authenticationType, ProductEntityBaseParametersApplication application, ProductState? state, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id, string name) : base(description, terms, subscriptionRequired, approvalRequired, subscriptionsLimit, authenticationType, application, state, additionalBinaryDataProperties)
+        internal ProductTagResourceContractProperties(string description, string terms, bool? subscriptionRequired, bool? approvalRequired, int? subscriptionsLimit, IList<ProductAuthType> authenticationType, ProductEntityBaseParametersApplication application, ApiManagementProductState? state, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id, string name) : base(description, terms, subscriptionRequired, approvalRequired, subscriptionsLimit, authenticationType, application, state, additionalBinaryDataProperties)
         {
             Id = id;
             Name = name;

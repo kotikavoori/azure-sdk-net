@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.LoggerCollection result = Models.LoggerCollection.FromResponse(response);
+                LoggerListResult result = LoggerListResult.FromResponse(response);
                 yield return Page<LoggerContractData>.FromValues((IReadOnlyList<LoggerContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

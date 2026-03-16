@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             {
                 writer.WritePropertyName("protocols"u8);
                 writer.WriteStartArray();
-                foreach (Protocol item in Protocols)
+                foreach (ApiOperationInvokableProtocol item in Protocols)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             string displayName = default;
             string serviceUri = default;
             string path = default;
-            IList<Protocol> protocols = default;
+            IList<ApiOperationInvokableProtocol> protocols = default;
             ApiVersionSetContractDetails apiVersionSet = default;
             string provisioningState = default;
             foreach (var prop in element.EnumerateObject())
@@ -306,10 +306,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    List<Protocol> array = new List<Protocol>();
+                    List<ApiOperationInvokableProtocol> array = new List<ApiOperationInvokableProtocol>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new Protocol(item.GetString()));
+                        array.Add(new ApiOperationInvokableProtocol(item.GetString()));
                     }
                     protocols = array;
                     continue;
@@ -354,7 +354,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 displayName,
                 serviceUri,
                 path,
-                protocols ?? new ChangeTrackingList<Protocol>(),
+                protocols ?? new ChangeTrackingList<ApiOperationInvokableProtocol>(),
                 apiVersionSet,
                 provisioningState);
         }

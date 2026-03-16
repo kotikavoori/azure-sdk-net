@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> whether product is published or not. Published products are discoverable by users of developer portal. Non published products are visible only to administrators. Default state of Product is notPublished. </summary>
-        public ProductState? State
+        public ApiManagementProductState? State
         {
             get
             {

@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.CertificateCollection result = Models.CertificateCollection.FromResponse(response);
+                CertificateListResult result = CertificateListResult.FromResponse(response);
                 yield return Page<CertificateContractData>.FromValues((IReadOnlyList<CertificateContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

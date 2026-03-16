@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Create Authorization Token parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<UserTokenResult>> GetSharedAccessTokenAsync(UserTokenParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<UserTokenResult>> GetSharedAccessTokenAsync(UserTokenContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -556,7 +556,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _userRestClient.CreateGetSharedAccessTokenRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, UserTokenParameters.ToRequestContent(content), context);
+                HttpMessage message = _userRestClient.CreateGetSharedAccessTokenRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, UserTokenContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<UserTokenResult> response = Response.FromValue(UserTokenResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -596,7 +596,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="content"> Create Authorization Token parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<UserTokenResult> GetSharedAccessToken(UserTokenParameters content, CancellationToken cancellationToken = default)
+        public virtual Response<UserTokenResult> GetSharedAccessToken(UserTokenContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -608,7 +608,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _userRestClient.CreateGetSharedAccessTokenRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, UserTokenParameters.ToRequestContent(content), context);
+                HttpMessage message = _userRestClient.CreateGetSharedAccessTokenRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, UserTokenContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<UserTokenResult> response = Response.FromValue(UserTokenResult.FromResponse(result), result);
                 if (response.Value == null)

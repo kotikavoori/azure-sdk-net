@@ -14,11 +14,11 @@ using Azure.ResourceManager.ApiManagement;
 namespace Azure.ResourceManager.ApiManagement.Models
 {
     /// <summary> Parameters supplied to the Update Product operation. </summary>
-    public partial class ProductUpdateProperties : ProductEntityBaseParameters, IJsonModel<ProductUpdateProperties>
+    public partial class ProductUpdateProperties : ProductEntityBaseProperties, IJsonModel<ProductUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ProductEntityBaseParameters PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ProductEntityBaseProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ProductUpdateProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ProductEntityBaseParameters JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ProductEntityBaseProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ProductUpdateProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             int? subscriptionsLimit = default;
             IList<ProductAuthType> authenticationType = default;
             ProductEntityBaseParametersApplication application = default;
-            ProductState? state = default;
+            ApiManagementProductState? state = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string displayName = default;
             foreach (var prop in element.EnumerateObject())
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                     {
                         continue;
                     }
-                    state = prop.Value.GetString().ToProductState();
+                    state = prop.Value.GetString().ToApiManagementProductState();
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))

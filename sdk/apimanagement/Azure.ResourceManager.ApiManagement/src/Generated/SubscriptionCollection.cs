@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sid"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sid"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<SubscriptionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string sid, SubscriptionCreateParameters content, bool? notify = default, ETag? ifMatch = default, AppType? appType = default, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<SubscriptionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string sid, SubscriptionCreateContent content, bool? notify = default, ETag? ifMatch = default, AppType? appType = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sid, nameof(sid));
             Argument.AssertNotNull(content, nameof(content));
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, sid, SubscriptionCreateParameters.ToRequestContent(content), notify, ifMatch, appType?.ToString(), context);
+                HttpMessage message = _subscriptionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, sid, SubscriptionCreateContent.ToRequestContent(content), notify, ifMatch, appType?.ToString(), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="sid"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sid"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<SubscriptionResource> CreateOrUpdate(WaitUntil waitUntil, string sid, SubscriptionCreateParameters content, bool? notify = default, ETag? ifMatch = default, AppType? appType = default, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<SubscriptionResource> CreateOrUpdate(WaitUntil waitUntil, string sid, SubscriptionCreateContent content, bool? notify = default, ETag? ifMatch = default, AppType? appType = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sid, nameof(sid));
             Argument.AssertNotNull(content, nameof(content));
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, sid, SubscriptionCreateParameters.ToRequestContent(content), notify, ifMatch, appType?.ToString(), context);
+                HttpMessage message = _subscriptionRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, sid, SubscriptionCreateContent.ToRequestContent(content), notify, ifMatch, appType?.ToString(), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;

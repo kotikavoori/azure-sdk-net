@@ -211,19 +211,19 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="ifMatch"> ETag of the Entity. ETag should match the current entity state from the header response of the GET request or it should be * for unconditional update. </param>
-        /// <param name="content"> Update parameters. </param>
+        /// <param name="patch"> Update parameters. </param>
         /// <param name="notify">
         /// Notify change in Subscription State.
         /// <list type="bullet"><item><description>If false, do not send any email notification for change of state of subscription</description></item><item><description>If true, send email notification of change of state of subscription</description></item></list>
         /// </param>
         /// <param name="appType"> Determines the type of application which send the create user request. Default is legacy publisher portal. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="patch"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<WorkspaceSubscriptionResource>> UpdateAsync(string ifMatch, SubscriptionUpdateParameters content, bool? notify = default, AppType? appType = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WorkspaceSubscriptionResource>> UpdateAsync(string ifMatch, SubscriptionPatch patch, bool? notify = default, AppType? appType = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(patch, nameof(patch));
 
             using DiagnosticScope scope = _workspaceSubscriptionClientDiagnostics.CreateScope("WorkspaceSubscriptionResource.Update");
             scope.Start();
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceSubscriptionRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, SubscriptionUpdateParameters.ToRequestContent(content), notify, appType?.ToString(), context);
+                HttpMessage message = _workspaceSubscriptionRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, SubscriptionPatch.ToRequestContent(patch), notify, appType?.ToString(), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
                 if (response.Value == null)
@@ -271,19 +271,19 @@ namespace Azure.ResourceManager.ApiManagement
         /// </list>
         /// </summary>
         /// <param name="ifMatch"> ETag of the Entity. ETag should match the current entity state from the header response of the GET request or it should be * for unconditional update. </param>
-        /// <param name="content"> Update parameters. </param>
+        /// <param name="patch"> Update parameters. </param>
         /// <param name="notify">
         /// Notify change in Subscription State.
         /// <list type="bullet"><item><description>If false, do not send any email notification for change of state of subscription</description></item><item><description>If true, send email notification of change of state of subscription</description></item></list>
         /// </param>
         /// <param name="appType"> Determines the type of application which send the create user request. Default is legacy publisher portal. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="patch"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<WorkspaceSubscriptionResource> Update(string ifMatch, SubscriptionUpdateParameters content, bool? notify = default, AppType? appType = default, CancellationToken cancellationToken = default)
+        public virtual Response<WorkspaceSubscriptionResource> Update(string ifMatch, SubscriptionPatch patch, bool? notify = default, AppType? appType = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(patch, nameof(patch));
 
             using DiagnosticScope scope = _workspaceSubscriptionClientDiagnostics.CreateScope("WorkspaceSubscriptionResource.Update");
             scope.Start();
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _workspaceSubscriptionRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, SubscriptionUpdateParameters.ToRequestContent(content), notify, appType?.ToString(), context);
+                HttpMessage message = _workspaceSubscriptionRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, ifMatch, SubscriptionPatch.ToRequestContent(patch), notify, appType?.ToString(), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<SubscriptionContractData> response = Response.FromValue(SubscriptionContractData.FromResponse(result), result);
                 if (response.Value == null)

@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<AccessInformationContractResource>> CreateOrUpdateAsync(WaitUntil waitUntil, AccessIdName accessName, string ifMatch, AccessInformationCreateParameters content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<AccessInformationContractResource>> CreateOrUpdateAsync(WaitUntil waitUntil, AccessIdName accessName, string ifMatch, TenantAccessInfoCreateOrUpdateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
             Argument.AssertNotNull(content, nameof(content));
@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantAccessRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, accessName.ToString(), ifMatch, AccessInformationCreateParameters.ToRequestContent(content), context);
+                HttpMessage message = _tenantAccessRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, accessName.ToString(), ifMatch, TenantAccessInfoCreateOrUpdateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AccessInformationContractData> response = Response.FromValue(AccessInformationContractData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ifMatch"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ifMatch"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<AccessInformationContractResource> CreateOrUpdate(WaitUntil waitUntil, AccessIdName accessName, string ifMatch, AccessInformationCreateParameters content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<AccessInformationContractResource> CreateOrUpdate(WaitUntil waitUntil, AccessIdName accessName, string ifMatch, TenantAccessInfoCreateOrUpdateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ifMatch, nameof(ifMatch));
             Argument.AssertNotNull(content, nameof(content));
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _tenantAccessRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, accessName.ToString(), ifMatch, AccessInformationCreateParameters.ToRequestContent(content), context);
+                HttpMessage message = _tenantAccessRestClient.CreateCreateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, accessName.ToString(), ifMatch, TenantAccessInfoCreateOrUpdateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AccessInformationContractData> response = Response.FromValue(AccessInformationContractData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;

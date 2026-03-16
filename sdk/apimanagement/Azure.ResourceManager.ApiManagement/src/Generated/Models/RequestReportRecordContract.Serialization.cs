@@ -95,10 +95,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 writer.WritePropertyName("userId"u8);
                 writer.WriteStringValue(UserId);
             }
-            if (Optional.IsDefined(Method))
+            if (Optional.IsDefined(HttpMethod))
             {
                 writer.WritePropertyName("method"u8);
-                writer.WriteStringValue(Method);
+                writer.WriteStringValue(HttpMethod);
             }
             if (Optional.IsDefined(Uri))
             {
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
             string operationId = default;
             string productId = default;
             string userId = default;
-            string @method = default;
+            string httpMethod = default;
             Uri uri = default;
             IPAddress ipAddress = default;
             string backendResponseCode = default;
@@ -250,7 +250,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 }
                 if (prop.NameEquals("method"u8))
                 {
-                    @method = prop.Value.GetString();
+                    httpMethod = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("url"u8))
@@ -360,7 +360,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 operationId,
                 productId,
                 userId,
-                @method,
+                httpMethod,
                 uri,
                 ipAddress,
                 backendResponseCode,

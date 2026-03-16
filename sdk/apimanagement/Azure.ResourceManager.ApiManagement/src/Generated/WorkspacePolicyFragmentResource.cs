@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="top"> Number of records to return. </param>
         /// <param name="skip"> Number of records to skip. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ResourceCollection>> GetReferencesAsync(int? top = default, int? skip = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ResourceListResult>> GetReferencesAsync(int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _workspacePolicyFragmentClientDiagnostics.CreateScope("WorkspacePolicyFragmentResource.GetReferences");
             scope.Start();
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspacePolicyFragmentRestClient.CreateGetReferencesRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, top, skip, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ResourceCollection> response = Response.FromValue(ResourceCollection.FromResponse(result), result);
+                Response<ResourceListResult> response = Response.FromValue(ResourceListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -377,7 +377,7 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="top"> Number of records to return. </param>
         /// <param name="skip"> Number of records to skip. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ResourceCollection> GetReferences(int? top = default, int? skip = default, CancellationToken cancellationToken = default)
+        public virtual Response<ResourceListResult> GetReferences(int? top = default, int? skip = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _workspacePolicyFragmentClientDiagnostics.CreateScope("WorkspacePolicyFragmentResource.GetReferences");
             scope.Start();
@@ -389,7 +389,7 @@ namespace Azure.ResourceManager.ApiManagement
                 };
                 HttpMessage message = _workspacePolicyFragmentRestClient.CreateGetReferencesRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, top, skip, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ResourceCollection> response = Response.FromValue(ResourceCollection.FromResponse(result), result);
+                Response<ResourceListResult> response = Response.FromValue(ResourceListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

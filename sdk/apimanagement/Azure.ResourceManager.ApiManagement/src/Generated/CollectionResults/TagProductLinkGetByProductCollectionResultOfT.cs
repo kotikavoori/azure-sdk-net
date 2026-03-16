@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.TagProductLinkCollection result = Models.TagProductLinkCollection.FromResponse(response);
+                TagProductLinkListResult result = TagProductLinkListResult.FromResponse(response);
                 yield return Page<TagProductLinkContractData>.FromValues((IReadOnlyList<TagProductLinkContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

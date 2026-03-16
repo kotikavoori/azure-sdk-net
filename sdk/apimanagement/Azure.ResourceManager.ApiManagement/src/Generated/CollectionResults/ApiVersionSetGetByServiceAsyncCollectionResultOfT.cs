@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.ApiVersionSetCollection result = Models.ApiVersionSetCollection.FromResponse(response);
+                ApiVersionSetListResult result = ApiVersionSetListResult.FromResponse(response);
                 yield return Page<ApiVersionSetContractData>.FromValues((IReadOnlyList<ApiVersionSetContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

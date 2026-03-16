@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.BackendCollection result = Models.BackendCollection.FromResponse(response);
+                BackendListResult result = BackendListResult.FromResponse(response);
                 yield return Page<BackendContractData>.FromValues((IReadOnlyList<BackendContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))

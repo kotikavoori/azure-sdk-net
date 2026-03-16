@@ -2118,14 +2118,14 @@ namespace Azure.ResourceManager.ApiManagement
         /// Checks availability and correctness of a name for an API Management service.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableApiManagementSubscriptionResource.CheckNameAvailabilityAsync(ApiManagementServiceCheckNameAvailabilityParameters, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableApiManagementSubscriptionResource.CheckNameAvailabilityAsync(ApiManagementServiceNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="Resources.SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<ApiManagementServiceNameAvailabilityResult>> CheckNameAvailabilityAsync(this Resources.SubscriptionResource subscriptionResource, ApiManagementServiceCheckNameAvailabilityParameters content, CancellationToken cancellationToken = default)
+        public static async Task<Response<ApiManagementServiceNameAvailabilityResult>> CheckNameAvailabilityAsync(this Resources.SubscriptionResource subscriptionResource, ApiManagementServiceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -2136,14 +2136,14 @@ namespace Azure.ResourceManager.ApiManagement
         /// Checks availability and correctness of a name for an API Management service.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableApiManagementSubscriptionResource.CheckNameAvailability(ApiManagementServiceCheckNameAvailabilityParameters, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableApiManagementSubscriptionResource.CheckNameAvailability(ApiManagementServiceNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="Resources.SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<ApiManagementServiceNameAvailabilityResult> CheckNameAvailability(this Resources.SubscriptionResource subscriptionResource, ApiManagementServiceCheckNameAvailabilityParameters content, CancellationToken cancellationToken = default)
+        public static Response<ApiManagementServiceNameAvailabilityResult> CheckNameAvailability(this Resources.SubscriptionResource subscriptionResource, ApiManagementServiceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 

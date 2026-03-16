@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement
                 {
                     yield break;
                 }
-                Models.NotificationCollection result = Models.NotificationCollection.FromResponse(response);
+                NotificationListResult result = NotificationListResult.FromResponse(response);
                 yield return Page<NotificationContractData>.FromValues((IReadOnlyList<NotificationContractData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 string nextPageString = result.NextLink;
                 if (string.IsNullOrEmpty(nextPageString))
