@@ -38,9 +38,11 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Properties of the Global Schema. </summary>
+        [WirePath("properties")]
         internal GlobalSchemaContractProperties Properties { get; set; }
 
         /// <summary> Schema Type. Immutable. </summary>
+        [WirePath("properties.schemaType")]
         public SchemaType SchemaType
         {
             get
@@ -58,6 +60,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Free-form schema entity description. </summary>
+        [WirePath("properties.description")]
         public string Description
         {
             get
@@ -75,6 +78,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Json-encoded string for non json-based schema. </summary>
+        [WirePath("properties.value")]
         public BinaryData Value
         {
             get
@@ -92,6 +96,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> Global Schema document object for json-based schema formats(e.g. json schema). </summary>
+        [WirePath("properties.document")]
         public BinaryData Document
         {
             get
@@ -109,6 +114,7 @@ namespace Azure.ResourceManager.ApiManagement
         }
 
         /// <summary> The provisioning state. </summary>
+        [WirePath("properties.provisioningState")]
         public string ProvisioningState
         {
             get

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ApiManagement;
 
 namespace Azure.ResourceManager.ApiManagement.Models
 {
@@ -31,9 +32,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> API entity create of update properties. </summary>
+        [WirePath("properties")]
         internal ApiCreateOrUpdateProperties Properties { get; set; }
 
         /// <summary> Description of the API. May include HTML formatting tags. </summary>
+        [WirePath("properties.description")]
         public string Description
         {
             get
@@ -51,6 +54,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Collection of authentication settings included into this API. </summary>
+        [WirePath("properties.authenticationSettings")]
         public AuthenticationSettingsContract AuthenticationSettings
         {
             get
@@ -68,6 +72,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Protocols over which API is made available. </summary>
+        [WirePath("properties.subscriptionKeyParameterNames")]
         public SubscriptionKeyParameterNamesContract SubscriptionKeyParameterNames
         {
             get
@@ -85,6 +90,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Type of API. </summary>
+        [WirePath("properties.type")]
         public ApiType? ApiType
         {
             get
@@ -102,6 +108,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Describes the revision of the API. If no value is provided, default revision 1 is created. </summary>
+        [WirePath("properties.apiRevision")]
         public string ApiRevision
         {
             get
@@ -119,6 +126,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Indicates the version identifier of the API if the API is versioned. </summary>
+        [WirePath("properties.apiVersion")]
         public string ApiVersion
         {
             get
@@ -136,6 +144,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Indicates if API revision is current api revision. </summary>
+        [WirePath("properties.isCurrent")]
         public bool? IsCurrent
         {
             get
@@ -153,6 +162,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Indicates if API revision is accessible via the gateway. </summary>
+        [WirePath("properties.isOnline")]
         public bool? IsOnline
         {
             get
@@ -162,6 +172,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Description of the API Revision. </summary>
+        [WirePath("properties.apiRevisionDescription")]
         public string ApiRevisionDescription
         {
             get
@@ -179,6 +190,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Description of the API Version. </summary>
+        [WirePath("properties.apiVersionDescription")]
         public string ApiVersionDescription
         {
             get
@@ -196,6 +208,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> A resource identifier for the related ApiVersionSet. </summary>
+        [WirePath("properties.apiVersionSetId")]
         public string ApiVersionSetId
         {
             get
@@ -213,6 +226,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Specifies whether an API or Product subscription is required for accessing the API. </summary>
+        [WirePath("properties.subscriptionRequired")]
         public bool? SubscriptionRequired
         {
             get
@@ -230,6 +244,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> A URL to the Terms of Service for the API. MUST be in the format of a URL. </summary>
+        [WirePath("properties.termsOfServiceUrl")]
         public Uri TermsOfServiceUri
         {
             get
@@ -247,6 +262,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Contact information for the API. </summary>
+        [WirePath("properties.contact")]
         public ApiContactInformation Contact
         {
             get
@@ -264,6 +280,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> License information for the API. </summary>
+        [WirePath("properties.license")]
         public ApiLicenseInformation License
         {
             get
@@ -281,6 +298,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> API identifier of the source API. </summary>
+        [WirePath("properties.sourceApiId")]
         public string SourceApiId
         {
             get
@@ -298,6 +316,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> API name. Must be 1 to 300 characters long. </summary>
+        [WirePath("properties.displayName")]
         public string DisplayName
         {
             get
@@ -315,6 +334,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Absolute URL of the backend service implementing this API. Cannot be more than 2000 characters long. </summary>
+        [WirePath("properties.serviceUrl")]
         public string ServiceUri
         {
             get
@@ -332,6 +352,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Relative URL uniquely identifying this API and all of its resource paths within the API Management service instance. It is appended to the API endpoint base URL specified during the service instance creation to form a public URL for this API. </summary>
+        [WirePath("properties.path")]
         public string Path
         {
             get
@@ -349,6 +370,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Describes on which protocols the operations in this API can be invoked. </summary>
+        [WirePath("properties.protocols")]
         public IList<ApiOperationInvokableProtocol> Protocols
         {
             get
@@ -362,6 +384,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Version set details. </summary>
+        [WirePath("properties.apiVersionSet")]
         public ApiVersionSetContractDetails ApiVersionSet
         {
             get
@@ -379,6 +402,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> The provisioning state. </summary>
+        [WirePath("properties.provisioningState")]
         public string ProvisioningState
         {
             get
@@ -388,6 +412,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Content value when Importing an API. </summary>
+        [WirePath("properties.value")]
         public string Value
         {
             get
@@ -405,6 +430,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Format of the Content in which the API is getting imported. New formats can be added in the future. </summary>
+        [WirePath("properties.format")]
         public ContentFormat? Format
         {
             get
@@ -422,6 +448,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Criteria to limit import of WSDL to a subset of the document. </summary>
+        [WirePath("properties.wsdlSelector")]
         public ApiCreateOrUpdatePropertiesWsdlSelector WsdlSelector
         {
             get
@@ -446,6 +473,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         /// * `graphql` creates GraphQL API.
         /// New types can be added in the future.
         /// </summary>
+        [WirePath("properties.apiType")]
         public SoapApiType? SoapApiType
         {
             get
@@ -463,6 +491,7 @@ namespace Azure.ResourceManager.ApiManagement.Models
         }
 
         /// <summary> Strategy of translating required query parameters to template ones. By default has value 'template'. Possible values: 'template', 'query'. </summary>
+        [WirePath("properties.translateRequiredQueryParameters")]
         public TranslateRequiredQueryParametersConduct? TranslateRequiredQueryParametersConduct
         {
             get
