@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 Description = "product",
                 DisplayName = productId,
-                IsSubscriptionRequired = true,
+                SubscriptionRequired = true,
             };
             var product = (await productCollections.CreateOrUpdateAsync(WaitUntil.Completed, productId, data)).Value;
             var name = product.Data.Name;

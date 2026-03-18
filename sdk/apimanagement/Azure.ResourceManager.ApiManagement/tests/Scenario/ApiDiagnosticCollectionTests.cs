@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             ResourceGroup = await CreateResourceGroupAsync(AzureLocation.EastUS);
             VNetCollection = ResourceGroup.GetVirtualNetworks();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiAsync()
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                     Query = "query3037"
                 },
                 DisplayName = "apiname1463",
-                ServiceLink = "http://newechoapi.cloudapp.net/api",
+                ServiceUri = "http://newechoapi.cloudapp.net/api",
                 Path = "newapiPath",
                 Protocols = { ApiOperationInvokableProtocol.Https, ApiOperationInvokableProtocol.Http }
             };
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var resultNew = await result.GetAsync();
             Assert.NotNull(resultNew.Value.Data);
 
-            await resultNew.Value.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await resultNew.Value.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             resultFalse = (await collection.ExistsAsync("applicationinsights")).Value;
             Assert.IsFalse(resultFalse);
         }

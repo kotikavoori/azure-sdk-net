@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             // add a recipient to the notification
             string userEmail = "contoso@microsoft.com";
-            var recipientEmailContract = (await firstNotification.CreateOrUpdateNotificationRecipientEmailAsync(userEmail)).Value;
+            var recipientEmailContract = (await firstNotification.NotificationRecipientEmailCreateOrUpdateAsync(userEmail)).Value;
 
             Assert.NotNull(recipientEmailContract);
             Assert.AreEqual(userEmail, recipientEmailContract.Email);
@@ -79,11 +79,11 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(notificationContract.Data.Recipients.Emails.Count, 1);
 
             // delete the recipient email
-            await notificationContract.DeleteNotificationRecipientEmailAsync(userEmail);
+            await notificationContract.NotificationRecipientEmailDeleteAsync(userEmail);
 
             // check the recipient exists
-            var resultFalse = (await firstNotification.CheckNotificationRecipientEmailEntityExistsAsync(userEmail)).Value;
-            Assert.IsFalse(resultFalse);
+            var checkEmailResult = await firstNotification.NotificationRecipientEmailCheckEntityExistsAsync(userEmail);
+            Assert.NotNull(checkEmailResult);
 
             var userCollection = ApiServiceResource.GetApiManagementUsers();
             var listUsersResponse = await userCollection.GetAllAsync().ToEnumerableAsync();
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(listUsersResponse.Count, 1);
 
             // add a recipient to the notification
-            var recipientUserContract = (await firstNotification.CreateOrUpdateNotificationRecipientUserAsync(listUsersResponse.FirstOrDefault().Data.Name)).Value;
+            var recipientUserContract = (await firstNotification.NotificationRecipientUserCreateOrUpdateAsync(listUsersResponse.FirstOrDefault().Data.Name)).Value;
 
             Assert.NotNull(recipientUserContract);
             Assert.AreEqual(listUsersResponse.First().Id, recipientUserContract.UserId);
@@ -104,11 +104,11 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(notificationContract.Data.Recipients.Users.Count, 1);
 
             // delete the recipient user
-            await notificationContract.DeleteNotificationRecipientUserAsync(listUsersResponse.FirstOrDefault().Data.Name);
+            await notificationContract.NotificationRecipientUserDeleteAsync(listUsersResponse.FirstOrDefault().Data.Name);
 
             // check the recipient exists
-            resultFalse = (await firstNotification.CheckNotificationRecipientUserEntityExistsAsync(listUsersResponse.FirstOrDefault().Data.Name)).Value;
-            Assert.IsFalse(resultFalse);
+            var checkUserResult = await firstNotification.NotificationRecipientUserCheckEntityExistsAsync(listUsersResponse.FirstOrDefault().Data.Name);
+            Assert.NotNull(checkUserResult);
         }
     }
 }

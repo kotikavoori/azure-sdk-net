@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.GreaterOrEqual(listResponse.Count, 2);
 
             // delete a OpenId Connect Provider
-            await openIdConnectProviderContract.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await openIdConnectProviderContract.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
 
             // get the deleted openId Connect Provider to make sure it was deleted
             var falseResult = (await collection.ExistsAsync(openIdNoSecret)).Value;
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             // patch the openId Connect Provider
             string updateMetadataEndpoint = GetOpenIdMetadataEndpointUrl();
             string updatedClientId = Recording.GenerateAssetName("updatedClient");
-            await getResponse2.UpdateAsync(ETag.All,
+            await getResponse2.UpdateAsync(ETag.All.ToString(),
                 new OpenidConnectProviderContractPatch
                 {
                     MetadataEndpoint = updateMetadataEndpoint,
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var secretsResponse = (await getResponseOpendId2.GetSecretsAsync()).Value;
 
             // delete the openId Connect Provider
-            await getResponseOpendId2.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getResponseOpendId2.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             falseResult = (await collection.ExistsAsync(openId2)).Value;
             Assert.IsFalse(falseResult);
         }

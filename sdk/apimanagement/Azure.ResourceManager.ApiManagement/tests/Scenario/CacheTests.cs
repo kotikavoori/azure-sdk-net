@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(cacheListResponse.Count, 1);
 
             // remove the cache
-            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await cacheCollection.ExistsAsync(cacheid));
             Assert.IsFalse(resultFalse);
         }

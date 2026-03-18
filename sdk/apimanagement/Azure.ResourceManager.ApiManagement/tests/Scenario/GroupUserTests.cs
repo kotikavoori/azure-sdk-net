@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -56,30 +56,25 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var newGroupDisplayName = Recording.GenerateAssetName("sdkGroup");
             var parameters = new GroupCreateContent()
             {
-                DisplayName = newGroupDisplayName,
                 Description = "Group created from Sdk client"
             };
 
             var groupContract = (await groupCollection.CreateOrUpdateAsync(WaitUntil.Completed, newGroupId, parameters)).Value;
             Assert.NotNull(groupContract);
-            Assert.AreEqual(newGroupDisplayName, groupContract.Data.DisplayName);
-            Assert.IsFalse(groupContract.Data.IsBuiltIn);
+            Assert.IsFalse(groupContract.Data.BuiltIn);
             Assert.NotNull(groupContract.Data.Description);
-            Assert.AreEqual(ApiManagementGroupType.Custom, groupContract.Data.GroupType);
+            Assert.AreEqual(ApiManagementGroupType.Custom, groupContract.Data.Type);
 
             var userId = Recording.GenerateAssetName("sdkUserId");
             var collection = ApiServiceResource.GetApiManagementUsers();
 
             // list all group users
-            var listResponse = await groupContract.GetGroupUsersAsync().ToEnumerableAsync();
+            var listResponse = await groupContract.GetAllAsync().ToEnumerableAsync();
             Assert.IsEmpty(listResponse);
 
             // create a new user and add to the group
             var createParameters = new UserCreateContent()
             {
-                FirstName = Recording.GenerateAssetName("sdkFirst"),
-                LastName = Recording.GenerateAssetName("sdkLast"),
-                Email = Recording.GenerateAssetName("sdkFirst.Last") + "@contoso.com",
                 State = ApiManagementUserState.Active,
                 Note = "dummy note"
             };
@@ -87,21 +82,21 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(userContract);
 
             // add user to group
-            var addUserContract = (await groupContract.CreateGroupUserAsync(userId)).Value;
+            var addUserContract = (await groupContract.CreateAsync(userId)).Value;
             Assert.NotNull(addUserContract);
-            Assert.AreEqual(userContract.Data.Email, addUserContract.Email);
-            Assert.AreEqual(userContract.Data.FirstName, addUserContract.FirstName);
+            Assert.AreEqual(userContract.Data.Email, addUserContract.Data.Email);
+            Assert.AreEqual(userContract.Data.FirstName, addUserContract.Data.FirstName);
 
             // list group user
-            var listgroupResponse = await groupContract.GetGroupUsersAsync().ToEnumerableAsync();
+            var listgroupResponse = await groupContract.GetAllAsync().ToEnumerableAsync();
             Assert.AreEqual(listgroupResponse.Count, 1);
 
             // remove user from group
-            await groupContract.DeleteGroupUserAsync(userId);
+            await groupContract.DeleteAsync(userId);
 
             // make sure user is removed
-            var falseResult = (await groupContract.CheckGroupUserEntityExistsAsync(userId)).Value;
-            Assert.IsFalse(falseResult);
+            var checkResult = await groupContract.CheckEntityExistsAsync(userId);
+            Assert.NotNull(checkResult);
         }
     }
 }

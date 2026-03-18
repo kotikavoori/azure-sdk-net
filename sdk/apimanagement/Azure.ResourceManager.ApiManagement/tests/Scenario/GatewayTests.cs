@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -103,20 +103,20 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             };
 
             // assign gateway to api
-            var assignResponse = (await getResponse.CreateOrUpdateGatewayApiAsync(echoApi.Data.Name, associationContract)).Value;
+            var assignResponse = (await getResponse.CreateOrUpdateAsync(echoApi.Data.Name, associationContract)).Value;
 
             Assert.NotNull(assignResponse);
-            Assert.AreEqual(echoApi.Data.Name, assignResponse.Name);
+            Assert.AreEqual(echoApi.Data.Name, assignResponse.Data.Name);
 
             // list gateway apis
-            var apiGatewaysResponse = await getResponse.GetGatewayApisByServiceAsync().ToEnumerableAsync();
+            var apiGatewaysResponse = await getResponse.GetByServiceAsync().ToEnumerableAsync();
 
             Assert.NotNull(apiGatewaysResponse);
             Assert.AreEqual(apiGatewaysResponse.Count, 1);
-            Assert.AreEqual(echoApi.Data.Name, apiGatewaysResponse.FirstOrDefault().Name);
+            Assert.AreEqual(echoApi.Data.Name, apiGatewaysResponse.FirstOrDefault().Data.Name);
 
             // remove the gateway
-            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await collection.ExistsAsync(gatewayId)).Value;
             Assert.IsFalse(resultFalse);
         }

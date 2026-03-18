@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -73,13 +73,13 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             string newOperationRequestHeaderParamName = Recording.GenerateAssetName("newOperationRequestHeaderParmName");
             string newOperationRequestHeaderParamDescr = Recording.GenerateAssetName("newOperationRequestHeaderParamDescr");
-            bool newOperationRequestHeaderParamIsRequired = true;
+            bool newOperationRequestHeaderParamRequired = true;
             string newOperationRequestHeaderParamDefaultValue = Recording.GenerateAssetName("newOperationRequestHeaderParamDefaultValue");
             string newOperationRequestHeaderParamType = "string";
 
             string newOperationRequestParmName = Recording.GenerateAssetName("newOperationRequestParmName");
             string newOperationRequestParamDescr = Recording.GenerateAssetName("newOperationRequestParamDescr");
-            bool newOperationRequestParamIsRequired = true;
+            bool newOperationRequestParamRequired = true;
             string newOperationRequestParamDefaultValue = Recording.GenerateAssetName("newOperationRequestParamDefaultValue");
             string newOperationRequestParamType = "string";
 
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 DisplayName = newOperationName,
                 Method = newOperationMethod,
-                UriTemplate = newperationUrlTemplate,
+                UrlTemplate = newperationUrlTemplate,
                 Description = newOperationDescription,
                 Request = new RequestContract
                 {
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                             new ParameterContract(newOperationRequestHeaderParamName, newOperationRequestHeaderParamType)
                             {
                                 Description = newOperationRequestHeaderParamDescr,
-                                IsRequired = newOperationRequestHeaderParamIsRequired,
+                                Required = newOperationRequestHeaderParamRequired,
                                 DefaultValue = newOperationRequestHeaderParamDefaultValue,
                                 Values = {newOperationRequestHeaderParamDefaultValue, "1", "2", "3"},
                                 TypeName = newOperationRequestRepresentationTypeName
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                             new ParameterContract(newOperationRequestParmName, newOperationRequestParamType)
                             {
                                 Description = newOperationRequestParamDescr,
-                                IsRequired = newOperationRequestParamIsRequired,
+                                Required = newOperationRequestParamRequired,
                                 DefaultValue = newOperationRequestParamDefaultValue,
                                 Values = {newOperationRequestParamDefaultValue, "1", "2", "3"},
                                 TypeName = newOperationRequestRepresentationTypeName
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(newOperationId, apiOperationResponse.Data.Name);
 
             // Get the Api Operation Etag
-            var operationTag = (await apiOperationResponse.GetEntityTagAsync()).Value;
+            var operationTag = await apiOperationResponse.GetEntityTagAsync(PolicyIdName.Policy);
             Assert.NotNull(operationTag);
 
             // Patch the operation
@@ -153,12 +153,12 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                 Description = patchedDescription,
                 Method = patchedMethod,
             };
-            getResponse = (await apiOperationResponse.UpdateAsync(ETag.All, patchOperation)).Value;
+            getResponse = (await apiOperationResponse.UpdateAsync(ETag.All.ToString(), patchOperation)).Value;
             Assert.NotNull(getResponse);
             Assert.AreEqual(getResponse.Data.Method, patchedMethod);
 
             // Delete the operation
-            await apiOperationResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await apiOperationResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var exsits = (await collection.ExistsAsync(newOperationId)).Value;
             Assert.IsFalse(exsits);
         }

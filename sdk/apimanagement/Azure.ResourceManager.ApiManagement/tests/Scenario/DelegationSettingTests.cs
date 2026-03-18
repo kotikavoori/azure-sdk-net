@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync(AzureLocation.EastUS);
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -66,37 +66,31 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             var portalDelegationSettingsParams = new PortalDelegationSettingsData()
             {
-                Subscriptions = new PortalDelegationSettingsProperties()
-                {
-                    IsSubscriptionDelegationEnabled = true,
-                },
-                UserRegistration = new PortalDelegationSettingsProperties()
-                {
-                    IsUserRegistrationDelegationEnabled = true,
-                },
-                Uri = new Uri(urlParameter),
+                SubscriptionsEnabled = true,
+                UserRegistrationEnabled = true,
+                Uri = urlParameter,
                 ValidationKey = "Sanitized"
             };
             var portalDelegationSettings = (await delegationCollection.CreateOrUpdateAsync(WaitUntil.Completed, portalDelegationSettingsParams)).Value;
             Assert.NotNull(portalDelegationSettings);
-            Assert.AreEqual(urlParameter, portalDelegationSettings.Data.Uri.ToString());
+            Assert.AreEqual(urlParameter, portalDelegationSettings.Data.Uri);
             //validation key is generated brand new on playback mode and hence validation fails
             Assert.AreEqual(portalDelegationSettingsParams.ValidationKey, portalDelegationSettings.Data.ValidationKey);
-            Assert.IsTrue(portalDelegationSettings.Data.UserRegistration.UserRegistrationEnabled);
-            Assert.IsTrue(portalDelegationSettings.Data.Subscriptions.SubscriptionsEnabled);
+            Assert.IsTrue(portalDelegationSettings.Data.UserRegistrationEnabled);
+            Assert.IsTrue(portalDelegationSettings.Data.SubscriptionsEnabled);
 
             // update the delegation settings
             var data = portalDelegationSettings.Data;
-            data.Subscriptions.SubscriptionsEnabled = false;
-            data.UserRegistration.UserRegistrationEnabled = false;
+            data.SubscriptionsEnabled = false;
+            data.UserRegistrationEnabled = false;
 
-            await portalDelegationSettings.UpdateAsync(ETag.All, data);
+            await portalDelegationSettings.UpdateAsync(ETag.All.ToString(), data);
             portalDelegationSettings = await portalDelegationSettings.GetAsync();
             Assert.NotNull(portalDelegationSettings);
-            //Assert.IsNull(portalDelegationSettings.Data.Uri.ToString());
+            //Assert.IsNull(portalDelegationSettings.Data.Uri);
             Assert.IsNull(portalDelegationSettings.Data.ValidationKey);
-            Assert.IsFalse(portalDelegationSettings.Data.UserRegistration.UserRegistrationEnabled);
-            Assert.IsFalse(portalDelegationSettings.Data.Subscriptions.SubscriptionsEnabled);
+            Assert.IsFalse(portalDelegationSettings.Data.UserRegistrationEnabled);
+            Assert.IsFalse(portalDelegationSettings.Data.SubscriptionsEnabled);
         }
     }
 }

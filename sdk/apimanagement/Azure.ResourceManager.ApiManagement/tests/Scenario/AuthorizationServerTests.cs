@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -60,15 +60,15 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                 TokenEndpoint = "https://contoso.com/token",
                 ClientRegistrationEndpoint = "https://contoso.com/clients/reg",
                 GrantTypes = { GrantType.AuthorizationCode, GrantType.Implicit, GrantType.ResourceOwnerPassword },
-                AuthorizationMethods = { Method.POST, Method.GET },
+                AuthorizationMethods = { AuthorizationMethod.POST, AuthorizationMethod.GET },
                 BearerTokenSendingMethods = { BearerTokenSendingMethod.AuthorizationHeader, BearerTokenSendingMethod.Query },
                 ClientId = Recording.GenerateAssetName("clientid"),
                 Description = Recording.GenerateAssetName("authdescription"),
-                ClientAuthenticationMethods = { ClientAuthenticationMethod.Basic },
+                ClientAuthenticationMethod = { ClientAuthenticationMethod.Basic },
                 ClientSecret = Recording.GenerateAssetName("authclientsecret"),
                 ResourceOwnerPassword = Recording.GenerateAssetName("authresourceownerpwd"),
                 ResourceOwnerUsername = Recording.GenerateAssetName("authresourceownerusername"),
-                DoesSupportState = true,
+                SupportState = true,
                 TokenBodyParameters = { new TokenBodyParameterContract(Recording.GenerateAssetName("tokenname"), Recording.GenerateAssetName("tokenvalue")) }
             };
             var createResponse = (await authCollection.CreateOrUpdateAsync(WaitUntil.Completed, authsid, authorizationServerContract)).Value;
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 GrantTypes = { GrantType.AuthorizationCode, GrantType.ResourceOwnerPassword }
             };
-            await getResponse.UpdateAsync(ETag.All, updateParameters);
+            await getResponse.UpdateAsync(ETag.All.ToString(), updateParameters);
 
             // get to check is was updated
             getResponse = await getResponse.GetAsync();
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.IsTrue(getResponse.Data.TokenBodyParameters.All(p => authorizationServerContract.TokenBodyParameters.Any(p1 => p1.Name.Equals(p.Name, StringComparison.OrdinalIgnoreCase) && p1.Value.Equals(p.Value, StringComparison.OrdinalIgnoreCase))));
 
             // delete
-            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var falseResult = (await authCollection.ExistsAsync(authsid)).Value;
             Assert.IsFalse(falseResult);
         }

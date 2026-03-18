@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -52,15 +52,15 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(portalSignInSettings);
 
             // disable portal signIn
-            portalSignInSettings.Data.IsRedirectEnabled = false;
+            portalSignInSettings.Data.Enabled = false;
             portalSignInSettings = (await portalSignInSettings.CreateOrUpdateAsync(WaitUntil.Completed, portalSignInSettings.Data)).Value;
 
             Assert.NotNull(portalSignInSettings);
-            Assert.IsFalse(portalSignInSettings.Data.IsRedirectEnabled);
+            Assert.IsFalse(portalSignInSettings.Data.Enabled);
 
             portalSignInSettings = await portalSignInSettings.GetAsync();
             Assert.NotNull(portalSignInSettings);
-            Assert.IsFalse(portalSignInSettings.Data.IsRedirectEnabled);
+            Assert.IsFalse(portalSignInSettings.Data.Enabled);
         }
     }
 }

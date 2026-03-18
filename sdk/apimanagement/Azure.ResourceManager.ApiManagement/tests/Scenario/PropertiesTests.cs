@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -56,7 +56,6 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string propertyValue = Recording.GenerateAssetName("propertyValue");
             var createParameters = new NamedValueCreateContract()
             {
-                DisplayName = propertyDisplayName,
                 Value = propertyValue
             };
 
@@ -79,9 +78,8 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             List<string> tags = new List<string> { "secret" };
             var secretCreateParameters = new NamedValueCreateContract()
             {
-                DisplayName = secretPropertyDisplayName,
                 Value = secretPropertyValue,
-                IsSecret = true,
+                Secret = true,
                 Tags = { "secret" }
             };
 
@@ -104,7 +102,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             //    {
             //        SecretIdentifier = Recording.GenerateAssetName("key")
             //    },
-            //    IsSecret = true
+            //    Secret = true
             //};
 
             //var kvPropertyResponse = (await collection.CreateOrUpdateAsync(
@@ -127,16 +125,16 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(2, listResponse.Count);
 
             // delete a property
-            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await collection.ExistsAsync(propertyId)).Value;
             Assert.IsFalse(resultFalse);
 
             // patch the secret property
             var updateProperty = new NamedValuePatch()
             {
-                IsSecret = false
+                Secret = false
             };
-            await secretValueResponse.UpdateAsync(WaitUntil.Completed, ETag.All, updateProperty);
+            await secretValueResponse.UpdateAsync(WaitUntil.Completed, ETag.All.ToString(), updateProperty);
 
             // check it is patched
             var secretResponse = (await secretValueResponse.GetAsync()).Value;

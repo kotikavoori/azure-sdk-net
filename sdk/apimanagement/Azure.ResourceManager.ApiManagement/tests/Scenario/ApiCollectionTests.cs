@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiService()
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                     Query = "query3037"
                 },
                 DisplayName = "apiname1463",
-                ServiceLink = "http://newechoapi.cloudapp.net/api",
+                ServiceUri = "http://newechoapi.cloudapp.net/api",
                 Path = "newapiPath",
                 Protocols = { ApiOperationInvokableProtocol.Https, ApiOperationInvokableProtocol.Http }
             };
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 var newitem = (await item.GetAsync()).Value;
                 Assert.NotNull(newitem.Data.DisplayName);
-                await newitem.DeleteAsync(WaitUntil.Completed, ETag.All);
+                await newitem.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             }
         }
 
@@ -93,14 +93,14 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                     Query = "query3037"
                 },
                 DisplayName = "apiname1463",
-                ServiceLink = "http://newechoapi.cloudapp.net/api",
+                ServiceUri = "http://newechoapi.cloudapp.net/api",
                 Path = "newapiPath",
                 Protocols = { ApiOperationInvokableProtocol.Https, ApiOperationInvokableProtocol.Http }
             };
             var api = (await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
 
-            var apiRevisionContracts = await api.GetApiRevisionsByServiceAsync().ToEnumerableAsync();
-            Assert.IsNotEmpty(apiRevisionContracts.FirstOrDefault().PrivateUriString);
+            var apiRevisionContracts = await api.GetByServiceAsync().ToEnumerableAsync();
+            Assert.IsNotEmpty(apiRevisionContracts.FirstOrDefault().PrivateUri);
         }
 
         [Test]

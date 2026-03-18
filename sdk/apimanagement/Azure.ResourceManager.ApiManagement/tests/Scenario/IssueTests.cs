@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync(AzureLocation.EastUS);
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                 Title = updateTitle
             };
 
-            await issueData.UpdateAsync(ETag.All, issueUpdateContract);
+            await issueData.UpdateAsync(ETag.All.ToString(), issueUpdateContract);
 
             // get the issue
             issueData = await issueData.GetAsync();
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(addedComment.Data.CreatedOn);
 
             // delete the commment
-            await addedComment.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await addedComment.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await commentCollection.ExistsAsync(newcommentId)).Value;
             Assert.IsFalse(resultFalse);
 
@@ -179,12 +179,12 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(issueAttachment.Data.Content);
 
             // delete the attachment
-            await issueAttachment.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await issueAttachment.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             resultFalse = (await attachmentsCollection.ExistsAsync(newattachmentId)).Value;
             Assert.IsFalse(resultFalse);
 
             // delete the issue
-            await issueData.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await issueData.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             resultFalse = (await issueCollection.ExistsAsync(newissueId)).Value;
             Assert.IsFalse(resultFalse);
         }

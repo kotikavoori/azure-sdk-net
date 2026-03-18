@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                 DisplayName = newApiName,
                 Description = newApiDescription,
                 Path = newApiPath,
-                ServiceLink = newApiServiceUrl,
+                ServiceUri = newApiServiceUrl,
                 Protocols = { ApiOperationInvokableProtocol.Https, ApiOperationInvokableProtocol.Http },
                 SubscriptionKeyParameterNames = new SubscriptionKeyParameterNamesContract()
                 {
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(newApiName, apiGetResponse.Data.DisplayName);
             Assert.AreEqual(newApiDescription, apiGetResponse.Data.Description);
             Assert.AreEqual(newApiPath, apiGetResponse.Data.Path);
-            Assert.AreEqual(newApiServiceUrl, apiGetResponse.Data.ServiceLink);
+            Assert.AreEqual(newApiServiceUrl, apiGetResponse.Data.ServiceUri);
             Assert.AreEqual(subscriptionKeyParametersHeader, apiGetResponse.Data.SubscriptionKeyParameterNames.Header);
             Assert.AreEqual(subscriptionKeyQueryStringParamName, apiGetResponse.Data.SubscriptionKeyParameterNames.Query);
             Assert.AreEqual(2, apiGetResponse.Data.Protocols.Count);
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(schemaData.ContentType, schemasList.FirstOrDefault().Data.ContentType);
 
             // delete the schema
-            await schemaContract.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await schemaContract.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await schemaCollection.ExistsAsync(newSchemaId)).Value;
             Assert.IsFalse(resultFalse);
         }

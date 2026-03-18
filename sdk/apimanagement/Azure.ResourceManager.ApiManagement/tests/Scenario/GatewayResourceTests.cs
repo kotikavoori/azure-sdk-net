@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             var resourceGroup = await CreateResourceGroupAsync();
             VNetCollection = resourceGroup.GetVirtualNetworks();
-            return resourceGroup.GetApiGateways();
+            return resourceGroup.GetApiManagementGatewayResources();
         }
 
         [Test]
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             var collection = await GetGatewayResourceCollectionsAsync();
             var gatewaName = Recording.GenerateAssetName("gateway-");
-            var data = new ApiGatewayData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
+            var data = new ApiManagementGatewayResourceData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
             var apiManagementService = (await collection.CreateOrUpdateAsync(WaitUntil.Completed, gatewaName, data)).Value;
             Assert.AreEqual(apiManagementService.Data.Name, gatewaName);
         }
@@ -47,14 +47,14 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 collection = await GetGatewayResourceCollectionsAsync();
                 apiName = Recording.GenerateAssetName("gateway-");
-                var data = new ApiGatewayData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
+                var data = new ApiManagementGatewayResourceData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
                 await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data);
             }
             else
             {
                 apiName = "sdktestapi";
                 var resourceGroup = await DefaultSubscription.GetResourceGroups().GetAsync("sdktestrg");
-                collection = resourceGroup.Value.GetApiGateways();
+                collection = resourceGroup.Value.GetApiManagementGatewayResources();
             }
             var gatewayResource = (await collection.GetAsync(apiName)).Value;
             Assert.NotNull(gatewayResource.Data.Name);
@@ -69,13 +69,13 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 collection = await GetGatewayResourceCollectionsAsync();
                 var apiName = Recording.GenerateAssetName("gateway-");
-                var data = new ApiGatewayData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
+                var data = new ApiManagementGatewayResourceData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
                 await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data);
             }
             else
             {
                 var resourceGroup = await DefaultSubscription.GetResourceGroups().GetAsync("sdktestrg");
-                collection = resourceGroup.Value.GetApiGateways();
+                collection = resourceGroup.Value.GetApiManagementGatewayResources();
             }
             var apiManagementServices = await collection.GetAllAsync().ToEnumerableAsync();
             Assert.GreaterOrEqual(apiManagementServices.Count, 1);
@@ -91,14 +91,14 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 collection = await GetGatewayResourceCollectionsAsync();
                 apiName = Recording.GenerateAssetName("gateway-");
-                var data = new ApiGatewayData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
+                var data = new ApiManagementGatewayResourceData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
                 await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data);
             }
             else
             {
                 apiName = "sdktestapi";
                 var resourceGroup = await DefaultSubscription.GetResourceGroups().GetAsync("sdktestrg");
-                collection = resourceGroup.Value.GetApiGateways();
+                collection = resourceGroup.Value.GetApiManagementGatewayResources();
             }
             var apiManagementServiceTrue = await collection.ExistsAsync(apiName);
             var apiManagementServiceFalse = await collection.ExistsAsync("foo");

@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -55,13 +55,13 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string urlParameter = new UriBuilder("https", backendName, 443).Uri.ToString();
 
             var backendCreateParameters = new ApiManagementBackendData();
-            backendCreateParameters.Uri = new Uri(urlParameter);
+            backendCreateParameters.Uri = urlParameter;
             backendCreateParameters.Protocol = BackendProtocol.Http;
             backendCreateParameters.Description = Recording.GenerateAssetName("description");
             backendCreateParameters.Tls = new BackendTlsProperties()
             {
-                ShouldValidateCertificateChain = true,
-                ShouldValidateCertificateName = true,
+                ValidateCertificateChain = true,
+                ValidateCertificateName = true,
             };
             backendCreateParameters.Credentials = new BackendCredentialsContract();
             backendCreateParameters.Credentials.Authorization = new BackendAuthorizationHeaderCredentials("basic", "opensemame");
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 Description = patchedDescription,
             };
-            await backendContract.UpdateAsync(ETag.All, patch);
+            await backendContract.UpdateAsync(ETag.All.ToString(), patch);
 
             // get to check it was patched
             backendContract = await backendCollection.GetAsync(backendId);
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(patchedDescription, backendContract.Data.Description);
 
             // delete the backend
-            await backendContract.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await backendContract.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await backendCollection.ExistsAsync(backendId)).Value;
             Assert.IsFalse(resultFalse);
         }

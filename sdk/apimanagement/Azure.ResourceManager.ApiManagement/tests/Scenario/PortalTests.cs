@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             var updatedResult = (await getPortalRevision.UpdateAsync(
                 WaitUntil.Completed,
-                ETag.All,
+                ETag.All.ToString(),
                 new ApiManagementPortalRevisionData { Description = updateDescription })).Value;
 
             Assert.NotNull(updatedResult);

@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             // patch logger
             string patchedDescription = Recording.GenerateAssetName("patchedDescription");
-            await loggerContract.UpdateAsync(ETag.All, new LoggerUpdateContract() { Description = patchedDescription });
+            await loggerContract.UpdateAsync(ETag.All.ToString(), new LoggerUpdateContract() { Description = patchedDescription });
 
             // get to check it was patched
             loggerContract = await logCollection.GetAsync(newloggerId);
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(loggerContract.Data.Credentials);
 
             // delete the logger
-            await loggerContract.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await loggerContract.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var falseResult = await logCollection.ExistsAsync(newloggerId);
             Assert.IsFalse(falseResult);
         }

@@ -28,20 +28,20 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ResourceGroupResource ResourceGroup { get; set; }
 
-        private ApiGatewayResource GatewayResource { get; set; }
+        private ApiManagementGatewayResource GatewayResource { get; set; }
 
         private ApiManagementGatewayResourceCollection GatewayResources { get; set; }
 
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            GatewayResources = ResourceGroup.GetApiGateways();
+            GatewayResources = ResourceGroup.GetApiManagementGatewayResources();
         }
 
         private async Task CreateGatewayResourceAsync()
         {
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiGatewayData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
+            var data = new ApiManagementGatewayResourceData(AzureLocation.WestUS2, new ApiManagementGatewaySkuProperties(ApiGatewaySkuType.WorkspaceGatewayPremium));
             GatewayResource = (await GatewayResources.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
 
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             // patch logger
             string patchedDescription = Recording.GenerateAssetName("patchedDescription");
-            await loggerContract.UpdateAsync(ETag.All, new LoggerUpdateContract() { Description = patchedDescription });
+            await loggerContract.UpdateAsync(ETag.All.ToString(), new LoggerUpdateContract() { Description = patchedDescription });
 
             // get to check it was patched
             loggerContract = await logCollection.GetAsync(newloggerId);
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(loggerContract.Data.Credentials);
 
             // delete the logger
-            await loggerContract.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await loggerContract.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var falseResult = await logCollection.ExistsAsync(newloggerId);
             Assert.IsFalse(falseResult);
         }

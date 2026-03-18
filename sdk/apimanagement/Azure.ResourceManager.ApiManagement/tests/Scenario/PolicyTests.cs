@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getPolicyResponse.Data.Value);
 
             // remove policy
-            await getPolicyResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getPolicyResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
 
             // get policy to check it was removed
             var resultFalse = (await collection.ExistsAsync("policy")).Value;
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getApiPolicyRawXml.Data.Value);
 
             // remove policy
-            await getApiPolicy.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getApiPolicy.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             resultFalse = (await apiPolicyCollection.ExistsAsync("policy")).Value;
             Assert.IsFalse(resultFalse);
 
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getOperationPolicy.Data.Value);
 
             // remove policy
-            await getOperationPolicy.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getOperationPolicy.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
 
             resultFalse = (await operationPolicyCollection.ExistsAsync("policy")).Value;
             Assert.IsFalse(resultFalse);
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var productCollection = ApiServiceResource.GetProducts();
             var productList = await productCollection.GetAllAsync().ToEnumerableAsync();
             var product = productList.FirstOrDefault(item => item.Data.Name.Equals("unlimited"));
-            var productPolicyCollection = product.GetApiManagementProductPolicies();
+            var productPolicyCollection = product.GetProductPolicies();
 
             // get product policy
             var listResult3 = await productPolicyCollection.GetAllAsync().ToEnumerableAsync();
@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getProductPolicyXml.Data.Value);
 
             // remove policy
-            await getProductPolicy.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getProductPolicy.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
 
             resultFalse = (await productPolicyCollection.ExistsAsync("policy")).Value;
             Assert.IsFalse(resultFalse);

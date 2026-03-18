@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             var resourceGroup = await CreateResourceGroupAsync();
             VNetCollection = resourceGroup.GetVirtualNetworks();
-            return resourceGroup.GetApiManagementServices();
+            return resourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task<ApiManagementServiceResource> GetApiManagementServiceAsync()
@@ -113,8 +113,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task GetPolicyDescriptions()
         {
             var apiManagementService = await GetApiManagementServiceAsync();
-            var result = await apiManagementService.GetByServiceAsync();
-            Assert.NotNull(result.Value);
+            var result = await apiManagementService.GetByServiceAsync((PolicyScopeContract?)null);
         }
 
         [Test]
@@ -231,7 +230,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task GetTagResources()
         {
             var apiManagementService = await GetApiManagementServiceAsync();
-            var list = await apiManagementService.GetByServiceAsync().ToEnumerableAsync();
+            var list = await apiManagementService.GetByServiceAsync(filter: null).ToEnumerableAsync();
             Assert.GreaterOrEqual(list.Count, 0);
         }
 

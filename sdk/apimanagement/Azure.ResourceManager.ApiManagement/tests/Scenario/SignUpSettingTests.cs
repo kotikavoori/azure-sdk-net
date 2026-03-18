@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -52,15 +52,15 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(defaultSignupSettings);
 
             // disable portal signup
-            defaultSignupSettings.Data.IsSignUpDeveloperPortalEnabled = false;
+            defaultSignupSettings.Data.Enabled = false;
             defaultSignupSettings = (await defaultSignupSettings.CreateOrUpdateAsync(WaitUntil.Completed, defaultSignupSettings.Data)).Value;
 
             Assert.NotNull(defaultSignupSettings);
-            Assert.IsFalse(defaultSignupSettings.Data.IsSignUpDeveloperPortalEnabled);
+            Assert.IsFalse(defaultSignupSettings.Data.Enabled);
 
             defaultSignupSettings = await defaultSignupSettings.GetAsync();
             Assert.NotNull(defaultSignupSettings);
-            Assert.IsFalse(defaultSignupSettings.Data.IsSignUpDeveloperPortalEnabled);
+            Assert.IsFalse(defaultSignupSettings.Data.Enabled);
         }
     }
 }

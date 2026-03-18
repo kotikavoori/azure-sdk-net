@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync(AzureLocation.EastUS);
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(1, listResponse.Count);
 
             // remove the certificate
-            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await getResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await certCollection.ExistsAsync(certificateId));
             Assert.IsFalse(resultFalse);
         }

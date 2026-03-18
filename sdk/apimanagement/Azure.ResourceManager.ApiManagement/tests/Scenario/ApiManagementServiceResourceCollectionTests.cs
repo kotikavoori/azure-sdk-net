@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             var resourceGroup = await CreateResourceGroupAsync();
             VNetCollection = resourceGroup.GetVirtualNetworks();
-            return resourceGroup.GetApiManagementServices();
+            return resourceGroup.GetApiManagementServiceResources();
         }
 
         [Test]

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task ListContentType()
         {
             await CreateApiServiceAsync();
-            var list = await ApiServiceResource.GetContentTypesAsync().ToEnumerableAsync();
+            var list = await ApiServiceResource.GetContentTypeContracts().GetAllAsync().ToEnumerableAsync();
             Assert.GreaterOrEqual(list.Count, 0);
         }
     }

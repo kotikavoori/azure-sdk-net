@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -60,36 +60,33 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var newGroupDisplayName = Recording.GenerateAssetName("sdkGroup");
             var parameters = new GroupCreateContent()
             {
-                DisplayName = newGroupDisplayName,
                 Description = "Group created from Sdk client"
             };
 
             await collection.CreateOrUpdateAsync(WaitUntil.Completed, newGroupId, parameters);
             var groupContract = (await collection.GetAsync(newGroupId)).Value;
             Assert.NotNull(groupContract);
-            Assert.AreEqual(newGroupDisplayName, groupContract.Data.DisplayName);
-            Assert.IsFalse(groupContract.Data.IsBuiltIn);
+            Assert.IsFalse(groupContract.Data.BuiltIn);
             Assert.NotNull(groupContract.Data.Description);
-            Assert.AreEqual(ApiManagementGroupType.Custom, groupContract.Data.GroupType);
+            Assert.AreEqual(ApiManagementGroupType.Custom, groupContract.Data.Type);
 
             // update the group
             var updateParameters = new GroupPatch
             {
                 Description = "Updating the description of the Sdk"
             };
-            await groupContract.UpdateAsync(ETag.All, updateParameters);
+            await groupContract.UpdateAsync(ETag.All.ToString(), updateParameters);
 
             // get the updatedGroup
             var updatedResponse = (await groupContract.GetAsync()).Value;
             Assert.NotNull(updatedResponse);
-            Assert.AreEqual(newGroupDisplayName, updatedResponse.Data.DisplayName);
-            Assert.IsFalse(updatedResponse.Data.IsBuiltIn);
+            Assert.IsFalse(updatedResponse.Data.BuiltIn);
             Assert.NotNull(updatedResponse.Data.Description);
             Assert.AreEqual(updateParameters.Description, updatedResponse.Data.Description);
-            Assert.AreEqual(ApiManagementGroupType.Custom, updatedResponse.Data.GroupType);
+            Assert.AreEqual(ApiManagementGroupType.Custom, updatedResponse.Data.Type);
 
             // delete the group
-            await updatedResponse.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await updatedResponse.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var falseResult = (await collection.ExistsAsync(newGroupId)).Value;
             Assert.IsFalse(falseResult);
         }

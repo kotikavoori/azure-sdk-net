@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         private async Task SetCollectionsAsync()
         {
             ResourceGroup = await CreateResourceGroupAsync();
-            ApiServiceCollection = ResourceGroup.GetApiManagementServices();
+            ApiServiceCollection = ResourceGroup.GetApiManagementServiceResources();
         }
 
         private async Task CreateApiServiceAsync()
@@ -48,15 +48,11 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string clientId = Recording.GenerateAssetName("clientId");
             string clientSecret = Recording.GenerateAssetName("clientSecret");
 
-            var identityProviderCreateParameters = new IdentityProviderCreateContract()
-            {
-                ClientId = clientId,
-                ClientSecret = clientSecret
-            };
+            var identityProviderCreateParameters = new IdentityProviderCreateContract();
 
             var identityProviderContract = (await collection.CreateOrUpdateAsync(WaitUntil.Completed, IdentityProviderType.Facebook, identityProviderCreateParameters)).Value;
             Assert.NotNull(identityProviderContract);
-            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.IdentityProviderCreateContractType);
+            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.Type);
 
             // list
             var listIdentityProviders = await collection.GetAllAsync().ToEnumerableAsync();
@@ -68,17 +64,17 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             {
                 ClientSecret = patchedSecret
             };
-            await identityProviderContract.UpdateAsync(ETag.All, patch);
+            await identityProviderContract.UpdateAsync(ETag.All.ToString(), patch);
 
             // get to check it was patched
             identityProviderContract = await collection.GetAsync(IdentityProviderType.Facebook);
-            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.IdentityProviderCreateContractType);
+            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.Type);
             Assert.IsNull(identityProviderContract.Data.ClientSecret);
 
             var secret = (await identityProviderContract.GetSecretsAsync()).Value;
 
             // delete the identity provider
-            await identityProviderContract.DeleteAsync(WaitUntil.Completed, ETag.All);
+            await identityProviderContract.DeleteAsync(WaitUntil.Completed, ETag.All.ToString());
             var resultFalse = (await collection.ExistsAsync(IdentityProviderType.Facebook)).Value;
             Assert.IsFalse(resultFalse);
         }
