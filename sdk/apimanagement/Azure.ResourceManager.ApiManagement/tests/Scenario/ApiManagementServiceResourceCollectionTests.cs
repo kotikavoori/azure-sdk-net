@@ -13,16 +13,16 @@ using NUnit.Framework;
 
 namespace Azure.ResourceManager.ApiManagement.Tests
 {
-    public class ApiManagementServiceCollectionTests : ApiManagementManagementTestBase
+    public class ApiManagementServiceResourceCollectionTests : ApiManagementManagementTestBase
     {
-        public ApiManagementServiceCollectionTests(bool isAsync)
+        public ApiManagementServiceResourceCollectionTests(bool isAsync)
                     : base(isAsync) //, RecordedTestMode.Record)
         {
         }
 
         private VirtualNetworkCollection VNetCollection { get; set; }
 
-        private async Task<ApiManagementServiceCollection> GetApiManagementServiceCollectionAsync()
+        private async Task<ApiManagementServiceResourceCollection> GetApiManagementServiceResourceCollectionAsync()
         {
             var resourceGroup = await CreateResourceGroupAsync();
             VNetCollection = resourceGroup.GetVirtualNetworks();
@@ -33,11 +33,11 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Ignore("Record success, playback time out.")]
         public async Task CRUD()
         {
-            var collection = await GetApiManagementServiceCollectionAsync();
+            var collection = await GetApiManagementServiceResourceCollectionAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             var apiManagementService = (await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
             Assert.AreEqual(apiManagementService.Data.Name, apiName);
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(apiManagementService.Data.Tags.Count, 0);
 
             // Update
-            var patch = new ApiManagementServicePatch() { Tags = { { "newkey", "newvalue" } } };
+            var patch = new ApiManagementServiceResourcePatch() { Tags = { { "newkey", "newvalue" } } };
             var updated = await apiManagementService.UpdateAsync(WaitUntil.Completed, patch);
             Assert.IsTrue(updated.Value.Data.Tags.ContainsKey("newkey"));
             Assert.AreEqual(updated.Value.Data.Tags["newkey"], "newvalue");
@@ -71,13 +71,13 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Test]
         public async Task Get()
         {
-            ApiManagementServiceCollection collection;
+            ApiManagementServiceResourceCollection collection;
             var apiName = "";
-            collection = await GetApiManagementServiceCollectionAsync();
+            collection = await GetApiManagementServiceResourceCollectionAsync();
             apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data);
             var apiManagementService = (await collection.GetAsync(apiName)).Value;
@@ -87,12 +87,12 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Test]
         public async Task GetAll()
         {
-            ApiManagementServiceCollection collection;
-            collection = await GetApiManagementServiceCollectionAsync();
+            ApiManagementServiceResourceCollection collection;
+            collection = await GetApiManagementServiceResourceCollectionAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data);
             var apiManagementServices = await collection.GetAllAsync().ToEnumerableAsync();
@@ -102,13 +102,13 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Test]
         public async Task Exists()
         {
-            ApiManagementServiceCollection collection;
+            ApiManagementServiceResourceCollection collection;
             var apiName = "";
-            collection = await GetApiManagementServiceCollectionAsync();
+            collection = await GetApiManagementServiceResourceCollectionAsync();
             apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data);
             var apiManagementServiceTrue = await collection.ExistsAsync(apiName);

@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample");
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1));
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
 
@@ -47,14 +47,14 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var collection = ApiServiceResource.GetApiManagementOpenIdConnectProviders();
+            var collection = ApiServiceResource.GetOpenidConnectProviderContracts();
 
             string openIdNoSecret = Recording.GenerateAssetName("openId");
             string openId2 = Recording.GenerateAssetName("openId");
             string openIdProviderName = Recording.GenerateAssetName("openIdName");
             string metadataEndpoint = GetOpenIdMetadataEndpointUrl();
             string clientId = Recording.GenerateAssetName("clientId");
-            var openIdConnectCreateParameters = new ApiManagementOpenIdConnectProviderData()
+            var openIdConnectCreateParameters = new OpenidConnectProviderContractData()
             {
                 DisplayName = openIdProviderName,
                 MetadataEndpoint = metadataEndpoint,
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string metadataEndpoint2 = GetOpenIdMetadataEndpointUrl();
             string clientId2 = Recording.GenerateAssetName("clientId");
             string clientSecret = Recording.GenerateAssetName("clientSecret");
-            var openIdConnectCreateParameters2 = new ApiManagementOpenIdConnectProviderData()
+            var openIdConnectCreateParameters2 = new OpenidConnectProviderContractData()
             {
                 DisplayName = openIdProviderName2,
                 MetadataEndpoint = metadataEndpoint2,
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string updateMetadataEndpoint = GetOpenIdMetadataEndpointUrl();
             string updatedClientId = Recording.GenerateAssetName("updatedClient");
             await getResponse2.UpdateAsync(ETag.All,
-                new ApiManagementOpenIdConnectProviderPatch
+                new OpenidConnectProviderContractPatch
                 {
                     MetadataEndpoint = updateMetadataEndpoint,
                     ClientId = updatedClientId

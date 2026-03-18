@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ResourceGroupResource ResourceGroup { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Standard, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Standard, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getResponse);
             Assert.AreEqual(firstOperation.Data.Name, getResponse.Data.Name);
             Assert.AreEqual(firstOperation.Data.Method, getResponse.Data.Method);
-            Assert.AreEqual(firstOperation.Data.UriTemplate, getResponse.Data.UriTemplate);
+            Assert.AreEqual(firstOperation.Data.UrlTemplate, getResponse.Data.UrlTemplate);
 
             // Add new operation
             string newOperationId = Recording.GenerateAssetName("operationid");
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string patchedName = Recording.GenerateAssetName("patchedName");
             string patchedDescription = Recording.GenerateAssetName("patchedDescription");
             string patchedMethod = "HEAD";
-            var patchOperation = new ApiOperationPatch()
+            var patchOperation = new OperationUpdateContract()
             {
                 DisplayName = patchedName,
                 Description = patchedDescription,

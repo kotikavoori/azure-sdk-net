@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private VirtualNetworkCollection VNetCollection { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
@@ -44,9 +44,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("testapi-");
-            var data = new ApiManagementServiceData(AzureLocation.EastUS, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Developer, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.EastUS, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Developer, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
 
@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await CreateApiAsync();
             var collection = Resources.GetApiDiagnostics();
-            var logColle = ApiServiceResource.GetApiManagementLoggers();
+            var logColle = ApiServiceResource.GetLoggers();
             var logData = new ApiManagementLoggerData()
             {
                 LoggerType = LoggerType.ApplicationInsights,
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                 Credentials = { { "instrumentationKey", "4fc0bf44-3517-4ef3-b615-4a5b09362400" } }
             };
             var logResource = await logColle.CreateOrUpdateAsync(WaitUntil.Completed, "azuremonitor", logData);
-            var data = new DiagnosticContractData()
+            var data = new ApiManagementDiagnosticData()
             {
                 AlwaysLog = AlwaysLog.AllErrors,
                 LoggerId = "/loggers/azuremonitor",

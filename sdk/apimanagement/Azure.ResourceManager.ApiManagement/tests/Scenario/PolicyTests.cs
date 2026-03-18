@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -83,9 +83,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Standard, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Standard, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -94,24 +94,24 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var collection = ApiServiceResource.GetApiManagementPolicies();
+            var collection = ApiServiceResource.GetPolicies();
 
             // test tenant policy
             var globalPolicy = (await collection.GetAsync("policy")).Value;
 
             // set policy
             var policyDoc = XDocument.Parse(globalPolicy.Data.Value);
-            PolicyContractData policyContract = null;
+            ApiManagementPolicyData policyContract = null;
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
-                policyContract = new PolicyContractData()
+                policyContract = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString()
                 };
             }
             else
             {
-                policyContract = new PolicyContractData()
+                policyContract = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString().Replace("\n", "\r\n")
                 };
@@ -149,17 +149,17 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             // set policy
             policyDoc = XDocument.Parse(ApiValid);
-            PolicyContractData data = null;
+            ApiManagementPolicyData data = null;
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
-                data = new PolicyContractData()
+                data = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString()
                 };
             }
             else
             {
-                data = new PolicyContractData()
+                data = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString().Replace("\n", "\r\n")
                 };
@@ -180,10 +180,10 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getApiPolicy.Data.Value);
 
             // get policy in a blob link
-            var getApiPolicyRawXml = (await apiPolicyCollection.GetAsync("policy", PolicyExportFormat.RawXml)).Value;
+            var getApiPolicyRawXml = (await apiPolicyCollection.GetAsync("policy", PolicyExportFormat.Xml)).Value;
 
             Assert.NotNull(getApiPolicyRawXml);
-            Assert.AreEqual(PolicyContentFormat.RawXml, getApiPolicyRawXml.Data.Format);
+            Assert.AreEqual(PolicyContentFormat.Xml, getApiPolicyRawXml.Data.Format);
             Assert.NotNull(getApiPolicyRawXml.Data.Value);
 
             // remove policy
@@ -204,14 +204,14 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             policyDoc = XDocument.Parse(OperationValid);
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
-                data = new PolicyContractData()
+                data = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString()
                 };
             }
             else
             {
-                data = new PolicyContractData()
+                data = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString().Replace("\n", "\r\n")
                 };
@@ -241,7 +241,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             // test product policy
 
             // get 'Unlimited' product
-            var productCollection = ApiServiceResource.GetApiManagementProducts();
+            var productCollection = ApiServiceResource.GetProducts();
             var productList = await productCollection.GetAllAsync().ToEnumerableAsync();
             var product = productList.FirstOrDefault(item => item.Data.Name.Equals("unlimited"));
             var productPolicyCollection = product.GetApiManagementProductPolicies();
@@ -254,14 +254,14 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             policyDoc = XDocument.Parse(ProductValid);
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
-                data = new PolicyContractData()
+                data = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString()
                 };
             }
             else
             {
-                data = new PolicyContractData()
+                data = new ApiManagementPolicyData()
                 {
                     Value = policyDoc.ToString().Replace("\n", "\r\n")
                 };

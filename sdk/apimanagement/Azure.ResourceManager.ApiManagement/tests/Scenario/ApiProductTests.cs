@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ResourceGroupResource ResourceGroup { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.BasicV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.BasicV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var list = await ApiServiceResource.GetApis().GetAllAsync().ToEnumerableAsync();
             Assert.AreEqual(0, list.Count);
 
-            var productCollections = ApiServiceResource.GetApiManagementProducts();
+            var productCollections = ApiServiceResource.GetProducts();
             var listResponse = await productCollections.GetAllAsync().ToEnumerableAsync();
             Assert.NotNull(listResponse);
             Assert.AreEqual(0, listResponse.Count());

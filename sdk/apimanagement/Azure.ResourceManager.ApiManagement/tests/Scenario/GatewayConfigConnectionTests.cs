@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiGatewayResource GatewayResource { get; set; }
 
-        private ApiGatewayCollection GatewayResources { get; set; }
+        private ApiManagementGatewayResourceCollection GatewayResources { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -50,9 +50,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -67,11 +67,11 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             string configName = Recording.GenerateAssetName("cfg");
 
-            var collection = await GetApiManagementServiceCollectionAsync();
+            var collection = await GetApiManagementServiceResourceCollectionAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             var apiManagementService = (await collection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
             Assert.AreEqual(apiManagementService.Data.Name, apiName);
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             // patch logger
             string patchedDescription = Recording.GenerateAssetName("patchedDescription");
-            await loggerContract.UpdateAsync(ETag.All, new ApiManagementLoggerPatch() { Description = patchedDescription });
+            await loggerContract.UpdateAsync(ETag.All, new LoggerUpdateContract() { Description = patchedDescription });
 
             // get to check it was patched
             loggerContract = await logCollection.GetAsync(newloggerId);

@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ResourceGroupResource ResourceGroup { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample");
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1));
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
 
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
                 TokenEndpoint = "https://contoso.com/token",
                 ClientRegistrationEndpoint = "https://contoso.com/clients/reg",
                 GrantTypes = { GrantType.AuthorizationCode, GrantType.Implicit, GrantType.ResourceOwnerPassword },
-                AuthorizationMethods = { AuthorizationMethod.Post, AuthorizationMethod.Get },
+                AuthorizationMethods = { Method.POST, Method.GET },
                 BearerTokenSendingMethods = { BearerTokenSendingMethod.AuthorizationHeader, BearerTokenSendingMethod.Query },
                 ClientId = Recording.GenerateAssetName("clientid"),
                 Description = Recording.GenerateAssetName("authdescription"),
@@ -91,9 +91,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.IsTrue(getResponse.Data.GrantTypes.All(gt => authorizationServerContract.GrantTypes.Contains(gt)));
             Assert.AreEqual(authorizationServerContract.AuthorizationMethods.Count, getResponse.Data.AuthorizationMethods.Count);
             Assert.IsTrue(getResponse.Data.AuthorizationMethods.All(gt => authorizationServerContract.AuthorizationMethods.Contains(gt)));
-            Assert.AreEqual(authorizationServerContract.ClientAuthenticationMethods.Count, getResponse.Data.ClientAuthenticationMethods.Count);
-            Assert.IsTrue(getResponse.Data.ClientAuthenticationMethods.All(gt => authorizationServerContract.ClientAuthenticationMethods.Contains(gt)));
-            Assert.AreEqual(authorizationServerContract.DoesSupportState, getResponse.Data.DoesSupportState);
+            Assert.AreEqual(authorizationServerContract.ClientAuthenticationMethod.Count, getResponse.Data.ClientAuthenticationMethod.Count);
+            Assert.IsTrue(getResponse.Data.ClientAuthenticationMethod.All(gt => authorizationServerContract.ClientAuthenticationMethod.Contains(gt)));
+            Assert.AreEqual(authorizationServerContract.SupportState, getResponse.Data.SupportState);
             Assert.AreEqual(authorizationServerContract.TokenBodyParameters.Count, getResponse.Data.TokenBodyParameters.Count);
             Assert.IsTrue(getResponse.Data.TokenBodyParameters.All(p => authorizationServerContract.TokenBodyParameters.Any(p1 => p1.Name.Equals(p.Name, StringComparison.OrdinalIgnoreCase) && p1.Value.Equals(p.Value, StringComparison.OrdinalIgnoreCase))));
 
@@ -130,9 +130,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.IsTrue(getResponse.Data.GrantTypes.All(gt => updateParameters.GrantTypes.Contains(gt)));
             Assert.AreEqual(authorizationServerContract.AuthorizationMethods.Count, getResponse.Data.AuthorizationMethods.Count);
             Assert.IsTrue(getResponse.Data.AuthorizationMethods.All(gt => authorizationServerContract.AuthorizationMethods.Contains(gt)));
-            Assert.AreEqual(authorizationServerContract.ClientAuthenticationMethods.Count, getResponse.Data.ClientAuthenticationMethods.Count);
-            Assert.IsTrue(getResponse.Data.ClientAuthenticationMethods.All(gt => authorizationServerContract.ClientAuthenticationMethods.Contains(gt)));
-            Assert.AreEqual(authorizationServerContract.DoesSupportState, getResponse.Data.DoesSupportState);
+            Assert.AreEqual(authorizationServerContract.ClientAuthenticationMethod.Count, getResponse.Data.ClientAuthenticationMethod.Count);
+            Assert.IsTrue(getResponse.Data.ClientAuthenticationMethod.All(gt => authorizationServerContract.ClientAuthenticationMethod.Contains(gt)));
+            Assert.AreEqual(authorizationServerContract.SupportState, getResponse.Data.SupportState);
             Assert.AreEqual(authorizationServerContract.TokenBodyParameters.Count, getResponse.Data.TokenBodyParameters.Count);
             Assert.IsTrue(getResponse.Data.TokenBodyParameters.All(p => authorizationServerContract.TokenBodyParameters.Any(p1 => p1.Name.Equals(p.Name, StringComparison.OrdinalIgnoreCase) && p1.Value.Equals(p.Value, StringComparison.OrdinalIgnoreCase))));
 

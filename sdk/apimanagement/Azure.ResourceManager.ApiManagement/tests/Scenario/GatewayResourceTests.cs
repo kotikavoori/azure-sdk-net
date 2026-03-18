@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private VirtualNetworkCollection VNetCollection { get; set; }
 
-        private async Task<ApiGatewayCollection> GetGatewayResourceCollectionsAsync()
+        private async Task<ApiManagementGatewayResourceCollection> GetGatewayResourceCollectionsAsync()
         {
             var resourceGroup = await CreateResourceGroupAsync();
             VNetCollection = resourceGroup.GetVirtualNetworks();
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Ignore("Sku limite")]
         public async Task Get()
         {
-            ApiGatewayCollection collection;
+            ApiManagementGatewayResourceCollection collection;
             var apiName = "";
             if (Mode != RecordedTestMode.Playback)
             {
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Ignore("Sku limite")]
         public async Task GetAll()
         {
-            ApiGatewayCollection collection;
+            ApiManagementGatewayResourceCollection collection;
             if (Mode != RecordedTestMode.Playback)
             {
                 collection = await GetGatewayResourceCollectionsAsync();
@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         [Ignore("Sku limite")]
         public async Task Exists()
         {
-            ApiGatewayCollection collection;
+            ApiManagementGatewayResourceCollection collection;
             var apiName = "";
             if (Mode != RecordedTestMode.Playback)
             {

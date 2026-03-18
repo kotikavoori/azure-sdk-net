@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("testapi-");
-            var data = new ApiManagementServiceData(AzureLocation.EastUS, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Developer, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.EastUS, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Developer, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -57,20 +57,20 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var delegationCollection = ApiServiceResource.GetApiManagementPortalDelegationSetting();
+            var delegationCollection = ApiServiceResource.GetPortalDelegationSettings();
 
             //var intialPortalDelegationSettings = await delegationCollection.GetAsync();
 
             string delegationServer = Recording.GenerateAssetName("delegationServer");
             string urlParameter = new UriBuilder("https", delegationServer, 443).Uri.ToString();
 
-            var portalDelegationSettingsParams = new ApiManagementPortalDelegationSettingData()
+            var portalDelegationSettingsParams = new PortalDelegationSettingsData()
             {
-                Subscriptions = new SubscriptionDelegationSettingProperties()
+                Subscriptions = new PortalDelegationSettingsProperties()
                 {
                     IsSubscriptionDelegationEnabled = true,
                 },
-                UserRegistration = new RegistrationDelegationSettingProperties()
+                UserRegistration = new PortalDelegationSettingsProperties()
                 {
                     IsUserRegistrationDelegationEnabled = true,
                 },
@@ -82,21 +82,21 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(urlParameter, portalDelegationSettings.Data.Uri.ToString());
             //validation key is generated brand new on playback mode and hence validation fails
             Assert.AreEqual(portalDelegationSettingsParams.ValidationKey, portalDelegationSettings.Data.ValidationKey);
-            Assert.IsTrue(portalDelegationSettings.Data.UserRegistration.IsUserRegistrationDelegationEnabled);
-            Assert.IsTrue(portalDelegationSettings.Data.Subscriptions.IsSubscriptionDelegationEnabled);
+            Assert.IsTrue(portalDelegationSettings.Data.UserRegistration.UserRegistrationEnabled);
+            Assert.IsTrue(portalDelegationSettings.Data.Subscriptions.SubscriptionsEnabled);
 
             // update the delegation settings
             var data = portalDelegationSettings.Data;
-            data.Subscriptions.IsSubscriptionDelegationEnabled = false;
-            data.UserRegistration.IsUserRegistrationDelegationEnabled = false;
+            data.Subscriptions.SubscriptionsEnabled = false;
+            data.UserRegistration.UserRegistrationEnabled = false;
 
             await portalDelegationSettings.UpdateAsync(ETag.All, data);
             portalDelegationSettings = await portalDelegationSettings.GetAsync();
             Assert.NotNull(portalDelegationSettings);
             //Assert.IsNull(portalDelegationSettings.Data.Uri.ToString());
             Assert.IsNull(portalDelegationSettings.Data.ValidationKey);
-            Assert.IsFalse(portalDelegationSettings.Data.UserRegistration.IsUserRegistrationDelegationEnabled);
-            Assert.IsFalse(portalDelegationSettings.Data.Subscriptions.IsSubscriptionDelegationEnabled);
+            Assert.IsFalse(portalDelegationSettings.Data.UserRegistration.UserRegistrationEnabled);
+            Assert.IsFalse(portalDelegationSettings.Data.Subscriptions.SubscriptionsEnabled);
         }
     }
 }

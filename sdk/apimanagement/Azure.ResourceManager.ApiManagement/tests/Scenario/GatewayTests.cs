@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Developer, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Developer, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var collection = ApiServiceResource.GetApiManagementGateways();
+            var collection = ApiServiceResource.GetApiGateways();
 
             // list gateways: there should be none
             var gatewayListResponse = await collection.GetAllAsync().ToEnumerableAsync();
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string certificateId = Recording.GenerateAssetName("certificateId");
             string hostnameConfigId = Recording.GenerateAssetName("hostnameConfigId");
 
-            var gatewayContract = new ApiManagementGatewayData()
+            var gatewayContract = new ApiGatewayData()
             {
                 LocationData = new ResourceLocationDataContract("Microsoft")
                 {
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             var associationContract = new AssociationContract()
             {
-                ProvisioningState = AssociationEntityProvisioningState.Created
+                ProvisioningState = AssociationContractPropertiesProvisioningState.Created
             };
 
             // assign gateway to api

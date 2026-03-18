@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -35,9 +35,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Standard, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Standard, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var collection = ApiServiceResource.GetApiManagementProducts();
+            var collection = ApiServiceResource.GetProducts();
 
             var listResponse = await collection.GetAllAsync().ToEnumerableAsync();
 
@@ -81,10 +81,10 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             Assert.NotNull(createResponse);
             Assert.AreEqual(productName, createResponse.Data.DisplayName);
-            Assert.AreEqual(productApprovalRequired, createResponse.Data.IsApprovalRequired);
+            Assert.AreEqual(productApprovalRequired, createResponse.Data.ApprovalRequired);
             Assert.AreEqual(productDescription, createResponse.Data.Description);
             Assert.AreEqual(productState, createResponse.Data.State);
-            Assert.AreEqual(productSubscriptionRequired, createResponse.Data.IsSubscriptionRequired);
+            Assert.AreEqual(productSubscriptionRequired, createResponse.Data.SubscriptionRequired);
             Assert.AreEqual(productSubscriptionsLimit, createResponse.Data.SubscriptionsLimit);
             Assert.AreEqual(productTerms, createResponse.Data.Terms);
 
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string patchedName = Recording.GenerateAssetName("productName");
             string patchedDescription = Recording.GenerateAssetName("productDescription");
             string patchedTerms = Recording.GenerateAssetName("productTerms");
-            var updateParameters = new ApiManagementProductPatch
+            var updateParameters = new ProductPatch
             {
                 DisplayName = patchedName,
                 Description = patchedDescription,
@@ -106,10 +106,10 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.NotNull(getUpdatedResponse);
 
             Assert.AreEqual(patchedName, getUpdatedResponse.Data.DisplayName);
-            Assert.AreEqual(productApprovalRequired, getUpdatedResponse.Data.IsApprovalRequired);
+            Assert.AreEqual(productApprovalRequired, getUpdatedResponse.Data.ApprovalRequired);
             Assert.AreEqual(patchedDescription, getUpdatedResponse.Data.Description);
             Assert.AreEqual(productState, getUpdatedResponse.Data.State);
-            Assert.AreEqual(productSubscriptionRequired, getUpdatedResponse.Data.IsSubscriptionRequired);
+            Assert.AreEqual(productSubscriptionRequired, getUpdatedResponse.Data.SubscriptionRequired);
             Assert.AreEqual(productSubscriptionsLimit, getUpdatedResponse.Data.SubscriptionsLimit);
             Assert.AreEqual(patchedTerms, getUpdatedResponse.Data.Terms);
 
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(3, listGroupsResponse.Count);
 
             // get group
-            var getGroupResponse = (await ApiServiceResource.GetApiManagementGroups().GetAsync(listGroupsResponse.FirstOrDefault().Name)).Value;
+            var getGroupResponse = (await ApiServiceResource.GetGroups().GetAsync(listGroupsResponse.FirstOrDefault().Name)).Value;
 
             Assert.NotNull(getGroupResponse);
 

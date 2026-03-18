@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Standard, 1), "Sample@Sample.com", "sample");
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Standard, 1));
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
 
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string clientId = Recording.GenerateAssetName("clientId");
             string clientSecret = Recording.GenerateAssetName("clientSecret");
 
-            var identityProviderCreateParameters = new ApiManagementIdentityProviderCreateOrUpdateContent()
+            var identityProviderCreateParameters = new IdentityProviderCreateContract()
             {
                 ClientId = clientId,
                 ClientSecret = clientSecret
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             var identityProviderContract = (await collection.CreateOrUpdateAsync(WaitUntil.Completed, IdentityProviderType.Facebook, identityProviderCreateParameters)).Value;
             Assert.NotNull(identityProviderContract);
-            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.IdentityProviderType);
+            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.IdentityProviderCreateContractType);
 
             // list
             var listIdentityProviders = await collection.GetAllAsync().ToEnumerableAsync();
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             // get to check it was patched
             identityProviderContract = await collection.GetAsync(IdentityProviderType.Facebook);
-            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.IdentityProviderType);
+            Assert.AreEqual(IdentityProviderType.Facebook, identityProviderContract.Data.IdentityProviderCreateContractType);
             Assert.IsNull(identityProviderContract.Data.ClientSecret);
 
             var secret = (await identityProviderContract.GetSecretsAsync()).Value;

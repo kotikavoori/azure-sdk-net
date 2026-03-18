@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -36,9 +36,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.Standard, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.Standard, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var collection = ApiServiceResource.GetApiManagementSubscriptions();
+            var collection = ApiServiceResource.GetSubscriptions();
 
             // list subscriptions: there should be two by default
             var listResponse = await collection.GetAllAsync().ToEnumerableAsync();
@@ -75,9 +75,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.AreEqual(firstSubscription.Data.ExpireOn, getResponse.Data.ExpireOn);
 
             // update product to accept unlimited number or subscriptions
-            var product = (await ApiServiceResource.GetApiManagementProducts().GetAsync("starter")).Value;
+            var product = (await ApiServiceResource.GetProducts().GetAsync("starter")).Value;
             await product.UpdateAsync(ETag.All,
-                new ApiManagementProductPatch
+                new ProductPatch
                 {
                     SubscriptionsLimit = int.MaxValue
                 });
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             string newSubscriptionSk = Recording.GenerateAssetName("newSubscription3");
             var newSubscriptionState = SubscriptionState.Active;
 
-            var newSubscriptionCreate = new ApiManagementSubscriptionCreateOrUpdateContent
+            var newSubscriptionCreate = new SubscriptionCreateContent
             {
                 DisplayName = newSubscriptionName,
                 Scope = firstSubscription.Data.Scope,
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
             await subscriptionContract.UpdateAsync(
                 ETag.All,
-                new ApiManagementSubscriptionPatch
+                new SubscriptionPatch
                 {
                     DisplayName = patchedName,
                     PrimaryKey = patchedPk,
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             var globalSubscriptionCreateResponse = (await collection.CreateOrUpdateAsync(
                 WaitUntil.Completed,
                 globalSubscriptionId,
-                new ApiManagementSubscriptionCreateOrUpdateContent
+                new SubscriptionCreateContent
                 {
                     Scope = "/apis",
                     DisplayName = globalSubscriptionDisplayName

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
 
         private ApiManagementServiceResource ApiServiceResource { get; set; }
 
-        private ApiManagementServiceCollection ApiServiceCollection { get; set; }
+        private ApiManagementServiceResourceCollection ApiServiceCollection { get; set; }
 
         private async Task SetCollectionsAsync()
         {
@@ -39,9 +39,9 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         {
             await SetCollectionsAsync();
             var apiName = Recording.GenerateAssetName("sdktestapimv2-");
-            var data = new ApiManagementServiceData(AzureLocation.WestUS2, new ApiManagementServiceSkuProperties(ApiManagementServiceSkuType.StandardV2, 1), "Sample@Sample.com", "sample")
+            var data = new ApiManagementServiceResourceData(AzureLocation.WestUS2, "Sample@Sample.com", "sample", new ApiManagementServiceSkuProperties(SkuType.StandardV2, 1))
             {
-                Identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned)
+                Identity = new ApiManagementServiceIdentity(ApimIdentityType.SystemAssigned)
             };
             ApiServiceResource = (await ApiServiceCollection.CreateOrUpdateAsync(WaitUntil.Completed, apiName, data)).Value;
         }
@@ -50,11 +50,11 @@ namespace Azure.ResourceManager.ApiManagement.Tests
         public async Task CRUD()
         {
             await CreateApiServiceAsync();
-            var groupCollection = ApiServiceResource.GetApiManagementGroups();
+            var groupCollection = ApiServiceResource.GetGroups();
 
             var newGroupId = Recording.GenerateAssetName("sdkGroupId");
             var newGroupDisplayName = Recording.GenerateAssetName("sdkGroup");
-            var parameters = new ApiManagementGroupCreateOrUpdateContent()
+            var parameters = new GroupCreateContent()
             {
                 DisplayName = newGroupDisplayName,
                 Description = "Group created from Sdk client"
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.ApiManagement.Tests
             Assert.IsEmpty(listResponse);
 
             // create a new user and add to the group
-            var createParameters = new ApiManagementUserCreateOrUpdateContent()
+            var createParameters = new UserCreateContent()
             {
                 FirstName = Recording.GenerateAssetName("sdkFirst"),
                 LastName = Recording.GenerateAssetName("sdkLast"),
