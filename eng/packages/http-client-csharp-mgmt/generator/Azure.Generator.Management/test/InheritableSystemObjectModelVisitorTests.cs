@@ -1,17 +1,123 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Generator.Management;
+using Azure.Generator.Management.Primitives;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
+using Azure.Generator.Management.Visitors;
+using Azure.ResourceManager.Models;
+using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.Input;
+using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 
 namespace Azure.Generator.Mgmt.Tests
 {
-    internal class InheritableSystemObjectModelVisitorTests
+    public class InheritableSystemObjectModelVisitorTests
     {
+        [TestCase(typeof(ResourceData))]
+        [TestCase(typeof(TrackedResourceData))]
+        public void TryGetInheritableSystemTypeByName_MatchesKnownFrameworkType(System.Type expectedType)
+        {
+            var csharpType = new CSharpType(expectedType);
+            Assert.IsTrue(KnownManagementTypes.TryGetInheritableSystemTypeByName(csharpType, out var clrType));
+            Assert.AreEqual(expectedType, clrType);
+        }
+
+        [Test]
+        public void TryGetInheritableSystemTypeByName_DoesNotMatchUnknownType()
+        {
+            // Use a framework type that is NOT a known inheritable system type
+            var csharpType = new CSharpType(typeof(string));
+            Assert.IsFalse(KnownManagementTypes.TryGetInheritableSystemTypeByName(csharpType, out _));
+        }
+
+        [Test]
+        public void EnsureFrameworkTypeRegistered_RegistersBothTypes()
+        {
+            // Set up the mock plugin to get access to CSharpTypeMap
+            var proxyResourceModel = InputFactory.Model(
+                "ProxyResource",
+                properties: [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("systemData", InputPrimitiveType.String, isReadOnly: true),
+                ],
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            // Set crossLanguageDefinitionId via reflection since it's not exposed in the factory
+            var crossLangProp = typeof(InputModelType).GetProperty(nameof(InputModelType.CrossLanguageDefinitionId));
+            crossLangProp!.GetSetMethod(true)!.Invoke(proxyResourceModel, ["Azure.ResourceManager.CommonTypes.ProxyResource"]);
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [proxyResourceModel]);
+
+            // Force creation of the model which triggers the visitor
+            var modelProvider = plugin.Object.TypeFactory.CreateModel(proxyResourceModel);
+            Assert.IsNotNull(modelProvider);
+            Assert.IsInstanceOf<SystemObjectModelProvider>(modelProvider);
+
+            // The CSharpTypeMap should now have both framework and non-framework entries
+            var typeMap = plugin.Object.TypeFactory.CSharpTypeMap;
+
+            // Check that a framework CSharpType for ResourceData can be found
+            var frameworkResourceData = new CSharpType(typeof(ResourceData));
+            Assert.IsTrue(typeMap.ContainsKey(frameworkResourceData),
+                "CSharpTypeMap should contain a framework CSharpType entry for ResourceData after EnsureFrameworkTypeRegistered");
+        }
+
+        [Test]
+        public void ModelWithInheritableSystemBase_PropertiesAreFiltered()
+        {
+            // Create ProxyResource (maps to ResourceData)
+            var proxyResourceModel = InputFactory.Model(
+                "ProxyResource",
+                properties: [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("systemData", InputPrimitiveType.String, isReadOnly: true),
+                ],
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            var crossLangProp = typeof(InputModelType).GetProperty(nameof(InputModelType.CrossLanguageDefinitionId));
+            crossLangProp!.GetSetMethod(true)!.Invoke(proxyResourceModel, ["Azure.ResourceManager.CommonTypes.ProxyResource"]);
+
+            // Create child model that extends ProxyResource
+            var childModel = InputFactory.Model(
+                "ChildModel",
+                properties: [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("systemData", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("customProp", InputPrimitiveType.String),
+                ],
+                baseModel: proxyResourceModel,
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [proxyResourceModel, childModel]);
+
+            var childProvider = plugin.Object.TypeFactory.CreateModel(childModel);
+            Assert.IsNotNull(childProvider);
+
+            // The base type properties (id, name, type, systemData) should be filtered out
+            // Only customProp should remain
+            var propertyNames = childProvider!.Properties.Select(p => p.Name).ToList();
+            Assert.IsFalse(propertyNames.Contains("Id"), "Id should be filtered (from base ResourceData)");
+            Assert.IsFalse(propertyNames.Contains("Name"), "Name should be filtered (from base ResourceData)");
+            Assert.IsFalse(propertyNames.Contains("ResourceType"), "ResourceType should be filtered (from base ResourceData)");
+            Assert.IsFalse(propertyNames.Contains("SystemData"), "SystemData should be filtered (from base ResourceData)");
+            Assert.IsTrue(propertyNames.Contains("CustomProp"), "CustomProp should remain as model-specific property");
+        }
+
         /// <summary>
         /// Verifies that creating a discriminated model extending ARM Resource does not cause
         /// a stack overflow. Before the fix, UpdateSerialization accessed Methods during
@@ -111,6 +217,104 @@ namespace Azure.Generator.Mgmt.Tests
             // Also verify derived models can be created without issues
             var legacyType = plugin.Object.TypeFactory.CreateModel(legacyModel);
             Assert.IsNotNull(legacyType);
+        }
+
+        /// <summary>
+        /// Verifies that when custom code overrides a model's base type to an inheritable
+        /// system type (e.g., TrackedResourceData) that is NOT present as an
+        /// InheritableSystemObjectModelProvider, the visitor uses CLR reflection to enumerate
+        /// base properties and filters them from the model.
+        /// </summary>
+        [Test]
+        public void CustomCodeBaseTypeOverride_UsesClrReflectionFallback()
+        {
+            // Create a TrackedResource input model with all the base properties
+            var trackedResourceInputModel = InputFactory.Model(
+                "TrackedResource",
+                properties: [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("systemData", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("location", InputPrimitiveType.String),
+                    InputFactory.Property("tags", InputPrimitiveType.String),
+                ],
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            // Create a simple model with properties that overlap TrackedResourceData's properties
+            var inputModel = InputFactory.Model(
+                "MyTrackedModel",
+                properties: [
+                    InputFactory.Property("id", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("type", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("systemData", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("location", InputPrimitiveType.String),
+                    InputFactory.Property("tags", InputPrimitiveType.String),
+                    InputFactory.Property("customProp", InputPrimitiveType.String),
+                ],
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            // Load mock plugin (needed for ManagementClientGenerator.Instance)
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [inputModel, trackedResourceInputModel]);
+
+            // Register a SystemObjectModelProvider for TrackedResourceData in CSharpTypeMap
+            var trackedResourceType = new CSharpType(typeof(TrackedResourceData));
+            var systemBase = new SystemObjectModelProvider(trackedResourceType, trackedResourceInputModel);
+            var typeMap = ManagementClientGenerator.Instance.TypeFactory.CSharpTypeMap;
+            typeMap[trackedResourceType] = systemBase;
+
+            // Create model directly (not via TypeFactory to avoid the automatic visitor pass)
+            var model = new ModelProvider(inputModel);
+
+            // Set custom code view with BaseType = TrackedResourceData
+            SetCustomCodeView(model, new TrackedResourceDataCustomCodeView());
+
+            // Create a testable visitor and invoke PreVisitModel
+            var visitor = new TestableInheritableSystemObjectModelVisitor();
+            var result = visitor.InvokePreVisitModel(inputModel, model);
+
+            Assert.IsNotNull(result);
+
+            // Properties from TrackedResourceData (Id, Name, ResourceType, SystemData, Tags, Location)
+            // should be filtered out by the base generator's native property dedup.
+            // Only CustomProp should remain.
+            var propertyNames = result!.Properties.Select(p => p.Name).ToList();
+            Assert.IsFalse(propertyNames.Contains("Id"), "Id should be filtered (from TrackedResourceData base)");
+            Assert.IsFalse(propertyNames.Contains("Name"), "Name should be filtered (from TrackedResourceData base)");
+            Assert.IsFalse(propertyNames.Contains("ResourceType"), "ResourceType should be filtered (from TrackedResourceData base)");
+            Assert.IsFalse(propertyNames.Contains("SystemData"), "SystemData should be filtered (from TrackedResourceData base)");
+            Assert.IsFalse(propertyNames.Contains("Tags"), "Tags should be filtered (from TrackedResourceData base)");
+            Assert.IsFalse(propertyNames.Contains("Location"), "Location should be filtered (from TrackedResourceData base)");
+            Assert.IsTrue(propertyNames.Contains("CustomProp"), "CustomProp should remain as model-specific property");
+        }
+
+        private static void SetCustomCodeView(TypeProvider typeProvider, TypeProvider customCodeTypeProvider)
+        {
+            typeProvider.GetType().BaseType!.GetField(
+                    "_customCodeView",
+                    BindingFlags.NonPublic | BindingFlags.Instance)?
+                .SetValue(typeProvider, new Lazy<TypeProvider>(() => customCodeTypeProvider));
+        }
+
+        /// <summary>
+        /// A custom code view that declares TrackedResourceData as the base type,
+        /// simulating custom code like: public partial class MyTrackedModel : TrackedResourceData { }
+        /// </summary>
+        private class TrackedResourceDataCustomCodeView : TypeProvider
+        {
+            protected override CSharpType BuildBaseType() => new CSharpType(typeof(TrackedResourceData));
+            protected override string BuildName() => "MyTrackedModel";
+            protected override string BuildRelativeFilePath() => "MyTrackedModel.cs";
+        }
+
+        private class TestableInheritableSystemObjectModelVisitor : InheritableSystemObjectModelVisitor
+        {
+            public ModelProvider? InvokePreVisitModel(InputModelType inputType, ModelProvider? type)
+            {
+                return base.PreVisitModel(inputType, type);
+            }
         }
     }
 }
