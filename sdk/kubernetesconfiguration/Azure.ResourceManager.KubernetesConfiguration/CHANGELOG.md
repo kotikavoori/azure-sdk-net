@@ -4,14 +4,20 @@
 
 ### Features Added
 
-- Enable the new model serialization by using the System.ClientModel, refer this [document](https://aka.ms/azsdk/net/mrw) for more details.
-- Exposed `JsonModelWriteCore` for model serialization procedure.
+- Migrated from Swagger/AutoRest to TypeSpec-based generation using the Azure Management Plane Generator.
+- Updated the Extensions API version from `2022-11-01` to `2025-03-01`.
 
 ### Breaking Changes
+
+- FluxConfiguration and SourceControlConfiguration resource types have been marked as `[Obsolete]` and throw `NotSupportedException`. The service specification has been restructured into separate TypeSpec projects. These resource types will be available in separate packages in the future.
+- Excluded `OperationStatusResult` model and `OperationStatusGet` API from .NET SDK since they are built into the core library. Used `@@scope` decorator in TypeSpec to exclude these APIs.
 
 ### Bugs Fixed
 
 ### Other Changes
+
+- Upgraded dependent `Azure.Core` to 1.44.1.
+- Upgraded dependent `Azure.ResourceManager` to 1.13.0.
 
 ## 1.2.0 (2023-11-29)
 
