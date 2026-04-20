@@ -139,7 +139,7 @@ namespace Azure.Generator.Management.Providers.OperationMethodProviders
                 _restClientInfo.RestClient,
             };
 
-            arguments.AddRange(_parameterMappings.PopulateArguments(This.As<ArmResource>().Id(), requestMethod.Signature.Parameters, contextVariable, _signature.Parameters));
+            arguments.AddRange(_parameterMappings.PopulateArguments(This.As<ArmResource>().Id(), requestMethod.Signature.Parameters, contextVariable, _signature.Parameters, statements));
             arguments.Add(Literal(diagnosticScope));
 
             // Handle ResourceData type conversion if needed
