@@ -1617,7 +1617,7 @@ namespace Azure.Messaging.ServiceBus.Amqp
 
             if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.OK)
             {
-                var sessionsObj = amqpResponseMessage.Map[ManagementConstants.Properties.SessionsIds];
+                var sessionsObj = amqpResponseMessage.Map[ManagementConstants.Properties.SessionIds];
                 if (sessionsObj is string[] sessionArray)
                 {
                     return sessionArray;
