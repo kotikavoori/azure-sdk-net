@@ -20,7 +20,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                 await using var client = new ServiceBusClient(
                     TestEnvironment.FullyQualifiedNamespace, TestEnvironment.Credential);
 
-                var sender = client.CreateSender(scope.QueueName);
+                await using var sender = client.CreateSender(scope.QueueName);
                 var sessionIds = new[] { "list-test-1", "list-test-2", "list-test-3" };
 
                 // Send a message to each session
@@ -70,7 +70,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                 await using var client = new ServiceBusClient(
                     TestEnvironment.FullyQualifiedNamespace, TestEnvironment.Credential);
 
-                var sender = client.CreateSender(scope.TopicName);
+                await using var sender = client.CreateSender(scope.TopicName);
                 var sessionIds = new[] { "sub-session-1", "sub-session-2" };
 
                 foreach (var sessionId in sessionIds)
@@ -103,7 +103,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
 
                 var beforeSend = DateTimeOffset.UtcNow;
 
-                var sender = client.CreateSender(scope.QueueName);
+                await using var sender = client.CreateSender(scope.QueueName);
                 await sender.SendMessageAsync(new ServiceBusMessage("time-filtered msg")
                 {
                     SessionId = "time-filter-session"
