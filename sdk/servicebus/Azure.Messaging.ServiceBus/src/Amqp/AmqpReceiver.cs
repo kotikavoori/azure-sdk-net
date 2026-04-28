@@ -1587,5 +1587,63 @@ namespace Azure.Messaging.ServiceBus.Amqp
                 throw LinkException;
             }
         }
+
+        /// <summary>
+        /// Lists the IDs of sessions that have active messages or whose state was updated since the given time.
+        /// </summary>
+        public override async Task<IReadOnlyList<string>> GetMessageSessionsAsync(
+            DateTime lastUpdatedTime, int skip, int top, CancellationToken cancellationToken = default)
+        {
+            return await _retryPolicy.RunOperation(
+                static async (args, timeout, _) =>
+                    await args.receiver.GetMessageSessionsInternal(timeout, args.lastUpdatedTime, args.skip, args.top).ConfigureAwait(false),
+                (receiver: this, lastUpdatedTime, skip, top),
+                _connectionScope,
+                cancellationToken).ConfigureAwait(false);
+        }
+
+        internal async Task<IReadOnlyList<string>> GetMessageSessionsInternal(
+            TimeSpan timeout, DateTime lastUpdatedTime, int skip, int top)
+        {
+            var amqpRequestMessage = AmqpRequestMessage.CreateRequest(
+                ManagementConstants.Operations.GetMessageSessionsOperation, timeout, null);
+
+            // No associated link name -- this is an entity-level operation
+            amqpRequestMessage.Map[ManagementConstants.Properties.LastUpdatedTime] = lastUpdatedTime;
+            amqpRequestMessage.Map[ManagementConstants.Properties.Skip] = skip;
+            amqpRequestMessage.Map[ManagementConstants.Properties.Top] = top;
+
+            var amqpResponseMessage = await ExecuteRequest(timeout, amqpRequestMessage).ConfigureAwait(false);
+
+            if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.OK)
+            {
+                var sessionsObj = amqpResponseMessage.Map[ManagementConstants.Properties.SessionsIds];
+                if (sessionsObj is string[] sessionArray)
+                {
+                    return sessionArray;
+                }
+                if (sessionsObj is object[] objectArray)
+                {
+                    var result = new string[objectArray.Length];
+                    for (int i = 0; i < objectArray.Length; i++)
+                    {
+                        result[i] = objectArray[i]?.ToString() ?? string.Empty;
+                    }
+                    return result;
+                }
+                return Array.Empty<string>();
+            }
+            else if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.NoContent)
+            {
+                return Array.Empty<string>();
+            }
+            else if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.NotFound)
+            {
+                // 404 + SessionNotFound means no sessions exist for this entity.
+                return Array.Empty<string>();
+            }
+
+            throw amqpResponseMessage.ToMessagingContractException();
+        }
     }
 }

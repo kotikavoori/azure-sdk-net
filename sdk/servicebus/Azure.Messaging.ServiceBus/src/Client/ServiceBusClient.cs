@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
@@ -537,6 +538,125 @@ namespace Azure.Messaging.ServiceBus
                 options: options,
                 sessionId: sessionId,
                 cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Lists the IDs of sessions with active messages in a session-enabled queue.
+        /// </summary>
+        ///
+        /// <param name="queueName">The name of the session-enabled queue.</param>
+        /// <param name="cancellationToken">An optional <see cref="CancellationToken"/> instance to signal the request to cancel the operation.</param>
+        ///
+        /// <returns>A list of session ID strings.</returns>
+        public virtual async Task<IReadOnlyList<string>> GetMessageSessionsAsync(
+            string queueName,
+            CancellationToken cancellationToken = default)
+        {
+            ValidateEntityName(queueName);
+            return await GetMessageSessionsCoreAsync(queueName, DateTime.MaxValue, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Lists the IDs of sessions whose state was updated after the specified time in a session-enabled queue.
+        /// </summary>
+        ///
+        /// <param name="queueName">The name of the session-enabled queue.</param>
+        /// <param name="updatedAfter">Only sessions whose session state was updated after this time are returned.</param>
+        /// <param name="cancellationToken">An optional <see cref="CancellationToken"/> instance to signal the request to cancel the operation.</param>
+        ///
+        /// <returns>A list of session ID strings.</returns>
+        public virtual async Task<IReadOnlyList<string>> GetMessageSessionsAsync(
+            string queueName,
+            DateTimeOffset updatedAfter,
+            CancellationToken cancellationToken = default)
+        {
+            ValidateEntityName(queueName);
+            return await GetMessageSessionsCoreAsync(queueName, updatedAfter.UtcDateTime, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Lists the IDs of sessions with active messages in a session-enabled subscription.
+        /// </summary>
+        ///
+        /// <param name="topicName">The name of the topic.</param>
+        /// <param name="subscriptionName">The name of the subscription.</param>
+        /// <param name="cancellationToken">An optional <see cref="CancellationToken"/> instance to signal the request to cancel the operation.</param>
+        ///
+        /// <returns>A list of session ID strings.</returns>
+        public virtual async Task<IReadOnlyList<string>> GetMessageSessionsAsync(
+            string topicName,
+            string subscriptionName,
+            CancellationToken cancellationToken = default)
+        {
+            ValidateEntityName(topicName);
+            var entityPath = EntityNameFormatter.FormatSubscriptionPath(topicName, subscriptionName);
+            return await GetMessageSessionsCoreAsync(entityPath, DateTime.MaxValue, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Lists the IDs of sessions whose state was updated after the specified time in a session-enabled subscription.
+        /// </summary>
+        ///
+        /// <param name="topicName">The name of the topic.</param>
+        /// <param name="subscriptionName">The name of the subscription.</param>
+        /// <param name="updatedAfter">Only sessions whose session state was updated after this time are returned.</param>
+        /// <param name="cancellationToken">An optional <see cref="CancellationToken"/> instance to signal the request to cancel the operation.</param>
+        ///
+        /// <returns>A list of session ID strings.</returns>
+        public virtual async Task<IReadOnlyList<string>> GetMessageSessionsAsync(
+            string topicName,
+            string subscriptionName,
+            DateTimeOffset updatedAfter,
+            CancellationToken cancellationToken = default)
+        {
+            ValidateEntityName(topicName);
+            var entityPath = EntityNameFormatter.FormatSubscriptionPath(topicName, subscriptionName);
+            return await GetMessageSessionsCoreAsync(entityPath, updatedAfter.UtcDateTime, cancellationToken).ConfigureAwait(false);
+        }
+
+        private async Task<IReadOnlyList<string>> GetMessageSessionsCoreAsync(
+            string entityPath,
+            DateTime lastUpdatedTime,
+            CancellationToken cancellationToken)
+        {
+            var retryPolicy = Connection.RetryOptions.ToRetryPolicy();
+            var transportReceiver = Connection.CreateTransportReceiver(
+                entityPath: entityPath,
+                retryPolicy: retryPolicy,
+                receiveMode: ServiceBusReceiveMode.PeekLock,
+                prefetchCount: 0,
+                identifier: $"SessionBrowser-{Guid.NewGuid():N}",
+                sessionId: null,
+                isSessionReceiver: false,
+                isProcessor: false,
+                cancellationToken: CancellationToken.None);
+
+            try
+            {
+                var allSessionIds = new List<string>();
+                int skip = 0;
+                const int pageSize = 100;
+
+                while (true)
+                {
+                    var page = await transportReceiver.GetMessageSessionsAsync(
+                        lastUpdatedTime, skip, pageSize, cancellationToken).ConfigureAwait(false);
+
+                    if (page == null || page.Count == 0)
+                    {
+                        break;
+                    }
+
+                    allSessionIds.AddRange(page);
+                    skip += page.Count;
+                }
+
+                return allSessionIds;
+            }
+            finally
+            {
+                await transportReceiver.CloseAsync(CancellationToken.None).ConfigureAwait(false);
+            }
         }
 
         /// <summary>
