@@ -648,6 +648,10 @@ namespace Azure.Messaging.ServiceBus
                     }
 
                     allSessionIds.AddRange(page);
+                    if (page.Count < pageSize)
+                    {
+                        break;
+                    }
                     skip += page.Count;
                 }
 
