@@ -1637,9 +1637,12 @@ namespace Azure.Messaging.ServiceBus.Amqp
             {
                 return Array.Empty<string>();
             }
-            else if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.NotFound)
+            else if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.NotFound &&
+                     Equals(AmqpClientConstants.MessageNotFoundError, amqpResponseMessage.GetResponseErrorCondition()))
             {
-                // 404 + SessionNotFound means no sessions exist for this entity.
+                // 404 + com.microsoft:message-not-found means no sessions exist for this entity.
+                // Other 404 conditions (e.g., entity not found) fall through to the exception below
+                // so callers can distinguish "no sessions" from "queue doesn't exist".
                 return Array.Empty<string>();
             }
 

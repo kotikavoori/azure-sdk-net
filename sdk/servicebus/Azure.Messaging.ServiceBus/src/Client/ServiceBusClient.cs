@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
+using Azure.Messaging.ServiceBus.Core;
 using Azure.Messaging.ServiceBus.Diagnostics;
 
 namespace Azure.Messaging.ServiceBus
@@ -629,7 +630,7 @@ namespace Azure.Messaging.ServiceBus
                 sessionId: null,
                 isSessionReceiver: false,
                 isProcessor: false,
-                cancellationToken: CancellationToken.None);
+                cancellationToken: cancellationToken);
 
             try
             {
