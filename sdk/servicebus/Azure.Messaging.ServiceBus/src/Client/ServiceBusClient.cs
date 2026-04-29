@@ -115,9 +115,13 @@ namespace Azure.Messaging.ServiceBus
         {
             Argument.AssertNotNull(connection, nameof(connection));
 
-            _options = new ServiceBusClientOptions();
+            _options = new ServiceBusClientOptions
+            {
+                TransportType = connection.TransportType
+            };
             Connection = connection;
             Identifier = DiagnosticUtilities.GenerateIdentifier(connection.FullyQualifiedNamespace);
+            TransportType = _options.TransportType;
         }
 
         /// <summary>
