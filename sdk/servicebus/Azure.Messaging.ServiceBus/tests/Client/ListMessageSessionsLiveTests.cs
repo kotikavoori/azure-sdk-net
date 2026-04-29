@@ -101,7 +101,10 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                 await using var client = new ServiceBusClient(
                     TestEnvironment.FullyQualifiedNamespace, TestEnvironment.Credential);
 
-                var beforeSend = DateTimeOffset.UtcNow;
+                // Capture the filter timestamp slightly in the past so the service-side
+                // "updated after" filter is safely earlier than the session state update
+                // time, even when service timestamp resolution or rounding is coarse.
+                var beforeSend = DateTimeOffset.UtcNow.AddSeconds(-5);
                 var sessionId = "time-filter-session";
 
                 await using var sender = client.CreateSender(scope.QueueName);
