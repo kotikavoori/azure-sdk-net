@@ -103,7 +103,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
         }
 
         [Test]
-        public async Task GetMessageSessions_PassesDateTimeMaxValueWhenNoUpdatedAfter()
+        public async Task GetMessageSessions_PassesUtcDateTimeMaxValueWhenNoUpdatedAfter()
         {
             var mockTransportReceiver = new Mock<TransportReceiver>();
             var mockConnection = GetMockConnection(mockTransportReceiver);
@@ -123,8 +123,14 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
 
             await client.GetMessageSessionsAsync("queue");
 
-            Assert.That(capturedTimestamp, Is.EqualTo(DateTime.MaxValue),
-                "The no-filter overload must pass DateTime.MaxValue as the sentinel; the service interprets this as 'all sessions with active messages'.");
+            // The no-filter overload must pass DateTime.MaxValue as the sentinel; the service interprets
+            // this as 'all sessions with active messages'. The sentinel must also be UTC-kinded so AMQP
+            // timestamp encoding does not interpret it as local time. DateTime.Equals/NUnit Is.EqualTo
+            // only compare Ticks, so Kind must be asserted explicitly.
+            Assert.That(capturedTimestamp, Is.EqualTo(DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc)),
+                "The no-filter overload must pass DateTime.MaxValue as the sentinel.");
+            Assert.That(capturedTimestamp.Kind, Is.EqualTo(DateTimeKind.Utc),
+                "The sentinel must be UTC-kinded to avoid local-time interpretation during AMQP encoding.");
         }
 
         [Test]
