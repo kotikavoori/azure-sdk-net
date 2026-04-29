@@ -9,7 +9,7 @@ using NUnit.Framework;
 
 namespace Azure.Messaging.ServiceBus.Tests.Client
 {
-    public class ListMessageSessionsLiveTests : ServiceBusLiveTestBase
+    public class GetMessageSessionsLiveTests : ServiceBusLiveTestBase
     {
         [Test]
         public async Task ListMessageSessions_Queue_ReturnsActiveSessions()

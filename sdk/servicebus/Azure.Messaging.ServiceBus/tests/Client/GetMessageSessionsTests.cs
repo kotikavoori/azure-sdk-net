@@ -19,7 +19,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
     /// <see cref="TransportReceiver"/> to verify pagination, sentinel handling,
     /// receiver lifecycle, and timestamp conversion without contacting a service.
     ///
-    /// Live integration coverage is provided by <see cref="ListMessageSessionsLiveTests"/>.
+    /// Live integration coverage is provided by <see cref="GetMessageSessionsLiveTests"/>.
     /// </summary>
     public class GetMessageSessionsTests
     {
