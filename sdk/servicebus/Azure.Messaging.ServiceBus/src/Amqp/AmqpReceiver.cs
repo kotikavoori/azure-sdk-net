@@ -1637,7 +1637,14 @@ namespace Azure.Messaging.ServiceBus.Amqp
                     }
                     return result;
                 }
-                return Array.Empty<string>();
+
+                // 200 OK with no payload (or an unexpected payload type) is a contract violation:
+                // the documented "no sessions" path is 204 No Content (handled below). Treat anything
+                // else as an error rather than silently returning an empty result, which would mask
+                // protocol or server issues.
+                throw new ServiceBusException(
+                    "The management response contained a missing or invalid 'sessions-ids' payload.",
+                    ServiceBusFailureReason.GeneralError);
             }
             else if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.NoContent)
             {
