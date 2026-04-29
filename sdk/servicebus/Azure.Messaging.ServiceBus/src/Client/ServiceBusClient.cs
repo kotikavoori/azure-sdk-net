@@ -573,7 +573,10 @@ namespace Azure.Messaging.ServiceBus
             CancellationToken cancellationToken = default)
         {
             ValidateEntityName(queueName);
-            return await GetMessageSessionsCoreAsync(queueName, DateTime.MaxValue, cancellationToken).ConfigureAwait(false);
+            return await GetMessageSessionsCoreAsync(
+                queueName,
+                DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc),
+                cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -610,7 +613,10 @@ namespace Azure.Messaging.ServiceBus
         {
             ValidateEntityName(topicName);
             var entityPath = EntityNameFormatter.FormatSubscriptionPath(topicName, subscriptionName);
-            return await GetMessageSessionsCoreAsync(entityPath, DateTime.MaxValue, cancellationToken).ConfigureAwait(false);
+            return await GetMessageSessionsCoreAsync(
+                entityPath,
+                DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc),
+                cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
