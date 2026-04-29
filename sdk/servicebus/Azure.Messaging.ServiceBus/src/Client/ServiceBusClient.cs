@@ -670,7 +670,16 @@ namespace Azure.Messaging.ServiceBus
                     var page = await transportReceiver.GetMessageSessionsAsync(
                         lastUpdatedTime, skip, pageSize, cancellationToken).ConfigureAwait(false);
 
-                    if (page == null || page.Count == 0)
+                    if (page == null)
+                    {
+                        // The transport contract is to return a (possibly empty) list, never null.
+                        // Surface a null as a clear contract violation instead of silently treating
+                        // it as "no sessions," which would mask transport or protocol bugs.
+                        throw new InvalidOperationException(
+                            $"{nameof(TransportReceiver)}.{nameof(TransportReceiver.GetMessageSessionsAsync)} returned null.");
+                    }
+
+                    if (page.Count == 0)
                     {
                         break;
                     }
