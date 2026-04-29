@@ -102,18 +102,28 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                     TestEnvironment.FullyQualifiedNamespace, TestEnvironment.Credential);
 
                 var beforeSend = DateTimeOffset.UtcNow;
+                var sessionId = "time-filter-session";
 
                 await using var sender = client.CreateSender(scope.QueueName);
                 await sender.SendMessageAsync(new ServiceBusMessage("time-filtered msg")
                 {
-                    SessionId = "time-filter-session"
+                    SessionId = sessionId
                 });
+
+                // The service-side filter is "session state updated after <timestamp>",
+                // so explicitly update the session state. Sending a message alone does
+                // not necessarily register as a session state update on every entity.
+                await using (ServiceBusSessionReceiver receiver = await client.AcceptSessionAsync(
+                    scope.QueueName, sessionId))
+                {
+                    await receiver.SetSessionStateAsync(new BinaryData("updated-state"));
+                }
 
                 var result = await client.GetMessageSessionsAsync(
                     scope.QueueName, beforeSend);
 
                 Assert.IsNotNull(result);
-                Assert.Contains("time-filter-session", result.ToList());
+                Assert.Contains(sessionId, result.ToList());
             }
         }
     }

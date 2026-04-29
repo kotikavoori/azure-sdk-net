@@ -1627,7 +1627,13 @@ namespace Azure.Messaging.ServiceBus.Amqp
                     var result = new string[objectArray.Length];
                     for (int i = 0; i < objectArray.Length; i++)
                     {
-                        result[i] = objectArray[i]?.ToString() ?? string.Empty;
+                        if (objectArray[i] is not string sessionId || string.IsNullOrEmpty(sessionId))
+                        {
+                            throw new ServiceBusException(
+                                $"The management response contained an invalid session id at index {i}.",
+                                ServiceBusFailureReason.GeneralError);
+                        }
+                        result[i] = sessionId;
                     }
                     return result;
                 }

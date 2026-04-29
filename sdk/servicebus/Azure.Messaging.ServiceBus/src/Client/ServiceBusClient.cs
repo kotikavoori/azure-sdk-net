@@ -106,6 +106,21 @@ namespace Azure.Messaging.ServiceBus
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="ServiceBusClient"/> class with a
+        /// pre-built connection. Intended for unit tests that supply a mocked
+        /// <see cref="ServiceBusConnection"/>; not meant for application use.
+        /// </summary>
+        /// <param name="connection">The connection to use for the client.</param>
+        internal ServiceBusClient(ServiceBusConnection connection)
+        {
+            Argument.AssertNotNull(connection, nameof(connection));
+
+            _options = new ServiceBusClientOptions();
+            Connection = connection;
+            Identifier = DiagnosticUtilities.GenerateIdentifier(connection.FullyQualifiedNamespace);
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ServiceBusClient"/> class.
         /// </summary>
         ///
