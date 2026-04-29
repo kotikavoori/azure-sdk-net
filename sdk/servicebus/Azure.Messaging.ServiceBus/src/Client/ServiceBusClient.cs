@@ -645,6 +645,8 @@ namespace Azure.Messaging.ServiceBus
             DateTime lastUpdatedTime,
             CancellationToken cancellationToken)
         {
+            Connection.ThrowIfClosed();
+
             var retryPolicy = Connection.RetryOptions.ToRetryPolicy();
             var transportReceiver = Connection.CreateTransportReceiver(
                 entityPath: entityPath,
