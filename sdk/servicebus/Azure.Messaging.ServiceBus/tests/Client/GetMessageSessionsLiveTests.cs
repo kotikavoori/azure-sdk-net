@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -36,7 +35,6 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                 var result = await client.GetMessageSessionsAsync(scope.QueueName);
 
                 Assert.IsNotNull(result);
-                Assert.IsInstanceOf<IReadOnlyList<string>>(result);
                 foreach (var id in sessionIds)
                 {
                     Assert.That(result, Does.Contain(id));

@@ -1631,6 +1631,15 @@ namespace Azure.Messaging.ServiceBus.Amqp
 
                 if (sessionsObj is string[] sessionArray)
                 {
+                    for (int i = 0; i < sessionArray.Length; i++)
+                    {
+                        if (string.IsNullOrEmpty(sessionArray[i]))
+                        {
+                            throw new ServiceBusException(
+                                $"The management response contained an invalid session id at index {i}.",
+                                ServiceBusFailureReason.GeneralError);
+                        }
+                    }
                     return sessionArray;
                 }
                 if (sessionsObj is object[] objectArray)
