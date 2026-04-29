@@ -12,7 +12,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
     public class GetMessageSessionsLiveTests : ServiceBusLiveTestBase
     {
         [Test]
-        public async Task ListMessageSessions_Queue_ReturnsActiveSessions()
+        public async Task GetMessageSessions_Queue_ReturnsActiveSessions()
         {
             await using (var scope = await ServiceBusScope.CreateWithQueue(
                 enablePartitioning: false, enableSession: true))
@@ -39,13 +39,13 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                 Assert.IsInstanceOf<IReadOnlyList<string>>(result);
                 foreach (var id in sessionIds)
                 {
-                    Assert.Contains(id, result.ToList());
+                    Assert.That(result, Does.Contain(id));
                 }
             }
         }
 
         [Test]
-        public async Task ListMessageSessions_Queue_EmptyReturnsEmpty()
+        public async Task GetMessageSessions_Queue_EmptyReturnsEmpty()
         {
             await using (var scope = await ServiceBusScope.CreateWithQueue(
                 enablePartitioning: false, enableSession: true))
@@ -62,7 +62,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
         }
 
         [Test]
-        public async Task ListMessageSessions_Subscription_ReturnsActiveSessions()
+        public async Task GetMessageSessions_Subscription_ReturnsActiveSessions()
         {
             await using (var scope = await ServiceBusScope.CreateWithTopic(
                 enablePartitioning: false, enableSession: true))
@@ -87,13 +87,13 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                 Assert.IsNotNull(result);
                 foreach (var id in sessionIds)
                 {
-                    Assert.Contains(id, result.ToList());
+                    Assert.That(result, Does.Contain(id));
                 }
             }
         }
 
         [Test]
-        public async Task ListMessageSessions_WithUpdatedAfter()
+        public async Task GetMessageSessions_WithUpdatedAfter()
         {
             await using (var scope = await ServiceBusScope.CreateWithQueue(
                 enablePartitioning: false, enableSession: true))
@@ -126,7 +126,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
                     scope.QueueName, beforeSend);
 
                 Assert.IsNotNull(result);
-                Assert.Contains(sessionId, result.ToList());
+                Assert.That(result, Does.Contain(sessionId));
             }
         }
     }

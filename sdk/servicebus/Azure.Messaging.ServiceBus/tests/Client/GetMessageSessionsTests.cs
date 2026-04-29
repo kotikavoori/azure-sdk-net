@@ -15,9 +15,10 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
 {
     /// <summary>
     /// Unit tests for the <see cref="ServiceBusClient.GetMessageSessionsAsync(string, CancellationToken)"/>
-    /// overloads. These tests use a mocked <see cref="ServiceBusConnection"/> and
-    /// <see cref="TransportReceiver"/> to verify pagination, sentinel handling,
-    /// receiver lifecycle, and timestamp conversion without contacting a service.
+    /// and <see cref="ServiceBusClient.GetMessageSessionsAsync(string, DateTimeOffset, CancellationToken)"/>
+    /// queue overloads (and the equivalent topic/subscription overloads). These tests use a mocked
+    /// <see cref="ServiceBusConnection"/> and <see cref="TransportReceiver"/> to verify pagination,
+    /// sentinel handling, receiver lifecycle, and timestamp conversion without contacting a service.
     ///
     /// Live integration coverage is provided by <see cref="GetMessageSessionsLiveTests"/>.
     /// </summary>
