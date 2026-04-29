@@ -1617,7 +1617,18 @@ namespace Azure.Messaging.ServiceBus.Amqp
 
             if (amqpResponseMessage.StatusCode == AmqpResponseStatusCode.OK)
             {
-                var sessionsObj = amqpResponseMessage.Map[ManagementConstants.Properties.SessionIds];
+                // 200 OK with no map body or no 'sessions-ids' key is a contract violation:
+                // the documented "no sessions" path is 204 No Content (handled below). Treat anything
+                // else as an error rather than dereferencing a null Map (NRE) or silently returning
+                // an empty result, which would mask protocol or server issues.
+                if (amqpResponseMessage.Map == null ||
+                    !amqpResponseMessage.Map.TryGetValue<object>(ManagementConstants.Properties.SessionIds, out var sessionsObj))
+                {
+                    throw new ServiceBusException(
+                        "The management response contained a missing or invalid 'sessions-ids' payload.",
+                        ServiceBusFailureReason.GeneralError);
+                }
+
                 if (sessionsObj is string[] sessionArray)
                 {
                     return sessionArray;
@@ -1638,10 +1649,7 @@ namespace Azure.Messaging.ServiceBus.Amqp
                     return result;
                 }
 
-                // 200 OK with no payload (or an unexpected payload type) is a contract violation:
-                // the documented "no sessions" path is 204 No Content (handled below). Treat anything
-                // else as an error rather than silently returning an empty result, which would mask
-                // protocol or server issues.
+                // Key was present but the value was an unexpected type.
                 throw new ServiceBusException(
                     "The management response contained a missing or invalid 'sessions-ids' payload.",
                     ServiceBusFailureReason.GeneralError);
