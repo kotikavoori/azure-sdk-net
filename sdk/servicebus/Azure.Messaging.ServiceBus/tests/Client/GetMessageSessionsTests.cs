@@ -161,6 +161,65 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
         }
 
         [Test]
+        public async Task GetMessageSessions_Subscription_PassesFormattedSubscriptionPath()
+        {
+            const string topicName = "my-topic";
+            const string subscriptionName = "my-subscription";
+            var expectedEntityPath = EntityNameFormatter.FormatSubscriptionPath(topicName, subscriptionName);
+
+            var mockTransportReceiver = new Mock<TransportReceiver>();
+
+            // Capture the entityPath the client passes into CreateTransportReceiver.
+            string capturedEntityPath = null;
+            var mockConnection = new Mock<ServiceBusConnection>(
+                "not.real.com",
+                Mock.Of<TokenCredential>(),
+                new ServiceBusClientOptions())
+            {
+                CallBase = true
+            };
+
+            mockConnection.Setup(
+                connection => connection.CreateTransportClient(
+                    It.IsAny<ServiceBusTokenCredential>(),
+                    It.IsAny<ServiceBusClientOptions>(),
+                    It.IsAny<bool>()))
+                .Returns(Mock.Of<TransportClient>());
+
+            mockConnection.Setup(
+                connection => connection.CreateTransportReceiver(
+                    It.IsAny<string>(),
+                    It.IsAny<ServiceBusRetryPolicy>(),
+                    It.IsAny<ServiceBusReceiveMode>(),
+                    It.IsAny<uint>(),
+                    It.IsAny<string>(),
+                    It.IsAny<string>(),
+                    It.IsAny<bool>(),
+                    It.IsAny<bool>(),
+                    It.IsAny<CancellationToken>()))
+                .Callback<string, ServiceBusRetryPolicy, ServiceBusReceiveMode, uint, string, string, bool, bool, CancellationToken>(
+                    (entityPath, _, _, _, _, _, _, _, _) => capturedEntityPath = entityPath)
+                .Returns(mockTransportReceiver.Object);
+
+            mockTransportReceiver
+                .Setup(receiver => receiver.GetMessageSessionsAsync(
+                    It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(Array.Empty<string>());
+
+            var client = new ServiceBusClient(mockConnection.Object);
+
+            await client.GetMessageSessionsAsync(topicName, subscriptionName);
+
+            Assert.That(capturedEntityPath, Is.EqualTo(expectedEntityPath),
+                "The subscription overload must format and pass the subscription entity path.");
+            mockTransportReceiver.Verify(
+                receiver => receiver.GetMessageSessionsAsync(
+                    It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()),
+                Times.AtLeastOnce,
+                "The pagination loop must reach the transport receiver against the formatted subscription path.");
+        }
+
+        [Test]
         public async Task GetMessageSessions_ClosesReceiverAfterSuccess()
         {
             var mockTransportReceiver = new Mock<TransportReceiver>();
