@@ -4,8 +4,6 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Azure.Core;
-using Azure.Messaging.ServiceBus.Authorization;
 using Azure.Messaging.ServiceBus.Core;
 using Moq;
 using NUnit.Framework;
@@ -171,20 +169,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
 
             // Capture the entityPath the client passes into CreateTransportReceiver.
             string capturedEntityPath = null;
-            var mockConnection = new Mock<ServiceBusConnection>(
-                "not.real.com",
-                Mock.Of<TokenCredential>(),
-                new ServiceBusClientOptions())
-            {
-                CallBase = true
-            };
-
-            mockConnection.Setup(
-                connection => connection.CreateTransportClient(
-                    It.IsAny<ServiceBusTokenCredential>(),
-                    It.IsAny<ServiceBusClientOptions>(),
-                    It.IsAny<bool>()))
-                .Returns(Mock.Of<TransportClient>());
+            var mockConnection = ServiceBusTestUtilities.CreateMockConnection();
 
             mockConnection.Setup(
                 connection => connection.CreateTransportReceiver(
@@ -273,20 +258,7 @@ namespace Azure.Messaging.ServiceBus.Tests.Client
 
         private static Mock<ServiceBusConnection> GetMockConnection(Mock<TransportReceiver> mockTransportReceiver)
         {
-            var mockConnection = new Mock<ServiceBusConnection>(
-                "not.real.com",
-                Mock.Of<TokenCredential>(),
-                new ServiceBusClientOptions())
-            {
-                CallBase = true
-            };
-
-            mockConnection.Setup(
-                connection => connection.CreateTransportClient(
-                    It.IsAny<ServiceBusTokenCredential>(),
-                    It.IsAny<ServiceBusClientOptions>(),
-                    It.IsAny<bool>()))
-                .Returns(Mock.Of<TransportClient>());
+            var mockConnection = ServiceBusTestUtilities.CreateMockConnection();
 
             mockConnection.Setup(
                 connection => connection.CreateTransportReceiver(
