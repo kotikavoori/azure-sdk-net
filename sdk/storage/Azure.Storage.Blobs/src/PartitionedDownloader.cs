@@ -71,6 +71,11 @@ namespace Azure.Storage.Blobs
 
         private readonly ArrayPool<byte> _arrayPool;
 
+        /// <summary>
+        /// Whether locality-aware routing is enabled for this download.
+        /// </summary>
+        private readonly bool _enableDataLocality;
+
         private readonly int DefaultConcurrentTransfersCount = Math.Min(Math.Max(Environment.ProcessorCount * 2, 8), 32);
 
         public PartitionedDownloader(
@@ -78,10 +83,12 @@ namespace Azure.Storage.Blobs
             StorageTransferOptions transferOptions = default,
             DownloadTransferValidationOptions transferValidation = default,
             IProgress<long> progress = default,
-            ArrayPool<byte> arrayPool = default)
+            ArrayPool<byte> arrayPool = default,
+            bool enableDataLocality = false)
         {
             _client = client;
             _arrayPool = arrayPool ?? ArrayPool<byte>.Shared;
+            _enableDataLocality = enableDataLocality;
 
             // Set _maxWorkerCount
             if (transferOptions.MaximumConcurrency.HasValue
@@ -273,6 +280,32 @@ namespace Azure.Storage.Blobs
                 ETag etag = initialResponse.Value.Details.ETag;
                 BlobRequestConditions conditionsWithEtag = conditions?.WithIfMatch(etag) ?? new BlobRequestConditions { IfMatch = etag };
 
+                AutoRefreshingCache<BlobLayoutSegmentCacheValue> layoutCache = null;
+
+                // When data locality is enabled and the service recommends it
+                // via the x-ms-download-hint header, build a cache that lazily
+                // fetches the blob layout so subsequent range requests can be
+                // routed to optimal endpoints.
+                if (_enableDataLocality
+                    && string.Equals(
+                        initialResponse.Value.Details.DownloadHint, Constants.Blob.DownloadHintLayout, StringComparison.InvariantCulture))
+                {
+                    layoutCache = new AutoRefreshingCache<BlobLayoutSegmentCacheValue>(
+                        acquire: async (acquireAsync, ct) =>
+                        {
+#pragma warning disable AZC0108 // 'async' parameter for the 'FetchLayoutInternal' method call should be 'true'.
+                            BlobLayoutSegment[] segments = await FetchLayoutInternal(
+                                initialLength,
+                                totalLength,
+                                conditionsWithEtag,
+                                acquireAsync,
+                                ct).ConfigureAwait(false);
+#pragma warning restore AZC0108 // 'async' parameter for the 'FetchLayoutInternal' method call should be 'true'.
+                            return new BlobLayoutSegmentCacheValue(segments);
+                        },
+                        backgroundAcquireTimeout: TimeSpan.FromSeconds(30));
+                }
+
 #pragma warning disable AZC0110 // DO NOT use await keyword in possibly synchronous scope.
                 // Rule checker cannot understand this section, but this
                 // massively reduces code duplication.
@@ -310,7 +343,8 @@ namespace Azure.Storage.Blobs
                             _progress,
                             _innerOperationName,
                             async,
-                            cancellationToken);
+                            cancellationToken,
+                            layoutCache);
                     if (runningTasks != null)
                     {
                         // Add the next Task (which will start the download but
@@ -500,6 +534,71 @@ namespace Azure.Storage.Blobs
             {
                 yield return new HttpRange(offset, Math.Min(totalLength - offset, _rangeSize));
             }
+        }
+
+        /// <summary>
+        /// Fetches the blob layout for the range using
+        /// <see cref="BlobBaseClient.GetLayout"/> or <see cref="BlobBaseClient.GetLayoutAsync"/>.
+        /// Eagerly materializes all layout items into a sorted array.
+        /// Returns <c>null</c> on a soft failure (400/5xx) so the caller caches the
+        /// "no locality" decision for the full TTL and avoids re-hitting a degraded
+        /// layout endpoint, or an empty array when the service explicitly indicates the
+        /// blob has no layout (204) — also cached for the full TTL.
+        /// </summary>
+        private async Task<BlobLayoutSegment[]> FetchLayoutInternal(
+            long initialLength,
+            long totalLength,
+            BlobRequestConditions conditions,
+            bool async,
+            CancellationToken cancellationToken)
+        {
+            HttpRange range = new HttpRange(initialLength, totalLength - initialLength);
+            List<BlobLayoutSegment> allSegments = new();
+            try
+            {
+                if (async)
+                {
+                    await foreach (BlobLayoutInfo layoutInfo in _client.GetLayoutAsync(range, conditions, cancellationToken).ConfigureAwait(false))
+                    {
+                        BlobLayoutSegment[] segments = layoutInfo.ToBlobLayoutSegments();
+                        allSegments.AddRange(segments);
+                    }
+                }
+                else
+                {
+                    foreach (BlobLayoutInfo layoutInfo in _client.GetLayout(range, conditions, cancellationToken))
+                    {
+                        BlobLayoutSegment[] segments = layoutInfo.ToBlobLayoutSegments();
+                        allSegments.AddRange(segments);
+                    }
+                }
+            }
+            catch (RequestFailedException ex)
+                when (ex.Status == 400 || ex.Status >= 500)
+            {
+                // Soft failure (400/5xx): return null so the cache treats this as a
+                // "no locality available" answer and caches it for the full TTL,
+                // avoiding repeated calls to a degraded layout endpoint.
+                return null;
+            }
+            catch (RequestFailedException)
+            {
+                // Hard-fail the download for any non-soft RequestFailedException
+                // (e.g. 401/403/404/412). Locality is opportunistic for transient/
+                // server errors only; auth, not-found, and precondition failures
+                // are real signals the caller needs to see.
+                throw;
+            }
+
+            // 204: service explicitly responded that this blob has no layout.
+            // Return an empty array so the cache treats it as a valid answer
+            // and caches it for the full TTL.
+            if (allSegments.Count == 0)
+            {
+                return Array.Empty<BlobLayoutSegment>();
+            }
+
+            return allSegments.ToArray();
         }
 
         /// <summary>
