@@ -7,11 +7,12 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.MachineLearning;
 
 namespace Azure.ResourceManager.MachineLearning.Models
 {
     /// <summary> Classification Training related configuration. </summary>
-    public partial class ClassificationTrainingSettings : MachineLearningTrainingSettings
+    public partial class ClassificationTrainingSettings : TrainingSettings
     {
         /// <summary> Initializes a new instance of <see cref="ClassificationTrainingSettings"/>. </summary>
         public ClassificationTrainingSettings()
@@ -21,30 +22,29 @@ namespace Azure.ResourceManager.MachineLearning.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ClassificationTrainingSettings"/>. </summary>
-        /// <param name="isOnnxCompatibleModelsEnabled"> Flag for enabling onnx compatible models. </param>
-        /// <param name="stackEnsembleSettings"> Stack ensemble settings for stack ensemble run. </param>
-        /// <param name="isStackEnsembleEnabled"> Enable stack ensemble run. </param>
-        /// <param name="isVoteEnsembleEnabled"> Enable voting ensemble run. </param>
+        /// <param name="enableDnnTraining"> Enable recommendation of DNN models. </param>
+        /// <param name="enableModelExplainability"> Flag to turn on explainability on best model. </param>
+        /// <param name="enableOnnxCompatibleModels"> Flag for enabling onnx compatible models. </param>
+        /// <param name="enableStackEnsemble"> Enable stack ensemble run. </param>
+        /// <param name="enableVoteEnsemble"> Enable voting ensemble run. </param>
         /// <param name="ensembleModelDownloadTimeout">
         /// During VotingEnsemble and StackEnsemble model generation, multiple fitted models from the previous child runs are downloaded.
         /// Configure this parameter with a higher value than 300 secs, if more time is needed.
         /// </param>
-        /// <param name="isModelExplainabilityEnabled"> Flag to turn on explainability on best model. </param>
-        /// <param name="isDnnTrainingEnabled"> Enable recommendation of DNN models. </param>
-        /// <param name="serializedAdditionalRawData"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="stackEnsembleSettings"> Stack ensemble settings for stack ensemble run. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="allowedTrainingAlgorithms"> Allowed models for classification task. </param>
         /// <param name="blockedTrainingAlgorithms"> Blocked models for classification task. </param>
-        internal ClassificationTrainingSettings(bool? isOnnxCompatibleModelsEnabled, MachineLearningStackEnsembleSettings stackEnsembleSettings, bool? isStackEnsembleEnabled, bool? isVoteEnsembleEnabled, TimeSpan? ensembleModelDownloadTimeout, bool? isModelExplainabilityEnabled, bool? isDnnTrainingEnabled, IDictionary<string, BinaryData> serializedAdditionalRawData, IList<ClassificationModel> allowedTrainingAlgorithms, IList<ClassificationModel> blockedTrainingAlgorithms) : base(isOnnxCompatibleModelsEnabled, stackEnsembleSettings, isStackEnsembleEnabled, isVoteEnsembleEnabled, ensembleModelDownloadTimeout, isModelExplainabilityEnabled, isDnnTrainingEnabled, serializedAdditionalRawData)
+        internal ClassificationTrainingSettings(bool? enableDnnTraining, bool? enableModelExplainability, bool? enableOnnxCompatibleModels, bool? enableStackEnsemble, bool? enableVoteEnsemble, TimeSpan? ensembleModelDownloadTimeout, StackEnsembleSettings stackEnsembleSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<ClassificationModel> allowedTrainingAlgorithms, IList<ClassificationModel> blockedTrainingAlgorithms) : base(enableDnnTraining, enableModelExplainability, enableOnnxCompatibleModels, enableStackEnsemble, enableVoteEnsemble, ensembleModelDownloadTimeout, stackEnsembleSettings, additionalBinaryDataProperties)
         {
             AllowedTrainingAlgorithms = allowedTrainingAlgorithms;
             BlockedTrainingAlgorithms = blockedTrainingAlgorithms;
         }
 
         /// <summary> Allowed models for classification task. </summary>
-        [WirePath("allowedTrainingAlgorithms")]
         public IList<ClassificationModel> AllowedTrainingAlgorithms { get; set; }
+
         /// <summary> Blocked models for classification task. </summary>
-        [WirePath("blockedTrainingAlgorithms")]
         public IList<ClassificationModel> BlockedTrainingAlgorithms { get; set; }
     }
 }

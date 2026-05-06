@@ -1,3 +1,4 @@
+using Azure;
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
@@ -11,11 +12,11 @@ using Azure.ResourceManager.MachineLearning.Models;
 namespace Azure.ResourceManager.MachineLearning
 {
     /// <summary>
-    /// A class representing a collection of <see cref="MachineLearningDataVersionResource" /> and their operations.
-    /// Each <see cref="MachineLearningDataVersionResource" /> in the collection will belong to the same instance of <see cref="MachineLearningDataContainerResource" />.
-    /// To get a <see cref="MachineLearningDataVersionCollection" /> instance call the GetMachineLearningDataVersions method from an instance of <see cref="MachineLearningDataContainerResource" />.
+    /// A class representing a collection of <see cref="DataVersionResource" /> and their operations.
+    /// Each <see cref="DataVersionResource" /> in the collection will belong to the same instance of <see cref="DataContainerResource" />.
+    /// To get a <see cref="DataVersionCollection" /> instance call the GetMachineLearningDataVersions method from an instance of <see cref="DataContainerResource" />.
     /// </summary>
-    public partial class MachineLearningDataVersionCollection : ArmCollection, IEnumerable<MachineLearningDataVersionResource>, IAsyncEnumerable<MachineLearningDataVersionResource>
+    public partial class DataVersionCollection
     {
         /// <summary>
         /// List data versions in the data container
@@ -39,9 +40,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="tags"> Comma-separated list of tag names (and optionally values). Example: tag1,tag2=value2. </param>
         /// <param name="listViewType"> [ListViewType.ActiveOnly, ListViewType.ArchivedOnly, ListViewType.All]View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> An async collection of <see cref="MachineLearningDataVersionResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> An async collection of <see cref="DataVersionResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual AsyncPageable<MachineLearningDataVersionResource> GetAllAsync(string orderBy, string skip, int? top, string tags, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual AsyncPageable<DataVersionResource> GetAllAsync(string orderBy, string skip, int? top, string tags, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAllAsync(orderBy, top, skip, tags, listViewType, cancellationToken);
 
         /// <summary>
@@ -66,9 +67,9 @@ namespace Azure.ResourceManager.MachineLearning
         /// <param name="tags"> Comma-separated list of tag names (and optionally values). Example: tag1,tag2=value2. </param>
         /// <param name="listViewType"> [ListViewType.ActiveOnly, ListViewType.ArchivedOnly, ListViewType.All]View type for including/excluding (for example) archived entities. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="MachineLearningDataVersionResource" /> that may take multiple service requests to iterate over. </returns>
+        /// <returns> A collection of <see cref="DataVersionResource" /> that may take multiple service requests to iterate over. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public virtual Pageable<MachineLearningDataVersionResource> GetAll(string orderBy, string skip, int? top, string tags, MachineLearningListViewType? listViewType, CancellationToken cancellationToken)
+        public virtual Pageable<DataVersionResource> GetAll(string orderBy, string skip, int? top, string tags, ListViewType? listViewType, CancellationToken cancellationToken)
             => GetAll(orderBy, top, skip, tags, listViewType, cancellationToken);
     }
 }

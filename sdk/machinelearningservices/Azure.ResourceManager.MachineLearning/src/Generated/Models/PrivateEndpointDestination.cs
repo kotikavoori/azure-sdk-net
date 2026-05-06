@@ -14,37 +14,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
     /// <summary> Private Endpoint destination for a Private Endpoint Outbound Rule for the managed network of a machine learning workspace. </summary>
     public partial class PrivateEndpointDestination
     {
-        /// <summary>
-        /// Keeps track of any properties unknown to the library.
-        /// <para>
-        /// To assign an object to the value of this property use <see cref="BinaryData.FromObjectAsJson{T}(T, System.Text.Json.JsonSerializerOptions?)"/>.
-        /// </para>
-        /// <para>
-        /// To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>.
-        /// </para>
-        /// <para>
-        /// Examples:
-        /// <list type="bullet">
-        /// <item>
-        /// <term>BinaryData.FromObjectAsJson("foo")</term>
-        /// <description>Creates a payload of "foo".</description>
-        /// </item>
-        /// <item>
-        /// <term>BinaryData.FromString("\"foo\"")</term>
-        /// <description>Creates a payload of "foo".</description>
-        /// </item>
-        /// <item>
-        /// <term>BinaryData.FromObjectAsJson(new { key = "value" })</term>
-        /// <description>Creates a payload of { "key": "value" }.</description>
-        /// </item>
-        /// <item>
-        /// <term>BinaryData.FromString("{\"key\": \"value\"}")</term>
-        /// <description>Creates a payload of { "key": "value" }.</description>
-        /// </item>
-        /// </list>
-        /// </para>
-        /// </summary>
-        private IDictionary<string, BinaryData> _serializedAdditionalRawData;
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateEndpointDestination"/>. </summary>
         public PrivateEndpointDestination()
@@ -56,27 +27,26 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sparkEnabled"></param>
         /// <param name="sparkStatus"> Type of a managed network Outbound Rule of a machine learning workspace. </param>
         /// <param name="subresourceTarget"></param>
-        /// <param name="serializedAdditionalRawData"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateEndpointDestination(ResourceIdentifier serviceResourceId, bool? sparkEnabled, OutboundRuleStatus? sparkStatus, string subresourceTarget, IDictionary<string, BinaryData> serializedAdditionalRawData)
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal PrivateEndpointDestination(ResourceIdentifier serviceResourceId, bool? sparkEnabled, RuleStatus? sparkStatus, string subresourceTarget, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ServiceResourceId = serviceResourceId;
             SparkEnabled = sparkEnabled;
             SparkStatus = sparkStatus;
             SubresourceTarget = subresourceTarget;
-            _serializedAdditionalRawData = serializedAdditionalRawData;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the service resource id. </summary>
-        [WirePath("serviceResourceId")]
+        /// <summary> Gets or sets the ServiceResourceId. </summary>
         public ResourceIdentifier ServiceResourceId { get; set; }
-        /// <summary> Gets or sets the spark enabled. </summary>
-        [WirePath("sparkEnabled")]
+
+        /// <summary> Gets or sets the SparkEnabled. </summary>
         public bool? SparkEnabled { get; set; }
+
         /// <summary> Type of a managed network Outbound Rule of a machine learning workspace. </summary>
-        [WirePath("sparkStatus")]
-        public OutboundRuleStatus? SparkStatus { get; set; }
-        /// <summary> Gets or sets the subresource target. </summary>
-        [WirePath("subresourceTarget")]
+        public RuleStatus? SparkStatus { get; set; }
+
+        /// <summary> Gets or sets the SubresourceTarget. </summary>
         public string SubresourceTarget { get; set; }
     }
 }

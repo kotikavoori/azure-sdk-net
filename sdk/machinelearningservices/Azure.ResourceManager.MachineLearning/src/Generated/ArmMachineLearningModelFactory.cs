@@ -7,117 +7,4615 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Net;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager.MachineLearning;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.MachineLearning.Models
 {
-    /// <summary> Model factory for models. </summary>
+    /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmMachineLearningModelFactory
     {
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningError"/>. </summary>
+
+        /// <summary> Error response. </summary>
         /// <param name="error"> The error object. </param>
-        /// <returns> A new <see cref="Models.MachineLearningError"/> instance for mocking. </returns>
-        public static MachineLearningError MachineLearningError(ResponseError error = null)
+        /// <returns> A new <see cref="Models.ErrorResponse"/> instance for mocking. </returns>
+        public static ErrorResponse ErrorResponse(ResponseError error = default)
         {
-            return new MachineLearningError(error, serializedAdditionalRawData: null);
+            return new ErrorResponse(error, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningWorkspaceData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="identity"> The identity of the resource. </param>
-        /// <param name="kind"></param>
-        /// <param name="sku"> The sku of the workspace. </param>
-        /// <param name="workspaceId"> The immutable id associated with this workspace. </param>
-        /// <param name="description"> The description of this workspace. </param>
-        /// <param name="friendlyName"> The friendly name for this workspace. This name in mutable. </param>
-        /// <param name="keyVault"> ARM id of the key vault associated with this workspace. This cannot be changed once the workspace has been created. </param>
-        /// <param name="applicationInsights"> ARM id of the application insights associated with this workspace. </param>
-        /// <param name="containerRegistry"> ARM id of the container registry associated with this workspace. </param>
-        /// <param name="storageAccount"> ARM id of the storage account associated with this workspace. This cannot be changed once the workspace has been created. </param>
-        /// <param name="discoveryUri"> Url for the discovery service to identify regional endpoints for machine learning experimentation services. </param>
-        /// <param name="provisioningState"> The current deployment state of workspace resource. The provisioningState is to indicate states for resource provisioning. </param>
-        /// <param name="encryption"> The encryption settings of Azure ML workspace. </param>
-        /// <param name="isHbiWorkspace"> The flag to signal HBI data in the workspace and reduce diagnostic data collected by the service. </param>
-        /// <param name="serviceProvisionedResourceGroup"> The name of the managed resource group created by workspace RP in customer subscription if the workspace is CMK workspace. </param>
-        /// <param name="privateLinkCount"> Count of private connections in the workspace. </param>
-        /// <param name="imageBuildCompute"> The compute name for image build. </param>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="allowPublicAccessWhenBehindVnet"> The flag to indicate whether to allow public access when behind VNet. </param>
-        /// <param name="publicNetworkAccessType"> Whether requests from Public Network are allowed. </param>
-        /// <param name="privateEndpointConnections"> The list of private endpoint connections in the workspace. </param>
-        /// <param name="serverlessComputeSettings"> Settings for serverless compute created in the workspace. </param>
-        /// <param name="sharedPrivateLinkResources"> The list of shared private link resources in this workspace. </param>
-        /// <param name="notebookInfo"> The notebook info of Azure ML workspace. </param>
-        /// <param name="cosmosDbCollectionsThroughput"> The service managed resource settings. </param>
-        /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
-        /// <param name="tenantId"> The tenant id associated with this workspace. </param>
-        /// <param name="isStorageHnsEnabled"> If the storage associated with the workspace has hierarchical namespace(HNS) enabled. </param>
-        /// <param name="mlFlowTrackingUri"> The URI associated with this workspace that machine learning flow must point at to set up tracking. </param>
-        /// <param name="isV1LegacyMode"> Enabling v1_legacy_mode may prevent you from using features provided by the v2 API. </param>
-        /// <param name="managedNetwork"> Managed Network settings for a machine learning workspace. </param>
+        /// <param name="applicationInsights"> ARM id of the application insights associated with this workspace. </param>
+        /// <param name="associatedWorkspaces"> Gets the AssociatedWorkspaces. </param>
+        /// <param name="containerRegistry"> ARM id of the container registry associated with this workspace. </param>
+        /// <param name="description"> The description of this workspace. </param>
+        /// <param name="discoveryUri"> Url for the discovery service to identify regional endpoints for machine learning experimentation services. </param>
+        /// <param name="enableDataIsolation"> Gets or sets the EnableDataIsolation. </param>
+        /// <param name="enableServiceSideCMKEncryption"> Gets or sets the EnableServiceSideCMKEncryption. </param>
+        /// <param name="encryption"> Gets or sets the Encryption. </param>
         /// <param name="featureStoreSettings"> Settings for feature store type workspace. </param>
-        /// <param name="associatedWorkspaces"></param>
-        /// <param name="enableDataIsolation"></param>
-        /// <param name="hubResourceId"></param>
+        /// <param name="friendlyName"> The friendly name for this workspace. This name in mutable. </param>
+        /// <param name="hbiWorkspace"> The flag to signal HBI data in the workspace and reduce diagnostic data collected by the service. </param>
+        /// <param name="hubResourceId"> Gets or sets the HubResourceId. </param>
+        /// <param name="imageBuildCompute"> The compute name for image build. </param>
+        /// <param name="keyVault"> ARM id of the key vault associated with this workspace. This cannot be changed once the workspace has been created. </param>
+        /// <param name="managedNetwork"> Gets or sets the ManagedNetwork. </param>
+        /// <param name="mlFlowTrackingUri"> The URI associated with this workspace that machine learning flow must point at to set up tracking. </param>
+        /// <param name="notebookInfo"> The notebook info of Azure ML workspace. </param>
+        /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
+        /// <param name="privateEndpointConnections"> The list of private endpoint connections in the workspace. </param>
+        /// <param name="privateLinkCount"> Count of private connections in the workspace. </param>
+        /// <param name="provisionNetworkNow"> Set to trigger the provisioning of the managed VNet with the default Options when creating a Workspace with the managed VNet enabled, or else it does nothing. </param>
+        /// <param name="provisioningState"> The current deployment state of workspace resource. The provisioningState is to indicate states for resource provisioning. </param>
+        /// <param name="publicNetworkAccess"> Whether requests from Public Network are allowed. </param>
+        /// <param name="serverlessComputeSettings"> Settings for serverless compute in a workspace. </param>
+        /// <param name="serviceProvisionedResourceGroup"> The name of the managed resource group created by workspace RP in customer subscription if the workspace is CMK workspace. </param>
+        /// <param name="sharedPrivateLinkResources"> The list of shared private link resources in this workspace. </param>
+        /// <param name="storageAccount"> ARM id of the storage account associated with this workspace. This cannot be changed once the workspace has been created. </param>
+        /// <param name="storageHnsEnabled"> If the storage associated with the workspace has hierarchical namespace(HNS) enabled. </param>
+        /// <param name="systemDatastoresAuthMode"> The auth mode used for accessing the system datastores of the workspace. </param>
+        /// <param name="tenantId"> The tenant id associated with this workspace. </param>
+        /// <param name="v1LegacyMode"> Enabling v1_legacy_mode may prevent you from using features provided by the v2 API. </param>
         /// <param name="workspaceHubConfig"> WorkspaceHub's configuration object. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningWorkspaceData"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceData MachineLearningWorkspaceData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ManagedServiceIdentity identity = null, string kind = null, MachineLearningSku sku = null, string workspaceId = null, string description = null, string friendlyName = null, string keyVault = null, string applicationInsights = null, string containerRegistry = null, string storageAccount = null, Uri discoveryUri = null, MachineLearningProvisioningState? provisioningState = null, MachineLearningEncryptionSetting encryption = null, bool? isHbiWorkspace = null, string serviceProvisionedResourceGroup = null, int? privateLinkCount = null, string imageBuildCompute = null, bool? allowPublicAccessWhenBehindVnet = null, PublicNetworkAccess? publicNetworkAccessType = null, IEnumerable<MachineLearningPrivateEndpointConnectionData> privateEndpointConnections = null, ServerlessComputeSettings serverlessComputeSettings = null, IEnumerable<MachineLearningSharedPrivateLinkResource> sharedPrivateLinkResources = null, MachineLearningNotebookResourceInfo notebookInfo = null, int? cosmosDbCollectionsThroughput = null, string primaryUserAssignedIdentity = null, Guid? tenantId = null, bool? isStorageHnsEnabled = null, Uri mlFlowTrackingUri = null, bool? isV1LegacyMode = null, ManagedNetworkSettings managedNetwork = null, FeatureStoreSettings featureStoreSettings = null, IEnumerable<string> associatedWorkspaces = null, bool? enableDataIsolation = null, ResourceIdentifier hubResourceId = null, WorkspaceHubConfig workspaceHubConfig = null)
+        /// <param name="workspaceId"> The immutable id associated with this workspace. </param>
+        /// <param name="serviceManagedResourcesCosmosDbCollectionsThroughput"> Gets or sets the CollectionsThroughput. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="kind"></param>
+        /// <param name="location"></param>
+        /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
+        /// <param name="tags"></param>
+        /// <returns> A new <see cref="MachineLearning.WorkspaceData"/> instance for mocking. </returns>
+        public static WorkspaceData WorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, bool? allowPublicAccessWhenBehindVnet = default, string applicationInsights = default, IEnumerable<string> associatedWorkspaces = default, string containerRegistry = default, string description = default, string discoveryUri = default, bool? enableDataIsolation = default, bool? enableServiceSideCMKEncryption = default, EncryptionProperty encryption = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, bool? hbiWorkspace = default, string hubResourceId = default, string imageBuildCompute = default, string keyVault = default, ManagedNetworkSettings managedNetwork = default, string mlFlowTrackingUri = default, NotebookResourceInfo notebookInfo = default, string primaryUserAssignedIdentity = default, IEnumerable<MachineLearningPrivateEndpointConnectionData> privateEndpointConnections = default, int? privateLinkCount = default, bool? provisionNetworkNow = default, ProvisioningState? provisioningState = default, PublicNetworkAccessType? publicNetworkAccess = default, ServerlessComputeSettings serverlessComputeSettings = default, string serviceProvisionedResourceGroup = default, IEnumerable<SharedPrivateLinkResource> sharedPrivateLinkResources = default, string storageAccount = default, bool? storageHnsEnabled = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, string tenantId = default, bool? v1LegacyMode = default, WorkspaceHubConfig workspaceHubConfig = default, string workspaceId = default, int? serviceManagedResourcesCosmosDbCollectionsThroughput = default, ManagedServiceIdentity identity = default, string kind = default, string location = default, MachineLearningSku sku = default, IDictionary<string, string> tags = default)
         {
-            tags ??= new Dictionary<string, string>();
-            privateEndpointConnections ??= new List<MachineLearningPrivateEndpointConnectionData>();
-            sharedPrivateLinkResources ??= new List<MachineLearningSharedPrivateLinkResource>();
-            associatedWorkspaces ??= new List<string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MachineLearningWorkspaceData(
+            return new WorkspaceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags,
-                location,
+                additionalBinaryDataProperties: null,
+                allowPublicAccessWhenBehindVnet is null && applicationInsights is null && associatedWorkspaces is null && containerRegistry is null && description is null && discoveryUri is null && enableDataIsolation is null && enableServiceSideCMKEncryption is null && encryption is null && featureStoreSettings is null && friendlyName is null && hbiWorkspace is null && hubResourceId is null && imageBuildCompute is null && keyVault is null && managedNetwork is null && mlFlowTrackingUri is null && notebookInfo is null && primaryUserAssignedIdentity is null && privateEndpointConnections is null && privateLinkCount is null && provisionNetworkNow is null && provisioningState is null && publicNetworkAccess is null && serverlessComputeSettings is null && serviceProvisionedResourceGroup is null && sharedPrivateLinkResources is null && storageAccount is null && storageHnsEnabled is null && systemDatastoresAuthMode is null && tenantId is null && v1LegacyMode is null && workspaceHubConfig is null && workspaceId is null && serviceManagedResourcesCosmosDbCollectionsThroughput is null ? default : new WorkspaceProperties(
+                    allowPublicAccessWhenBehindVnet,
+                    applicationInsights,
+                    (associatedWorkspaces ?? new ChangeTrackingList<string>()).ToList(),
+                    containerRegistry,
+                    description,
+                    discoveryUri,
+                    enableDataIsolation,
+                    enableServiceSideCMKEncryption,
+                    encryption,
+                    featureStoreSettings,
+                    friendlyName,
+                    hbiWorkspace,
+                    hubResourceId,
+                    imageBuildCompute,
+                    keyVault,
+                    managedNetwork,
+                    mlFlowTrackingUri,
+                    notebookInfo,
+                    primaryUserAssignedIdentity,
+                    (privateEndpointConnections ?? new ChangeTrackingList<MachineLearningPrivateEndpointConnectionData>()).ToList(),
+                    privateLinkCount,
+                    provisionNetworkNow,
+                    provisioningState,
+                    publicNetworkAccess,
+                    serverlessComputeSettings,
+                    new ServiceManagedResourcesSettings(new CosmosDbSettings(serviceManagedResourcesCosmosDbCollectionsThroughput, null), null),
+                    serviceProvisionedResourceGroup,
+                    (sharedPrivateLinkResources ?? new ChangeTrackingList<SharedPrivateLinkResource>()).ToList(),
+                    storageAccount,
+                    storageHnsEnabled,
+                    systemDatastoresAuthMode,
+                    tenantId,
+                    v1LegacyMode,
+                    workspaceHubConfig,
+                    workspaceId,
+                    null),
                 identity,
                 kind,
+                location,
                 sku,
-                workspaceId,
-                description,
-                friendlyName,
-                keyVault,
+                tags);
+        }
+
+        /// <summary> Managed Network settings for a machine learning workspace. </summary>
+        /// <param name="enableNetworkMonitor"> A flag to indicate if monitoring needs to be enabled for the managed network. </param>
+        /// <param name="isolationMode"> Isolation mode for the managed network of a machine learning workspace. </param>
+        /// <param name="networkId"></param>
+        /// <param name="outboundRules"> Dictionary of &lt;OutboundRule&gt;. </param>
+        /// <param name="status"> Status of the Provisioning for the managed network of a machine learning workspace. </param>
+        /// <param name="firewallSku"> Firewall Sku used for FQDN Rules. </param>
+        /// <param name="managedNetworkKind"> The Kind of the managed network. Users can switch from V1 to V2 for granular access controls, but cannot switch back to V1 once V2 is enabled. </param>
+        /// <param name="firewallPublicIpAddress"> Public IP address assigned to the Azure Firewall. </param>
+        /// <returns> A new <see cref="Models.ManagedNetworkSettings"/> instance for mocking. </returns>
+        public static ManagedNetworkSettings ManagedNetworkSettings(bool? enableNetworkMonitor = default, IsolationMode? isolationMode = default, string networkId = default, IDictionary<string, MachineLearningOutboundRule> outboundRules = default, ManagedNetworkProvisionStatus status = default, FirewallSku? firewallSku = default, ManagedNetworkKind? managedNetworkKind = default, string firewallPublicIpAddress = default)
+        {
+            outboundRules ??= new ChangeTrackingDictionary<string, MachineLearningOutboundRule>();
+
+            return new ManagedNetworkSettings(
+                enableNetworkMonitor,
+                isolationMode,
+                networkId,
+                outboundRules,
+                status,
+                firewallSku,
+                managedNetworkKind,
+                firewallPublicIpAddress,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Outbound Rule for the managed network of a machine learning workspace.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.FqdnOutboundRule"/>, <see cref="Models.PrivateEndpointOutboundRule"/>, and <see cref="Models.ServiceTagOutboundRule"/>.
+        /// </summary>
+        /// <param name="category"> Category of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="status"> Type of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="type"> Type of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="errorInformation"> Error information about an outbound rule of a machine learning workspace if RuleStatus is failed. </param>
+        /// <param name="parentRuleNames"></param>
+        /// <returns> A new <see cref="Models.MachineLearningOutboundRule"/> instance for mocking. </returns>
+        public static MachineLearningOutboundRule MachineLearningOutboundRule(RuleCategory? category = default, RuleStatus? status = default, string @type = default, string errorInformation = default, IEnumerable<string> parentRuleNames = default)
+        {
+            parentRuleNames ??= new ChangeTrackingList<string>();
+
+            return new UnknownMachineLearningOutboundRule(
+                category,
+                status,
+                new RuleType(@type),
+                errorInformation,
+                parentRuleNames.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> FQDN Outbound Rule for the managed network of a machine learning workspace. </summary>
+        /// <param name="category"> Category of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="status"> Type of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="errorInformation"> Error information about an outbound rule of a machine learning workspace if RuleStatus is failed. </param>
+        /// <param name="parentRuleNames"></param>
+        /// <param name="destination"></param>
+        /// <returns> A new <see cref="Models.FqdnOutboundRule"/> instance for mocking. </returns>
+        public static FqdnOutboundRule FqdnOutboundRule(RuleCategory? category = default, RuleStatus? status = default, string errorInformation = default, IEnumerable<string> parentRuleNames = default, string destination = default)
+        {
+            parentRuleNames ??= new ChangeTrackingList<string>();
+
+            return new FqdnOutboundRule(
+                category,
+                status,
+                RuleType.FQDN,
+                errorInformation,
+                parentRuleNames.ToList(),
+                additionalBinaryDataProperties: null,
+                destination);
+        }
+
+        /// <summary> Private Endpoint Outbound Rule for the managed network of a machine learning workspace. </summary>
+        /// <param name="category"> Category of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="status"> Type of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="errorInformation"> Error information about an outbound rule of a machine learning workspace if RuleStatus is failed. </param>
+        /// <param name="parentRuleNames"></param>
+        /// <param name="destination"> Private Endpoint destination for a Private Endpoint Outbound Rule for the managed network of a machine learning workspace. </param>
+        /// <param name="fqdns"></param>
+        /// <returns> A new <see cref="Models.PrivateEndpointOutboundRule"/> instance for mocking. </returns>
+        public static PrivateEndpointOutboundRule PrivateEndpointOutboundRule(RuleCategory? category = default, RuleStatus? status = default, string errorInformation = default, IEnumerable<string> parentRuleNames = default, PrivateEndpointDestination destination = default, IEnumerable<string> fqdns = default)
+        {
+            parentRuleNames ??= new ChangeTrackingList<string>();
+            fqdns ??= new ChangeTrackingList<string>();
+
+            return new PrivateEndpointOutboundRule(
+                category,
+                status,
+                RuleType.PrivateEndpoint,
+                errorInformation,
+                parentRuleNames.ToList(),
+                additionalBinaryDataProperties: null,
+                destination,
+                fqdns.ToList());
+        }
+
+        /// <summary> Service Tag Outbound Rule for the managed network of a machine learning workspace. </summary>
+        /// <param name="category"> Category of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="status"> Type of a managed network Outbound Rule of a machine learning workspace. </param>
+        /// <param name="errorInformation"> Error information about an outbound rule of a machine learning workspace if RuleStatus is failed. </param>
+        /// <param name="parentRuleNames"></param>
+        /// <param name="destination"> Service Tag destination for a Service Tag Outbound Rule for the managed network of a machine learning workspace. </param>
+        /// <returns> A new <see cref="Models.ServiceTagOutboundRule"/> instance for mocking. </returns>
+        public static ServiceTagOutboundRule ServiceTagOutboundRule(RuleCategory? category = default, RuleStatus? status = default, string errorInformation = default, IEnumerable<string> parentRuleNames = default, ServiceTagDestination destination = default)
+        {
+            parentRuleNames ??= new ChangeTrackingList<string>();
+
+            return new ServiceTagOutboundRule(
+                category,
+                status,
+                RuleType.ServiceTag,
+                errorInformation,
+                parentRuleNames.ToList(),
+                additionalBinaryDataProperties: null,
+                destination);
+        }
+
+        /// <summary> Service Tag destination for a Service Tag Outbound Rule for the managed network of a machine learning workspace. </summary>
+        /// <param name="action"> The action enum for networking rule. </param>
+        /// <param name="addressPrefixes"> Optional, if provided, the ServiceTag property will be ignored. </param>
+        /// <param name="portRanges"></param>
+        /// <param name="protocol"></param>
+        /// <param name="serviceTag"></param>
+        /// <returns> A new <see cref="Models.ServiceTagDestination"/> instance for mocking. </returns>
+        public static ServiceTagDestination ServiceTagDestination(RuleAction? action = default, IEnumerable<string> addressPrefixes = default, string portRanges = default, string protocol = default, string serviceTag = default)
+        {
+            addressPrefixes ??= new ChangeTrackingList<string>();
+
+            return new ServiceTagDestination(
+                action,
+                addressPrefixes.ToList(),
+                portRanges,
+                protocol,
+                serviceTag,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The NotebookResourceInfo. </summary>
+        /// <param name="fqdn"></param>
+        /// <param name="isPrivateLinkEnabled"></param>
+        /// <param name="notebookPreparationError"> The error that occurs when preparing notebook. </param>
+        /// <param name="resourceId"> the data plane resourceId that used to initialize notebook component. </param>
+        /// <returns> A new <see cref="Models.NotebookResourceInfo"/> instance for mocking. </returns>
+        public static NotebookResourceInfo NotebookResourceInfo(string fqdn = default, bool? isPrivateLinkEnabled = default, NotebookPreparationError notebookPreparationError = default, string resourceId = default)
+        {
+            return new NotebookResourceInfo(fqdn, isPrivateLinkEnabled, notebookPreparationError, resourceId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The NotebookPreparationError. </summary>
+        /// <param name="errorMessage"></param>
+        /// <param name="statusCode"></param>
+        /// <returns> A new <see cref="Models.NotebookPreparationError"/> instance for mocking. </returns>
+        public static NotebookPreparationError NotebookPreparationError(string errorMessage = default, int? statusCode = default)
+        {
+            return new NotebookPreparationError(errorMessage, statusCode, additionalBinaryDataProperties: null);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="privateEndpoint"> Gets or sets the PrivateEndpoint. </param>
+        /// <param name="privateLinkServiceConnectionState"> The connection state. </param>
+        /// <param name="provisioningState"> The current provisioning state. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
+        /// <param name="location"> *Same as workspace location. </param>
+        /// <param name="tags"></param>
+        /// <returns> A new <see cref="MachineLearning.MachineLearningPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        public static MachineLearningPrivateEndpointConnectionData MachineLearningPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkspacePrivateEndpointResource privateEndpoint = default, MachineLearningPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, MachineLearningPrivateEndpointConnectionProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default, string location = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MachineLearningPrivateEndpointConnectionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                privateEndpoint is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpoint, privateLinkServiceConnectionState, provisioningState, null),
+                identity,
+                sku,
+                location,
+                tags);
+        }
+
+        /// <summary> The Private Endpoint resource. </summary>
+        /// <param name="id"> e.g. /subscriptions/{networkSubscriptionId}/resourceGroups/{rgName}/providers/Microsoft.Network/privateEndpoints/{privateEndpointName}. </param>
+        /// <param name="subnetArmId"> The subnetId that the private endpoint is connected to. </param>
+        /// <returns> A new <see cref="Models.WorkspacePrivateEndpointResource"/> instance for mocking. </returns>
+        public static WorkspacePrivateEndpointResource WorkspacePrivateEndpointResource(string id = default, string subnetArmId = default)
+        {
+            return new WorkspacePrivateEndpointResource(id, subnetArmId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> WorkspaceHub's configuration object. </summary>
+        /// <param name="additionalWorkspaceStorageAccounts"></param>
+        /// <param name="defaultWorkspaceResourceGroup"></param>
+        /// <returns> A new <see cref="Models.WorkspaceHubConfig"/> instance for mocking. </returns>
+        public static WorkspaceHubConfig WorkspaceHubConfig(IEnumerable<string> additionalWorkspaceStorageAccounts = default, string defaultWorkspaceResourceGroup = default)
+        {
+            additionalWorkspaceStorageAccounts ??= new ChangeTrackingList<string>();
+
+            return new WorkspaceHubConfig(additionalWorkspaceStorageAccounts.ToList(), defaultWorkspaceResourceGroup, additionalBinaryDataProperties: null);
+        }
+
+        /// <param name="identity"></param>
+        /// <param name="applicationInsights"> ARM id of the application insights associated with this workspace. </param>
+        /// <param name="containerRegistry"> ARM id of the container registry associated with this workspace. </param>
+        /// <param name="description"> The description of this workspace. </param>
+        /// <param name="enableDataIsolation"> Gets or sets the EnableDataIsolation. </param>
+        /// <param name="featureStoreSettings"> Settings for feature store type workspace. </param>
+        /// <param name="friendlyName"> The friendly name for this workspace. This name in mutable. </param>
+        /// <param name="imageBuildCompute"> The compute name for image build. </param>
+        /// <param name="managedNetwork"> Gets or sets the ManagedNetwork. </param>
+        /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
+        /// <param name="publicNetworkAccess"> Whether requests from Public Network are allowed. </param>
+        /// <param name="serverlessComputeSettings"> Settings for serverless compute in a workspace. </param>
+        /// <param name="systemDatastoresAuthMode"> The auth mode used for accessing the system datastores of the workspace. </param>
+        /// <param name="v1LegacyMode"> Enabling v1_legacy_mode may prevent you from using features provided by the v2 API. </param>
+        /// <param name="encryptionKeyIdentifier"> Gets the KeyIdentifier. </param>
+        /// <param name="serviceManagedResourcesCosmosDbCollectionsThroughput"> Gets or sets the CollectionsThroughput. </param>
+        /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
+        /// <param name="tags"> The resource tags for the machine learning workspace. </param>
+        /// <returns> A new <see cref="Models.WorkspacePatch"/> instance for mocking. </returns>
+        public static WorkspacePatch WorkspacePatch(ManagedServiceIdentity identity = default, string applicationInsights = default, string containerRegistry = default, string description = default, bool? enableDataIsolation = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, string imageBuildCompute = default, ManagedNetworkSettings managedNetwork = default, string primaryUserAssignedIdentity = default, PublicNetworkAccessType? publicNetworkAccess = default, ServerlessComputeSettings serverlessComputeSettings = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, bool? v1LegacyMode = default, string encryptionKeyIdentifier = default, int? serviceManagedResourcesCosmosDbCollectionsThroughput = default, MachineLearningSku sku = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new WorkspacePatch(identity, applicationInsights is null && containerRegistry is null && description is null && enableDataIsolation is null && featureStoreSettings is null && friendlyName is null && imageBuildCompute is null && managedNetwork is null && primaryUserAssignedIdentity is null && publicNetworkAccess is null && serverlessComputeSettings is null && systemDatastoresAuthMode is null && v1LegacyMode is null && encryptionKeyIdentifier is null && serviceManagedResourcesCosmosDbCollectionsThroughput is null ? default : new WorkspacePropertiesUpdateParameters(
                 applicationInsights,
                 containerRegistry,
-                storageAccount,
-                discoveryUri,
-                provisioningState,
-                encryption,
-                isHbiWorkspace,
-                serviceProvisionedResourceGroup,
-                privateLinkCount,
-                imageBuildCompute,
-                allowPublicAccessWhenBehindVnet,
-                publicNetworkAccessType,
-                privateEndpointConnections?.ToList(),
-                serverlessComputeSettings,
-                sharedPrivateLinkResources?.ToList(),
-                notebookInfo,
-                cosmosDbCollectionsThroughput != null ? new ServiceManagedResourcesSettings(new CosmosDbSettings(cosmosDbCollectionsThroughput, serializedAdditionalRawData: null), serializedAdditionalRawData: null) : null,
-                primaryUserAssignedIdentity,
-                tenantId,
-                isStorageHnsEnabled,
-                mlFlowTrackingUri,
-                isV1LegacyMode,
-                managedNetwork,
-                featureStoreSettings,
-                associatedWorkspaces?.ToList(),
+                description,
                 enableDataIsolation,
-                hubResourceId,
-                workspaceHubConfig,
-                serializedAdditionalRawData: null);
+                new EncryptionUpdateProperties(new EncryptionKeyVaultUpdateProperties(encryptionKeyIdentifier, null), null),
+                featureStoreSettings,
+                friendlyName,
+                imageBuildCompute,
+                managedNetwork,
+                primaryUserAssignedIdentity,
+                publicNetworkAccess,
+                serverlessComputeSettings,
+                new ServiceManagedResourcesSettings(new CosmosDbSettings(serviceManagedResourcesCosmosDbCollectionsThroughput, null), null),
+                systemDatastoresAuthMode,
+                v1LegacyMode,
+                null), sku, tags, additionalBinaryDataProperties: null);
+        }
+
+        /// <param name="keyIdentifier"> Gets the KeyIdentifier. </param>
+        /// <returns> A new <see cref="Models.EncryptionUpdateProperties"/> instance for mocking. </returns>
+        public static EncryptionUpdateProperties EncryptionUpdateProperties(string keyIdentifier = default)
+        {
+            return new EncryptionUpdateProperties(keyIdentifier is null ? default : new EncryptionKeyVaultUpdateProperties(keyIdentifier, null), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The DiagnoseRequestProperties. </summary>
+        /// <param name="applicationInsights"> Setting for diagnosing dependent application insights. </param>
+        /// <param name="containerRegistry"> Setting for diagnosing dependent container registry. </param>
+        /// <param name="dnsResolution"> Setting for diagnosing dns resolution. </param>
+        /// <param name="keyVault"> Setting for diagnosing dependent key vault. </param>
+        /// <param name="nsg"> Setting for diagnosing network security group. </param>
+        /// <param name="others"> Setting for diagnosing unclassified category of problems. </param>
+        /// <param name="requiredResourceProviders"> Setting for diagnosing the presence of required resource providers in the workspace. </param>
+        /// <param name="resourceLock"> Setting for diagnosing resource lock. </param>
+        /// <param name="storageAccount"> Setting for diagnosing dependent storage account. </param>
+        /// <param name="udr"> Setting for diagnosing user defined routing. </param>
+        /// <returns> A new <see cref="Models.DiagnoseRequestProperties"/> instance for mocking. </returns>
+        public static DiagnoseRequestProperties DiagnoseRequestProperties(IDictionary<string, BinaryData> applicationInsights = default, IDictionary<string, BinaryData> containerRegistry = default, IDictionary<string, BinaryData> dnsResolution = default, IDictionary<string, BinaryData> keyVault = default, IDictionary<string, BinaryData> nsg = default, IDictionary<string, BinaryData> others = default, IDictionary<string, BinaryData> requiredResourceProviders = default, IDictionary<string, BinaryData> resourceLock = default, IDictionary<string, BinaryData> storageAccount = default, IDictionary<string, BinaryData> udr = default)
+        {
+            applicationInsights ??= new ChangeTrackingDictionary<string, BinaryData>();
+            containerRegistry ??= new ChangeTrackingDictionary<string, BinaryData>();
+            dnsResolution ??= new ChangeTrackingDictionary<string, BinaryData>();
+            keyVault ??= new ChangeTrackingDictionary<string, BinaryData>();
+            nsg ??= new ChangeTrackingDictionary<string, BinaryData>();
+            others ??= new ChangeTrackingDictionary<string, BinaryData>();
+            requiredResourceProviders ??= new ChangeTrackingDictionary<string, BinaryData>();
+            resourceLock ??= new ChangeTrackingDictionary<string, BinaryData>();
+            storageAccount ??= new ChangeTrackingDictionary<string, BinaryData>();
+            udr ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new DiagnoseRequestProperties(
+                applicationInsights,
+                containerRegistry,
+                dnsResolution,
+                keyVault,
+                nsg,
+                others,
+                requiredResourceProviders,
+                resourceLock,
+                storageAccount,
+                udr,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The DiagnoseResponseResult. </summary>
+        /// <param name="value"></param>
+        /// <returns> A new <see cref="Models.DiagnoseResponseResult"/> instance for mocking. </returns>
+        public static DiagnoseResponseResult DiagnoseResponseResult(DiagnoseResponseResultValue value = default)
+        {
+            return new DiagnoseResponseResult(value, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The DiagnoseResponseResultValue. </summary>
+        /// <param name="userDefinedRouteResults"></param>
+        /// <param name="networkSecurityRuleResults"></param>
+        /// <param name="resourceLockResults"></param>
+        /// <param name="dnsResolutionResults"></param>
+        /// <param name="storageAccountResults"></param>
+        /// <param name="keyVaultResults"></param>
+        /// <param name="containerRegistryResults"></param>
+        /// <param name="applicationInsightsResults"></param>
+        /// <param name="otherResults"></param>
+        /// <returns> A new <see cref="Models.DiagnoseResponseResultValue"/> instance for mocking. </returns>
+        public static DiagnoseResponseResultValue DiagnoseResponseResultValue(IEnumerable<DiagnoseResult> userDefinedRouteResults = default, IEnumerable<DiagnoseResult> networkSecurityRuleResults = default, IEnumerable<DiagnoseResult> resourceLockResults = default, IEnumerable<DiagnoseResult> dnsResolutionResults = default, IEnumerable<DiagnoseResult> storageAccountResults = default, IEnumerable<DiagnoseResult> keyVaultResults = default, IEnumerable<DiagnoseResult> containerRegistryResults = default, IEnumerable<DiagnoseResult> applicationInsightsResults = default, IEnumerable<DiagnoseResult> otherResults = default)
+        {
+            userDefinedRouteResults ??= new ChangeTrackingList<DiagnoseResult>();
+            networkSecurityRuleResults ??= new ChangeTrackingList<DiagnoseResult>();
+            resourceLockResults ??= new ChangeTrackingList<DiagnoseResult>();
+            dnsResolutionResults ??= new ChangeTrackingList<DiagnoseResult>();
+            storageAccountResults ??= new ChangeTrackingList<DiagnoseResult>();
+            keyVaultResults ??= new ChangeTrackingList<DiagnoseResult>();
+            containerRegistryResults ??= new ChangeTrackingList<DiagnoseResult>();
+            applicationInsightsResults ??= new ChangeTrackingList<DiagnoseResult>();
+            otherResults ??= new ChangeTrackingList<DiagnoseResult>();
+
+            return new DiagnoseResponseResultValue(
+                userDefinedRouteResults.ToList(),
+                networkSecurityRuleResults.ToList(),
+                resourceLockResults.ToList(),
+                dnsResolutionResults.ToList(),
+                storageAccountResults.ToList(),
+                keyVaultResults.ToList(),
+                containerRegistryResults.ToList(),
+                applicationInsightsResults.ToList(),
+                otherResults.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Result of Diagnose. </summary>
+        /// <param name="code"> Code for workspace setup error. </param>
+        /// <param name="level"> Level of workspace setup error. </param>
+        /// <param name="message"> Message of workspace setup error. </param>
+        /// <returns> A new <see cref="Models.DiagnoseResult"/> instance for mocking. </returns>
+        public static DiagnoseResult DiagnoseResult(string code = default, DiagnoseResultLevel? level = default, string message = default)
+        {
+            return new DiagnoseResult(code, level, message, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The ListWorkspaceKeysResult. </summary>
+        /// <param name="appInsightsInstrumentationKey"> The access key of the workspace app insights. </param>
+        /// <param name="containerRegistryCredentials"></param>
+        /// <param name="notebookAccessKeys"></param>
+        /// <param name="userStorageArmId"> The arm Id key of the workspace storage. </param>
+        /// <param name="userStorageKey"> The access key of the workspace storage. </param>
+        /// <returns> A new <see cref="Models.ListWorkspaceKeysResult"/> instance for mocking. </returns>
+        public static ListWorkspaceKeysResult ListWorkspaceKeysResult(string appInsightsInstrumentationKey = default, RegistryListCredentialsResult containerRegistryCredentials = default, ListNotebookKeysResult notebookAccessKeys = default, string userStorageArmId = default, string userStorageKey = default)
+        {
+            return new ListWorkspaceKeysResult(
+                appInsightsInstrumentationKey,
+                containerRegistryCredentials,
+                notebookAccessKeys,
+                userStorageArmId,
+                userStorageKey,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The RegistryListCredentialsResult. </summary>
+        /// <param name="location"> The location of the workspace ACR. </param>
+        /// <param name="passwords"></param>
+        /// <param name="username"> The username of the workspace ACR. </param>
+        /// <returns> A new <see cref="Models.RegistryListCredentialsResult"/> instance for mocking. </returns>
+        public static RegistryListCredentialsResult RegistryListCredentialsResult(string location = default, IEnumerable<Password> passwords = default, string username = default)
+        {
+            passwords ??= new ChangeTrackingList<Password>();
+
+            return new RegistryListCredentialsResult(location, passwords.ToList(), username, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The Password. </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        /// <returns> A new <see cref="Models.Password"/> instance for mocking. </returns>
+        public static Password Password(string name = default, string value = default)
+        {
+            return new Password(name, value, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The ListNotebookKeysResult. </summary>
+        /// <param name="primaryAccessKey"> The primary access key of the Notebook. </param>
+        /// <param name="secondaryAccessKey"> The secondary access key of the Notebook. </param>
+        /// <returns> A new <see cref="Models.ListNotebookKeysResult"/> instance for mocking. </returns>
+        public static ListNotebookKeysResult ListNotebookKeysResult(string primaryAccessKey = default, string secondaryAccessKey = default)
+        {
+            return new ListNotebookKeysResult(primaryAccessKey, secondaryAccessKey, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The NotebookAccessTokenResult. </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="expiresIn"></param>
+        /// <param name="hostName"></param>
+        /// <param name="notebookResourceId"></param>
+        /// <param name="publicDns"></param>
+        /// <param name="refreshToken"></param>
+        /// <param name="scope"></param>
+        /// <param name="tokenType"></param>
+        /// <returns> A new <see cref="Models.NotebookAccessTokenResult"/> instance for mocking. </returns>
+        public static NotebookAccessTokenResult NotebookAccessTokenResult(string accessToken = default, int? expiresIn = default, string hostName = default, string notebookResourceId = default, string publicDns = default, string refreshToken = default, string scope = default, string tokenType = default)
+        {
+            return new NotebookAccessTokenResult(
+                accessToken,
+                expiresIn,
+                hostName,
+                notebookResourceId,
+                publicDns,
+                refreshToken,
+                scope,
+                tokenType,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The ListStorageAccountKeysResult. </summary>
+        /// <param name="userStorageKey"> The access key of the storage. </param>
+        /// <returns> A new <see cref="Models.ListStorageAccountKeysResult"/> instance for mocking. </returns>
+        public static ListStorageAccountKeysResult ListStorageAccountKeysResult(string userStorageKey = default)
+        {
+            return new ListStorageAccountKeysResult(userStorageKey, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The ExternalFQDNResponse. </summary>
+        /// <param name="value"></param>
+        /// <returns> A new <see cref="Models.ExternalFQDNResponse"/> instance for mocking. </returns>
+        public static ExternalFQDNResponse ExternalFQDNResponse(IEnumerable<FQDNEndpointsPropertyBag> value = default)
+        {
+            value ??= new ChangeTrackingList<FQDNEndpointsPropertyBag>();
+
+            return new ExternalFQDNResponse(value.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Property bag for FQDN endpoints result. </summary>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.FQDNEndpointsPropertyBag"/> instance for mocking. </returns>
+        public static FQDNEndpointsPropertyBag FQDNEndpointsPropertyBag(FQDNEndpoints properties = default)
+        {
+            return new FQDNEndpointsPropertyBag(properties, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The FQDNEndpoints. </summary>
+        /// <param name="category"></param>
+        /// <param name="endpoints"></param>
+        /// <returns> A new <see cref="Models.FQDNEndpoints"/> instance for mocking. </returns>
+        public static FQDNEndpoints FQDNEndpoints(string category = default, IEnumerable<FQDNEndpoint> endpoints = default)
+        {
+            endpoints ??= new ChangeTrackingList<FQDNEndpoint>();
+
+            return new FQDNEndpoints(category, endpoints.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The FQDNEndpoint. </summary>
+        /// <param name="domainName"></param>
+        /// <param name="endpointDetails"></param>
+        /// <returns> A new <see cref="Models.FQDNEndpoint"/> instance for mocking. </returns>
+        public static FQDNEndpoint FQDNEndpoint(string domainName = default, IEnumerable<FQDNEndpointDetail> endpointDetails = default)
+        {
+            endpointDetails ??= new ChangeTrackingList<FQDNEndpointDetail>();
+
+            return new FQDNEndpoint(domainName, endpointDetails.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The FQDNEndpointDetail. </summary>
+        /// <param name="port"></param>
+        /// <returns> A new <see cref="Models.FQDNEndpointDetail"/> instance for mocking. </returns>
+        public static FQDNEndpointDetail FQDNEndpointDetail(int? port = default)
+        {
+            return new FQDNEndpointDetail(port, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.CodeContainerData"/> instance for mocking. </returns>
+        public static CodeContainerData CodeContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CodeContainerProperties properties = default)
+        {
+            return new CodeContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Container for code asset versions. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="provisioningState"> Provisioning state for the code container. </param>
+        /// <returns> A new <see cref="Models.CodeContainerProperties"/> instance for mocking. </returns>
+        public static CodeContainerProperties CodeContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new CodeContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                provisioningState);
+        }
+
+        /// <summary> The AssetContainer. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <returns> A new <see cref="Models.AssetContainer"/> instance for mocking. </returns>
+        public static AssetContainer AssetContainer(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AssetContainer(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="discoveryUri"> Discovery URL for the Registry. </param>
+        /// <param name="intellectualPropertyPublisher"> IntellectualPropertyPublisher for the registry. </param>
+        /// <param name="mlFlowRegistryUri"> MLFlow Registry URI for the Registry. </param>
+        /// <param name="registryPrivateEndpointConnections"> Private endpoint connections info used for pending connections in private link portal. </param>
+        /// <param name="publicNetworkAccess">
+        /// Is the Registry accessible from the internet?
+        /// Possible values: "Enabled" or "Disabled"
+        /// </param>
+        /// <param name="regionDetails"> Details of each region the registry is in. </param>
+        /// <param name="managedResourceId">
+        /// Arm ResourceId is in the format "/subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Storage/storageAccounts/{StorageAccountName}"
+        /// or "/subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{AcrName}"
+        /// </param>
+        /// <param name="managedResourceGroupAssignedIdentities"> List of assigned identities for the managed resource group. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="MachineLearning.RegistryData"/> instance for mocking. </returns>
+        public static RegistryData RegistryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string discoveryUri = default, string intellectualPropertyPublisher = default, string mlFlowRegistryUri = default, IEnumerable<RegistryPrivateEndpointConnection> registryPrivateEndpointConnections = default, string publicNetworkAccess = default, IEnumerable<RegistryRegionArmDetails> regionDetails = default, string managedResourceId = default, IEnumerable<ManagedResourceGroupAssignedIdentities> managedResourceGroupAssignedIdentities = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new RegistryData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                tags,
+                location,
+                discoveryUri is null && intellectualPropertyPublisher is null && mlFlowRegistryUri is null && registryPrivateEndpointConnections is null && publicNetworkAccess is null && regionDetails is null && managedResourceId is null && managedResourceGroupAssignedIdentities is null ? default : new RegistryProperties(
+                    discoveryUri,
+                    intellectualPropertyPublisher,
+                    new ArmResourceId(managedResourceId, null),
+                    new ManagedResourceGroupSettings((managedResourceGroupAssignedIdentities ?? new ChangeTrackingList<ManagedResourceGroupAssignedIdentities>()).ToList(), null),
+                    mlFlowRegistryUri,
+                    (registryPrivateEndpointConnections ?? new ChangeTrackingList<RegistryPrivateEndpointConnection>()).ToList(),
+                    publicNetworkAccess,
+                    (regionDetails ?? new ChangeTrackingList<RegistryRegionArmDetails>()).ToList(),
+                    null),
+                identity,
+                kind,
+                sku);
+        }
+
+        /// <summary> The PE network resource that is linked to this PE connection. </summary>
+        /// <param name="id"> The resource identifier of the private endpoint. </param>
+        /// <param name="subnetArmId"> The subnetId that the private endpoint is connected to. </param>
+        /// <returns> A new <see cref="Models.PrivateEndpointResource"/> instance for mocking. </returns>
+        public static PrivateEndpointResource PrivateEndpointResource(ResourceIdentifier id = default, string subnetArmId = default)
+        {
+            return new PrivateEndpointResource(id, additionalBinaryDataProperties: null, subnetArmId);
+        }
+
+        /// <summary> The private endpoint resource. </summary>
+        /// <param name="id"> The resource identifier of the private endpoint. </param>
+        /// <returns> A new <see cref="Models.PrivateEndpoint"/> instance for mocking. </returns>
+        public static PrivateEndpoint PrivateEndpoint(ResourceIdentifier id = default)
+        {
+            return new PrivateEndpoint(id, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.RegistryPatch"/> instance for mocking. </returns>
+        public static RegistryPatch RegistryPatch(RegistryPartialManagedServiceIdentity identity = default, PartialSku sku = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new RegistryPatch(identity, sku, tags, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.CodeVersionData"/> instance for mocking. </returns>
+        public static CodeVersionData CodeVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CodeVersionProperties properties = default)
+        {
+            return new CodeVersionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Code asset version details. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="codeUri"> Uri where code is located. </param>
+        /// <param name="provisioningState"> Provisioning state for the code version. </param>
+        /// <returns> A new <see cref="Models.CodeVersionProperties"/> instance for mocking. </returns>
+        public static CodeVersionProperties CodeVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, string codeUri = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new CodeVersionProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isAnonymous,
+                isArchived,
+                codeUri,
+                provisioningState);
+        }
+
+        /// <summary> The PendingUploadResponseDto. </summary>
+        /// <param name="blobReferenceForConsumption"> Container level read, write, list SAS. </param>
+        /// <param name="pendingUploadId"> ID for this upload request. </param>
+        /// <param name="pendingUploadType"> Type of storage to use for the pending upload location. </param>
+        /// <returns> A new <see cref="Models.PendingUploadResponseDto"/> instance for mocking. </returns>
+        public static PendingUploadResponseDto PendingUploadResponseDto(BlobReferenceForConsumptionDto blobReferenceForConsumption = default, string pendingUploadId = default, PendingUploadType? pendingUploadType = default)
+        {
+            return new PendingUploadResponseDto(blobReferenceForConsumption, pendingUploadId, pendingUploadType, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The BlobReferenceForConsumptionDto. </summary>
+        /// <param name="blobUri">
+        /// Blob URI path for client to upload data.
+        /// Example: https://blob.windows.core.net/Container/Path
+        /// </param>
+        /// <param name="credential"> Credential info to access storage account. </param>
+        /// <param name="storageAccountArmId"> Arm ID of the storage account to use. </param>
+        /// <returns> A new <see cref="Models.BlobReferenceForConsumptionDto"/> instance for mocking. </returns>
+        public static BlobReferenceForConsumptionDto BlobReferenceForConsumptionDto(Uri blobUri = default, PendingUploadCredentialDto credential = default, string storageAccountArmId = default)
+        {
+            return new BlobReferenceForConsumptionDto(blobUri, credential, storageAccountArmId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The SASCredentialDto. </summary>
+        /// <param name="sasUri"> Full SAS Uri, including the storage, container/blob path and SAS token. </param>
+        /// <returns> A new <see cref="Models.SASCredentialDto"/> instance for mocking. </returns>
+        public static SASCredentialDto SASCredentialDto(Uri sasUri = default)
+        {
+            return new SASCredentialDto(PendingUploadCredentialType.SAS, additionalBinaryDataProperties: null, sasUri);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.ComponentContainerData"/> instance for mocking. </returns>
+        public static ComponentContainerData ComponentContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComponentContainerProperties properties = default)
+        {
+            return new ComponentContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary>
+        /// Component container definition.
+        /// <see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" />
+        /// </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="provisioningState"> Provisioning state for the component container. </param>
+        /// <returns> A new <see cref="Models.ComponentContainerProperties"/> instance for mocking. </returns>
+        public static ComponentContainerProperties ComponentContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ComponentContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                provisioningState);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.ComponentVersionData"/> instance for mocking. </returns>
+        public static ComponentVersionData ComponentVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComponentVersionProperties properties = default)
+        {
+            return new ComponentVersionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Definition of a component version: defines resources that span component types. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="componentSpec">
+        /// Defines Component definition details.
+        /// <see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" />
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state for the component version. </param>
+        /// <returns> A new <see cref="Models.ComponentVersionProperties"/> instance for mocking. </returns>
+        public static ComponentVersionProperties ComponentVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, BinaryData componentSpec = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ComponentVersionProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isAnonymous,
+                isArchived,
+                componentSpec,
+                provisioningState);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.DataContainerData"/> instance for mocking. </returns>
+        public static DataContainerData DataContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataContainerProperties properties = default)
+        {
+            return new DataContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Container for data asset versions. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="dataType"> [Required] Specifies the type of data. </param>
+        /// <returns> A new <see cref="Models.DataContainerProperties"/> instance for mocking. </returns>
+        public static DataContainerProperties DataContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, DataType dataType = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DataContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                dataType);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.DataVersionBaseData"/> instance for mocking. </returns>
+        public static DataVersionBaseData DataVersionBaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DataVersionBaseProperties properties = default)
+        {
+            return new DataVersionBaseData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.EnvironmentContainerData"/> instance for mocking. </returns>
+        public static EnvironmentContainerData EnvironmentContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EnvironmentContainerProperties properties = default)
+        {
+            return new EnvironmentContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Container for environment specification versions. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="provisioningState"> Provisioning state for the environment container. </param>
+        /// <returns> A new <see cref="Models.EnvironmentContainerProperties"/> instance for mocking. </returns>
+        public static EnvironmentContainerProperties EnvironmentContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new EnvironmentContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                provisioningState);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.EnvironmentVersionData"/> instance for mocking. </returns>
+        public static EnvironmentVersionData EnvironmentVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EnvironmentVersionProperties properties = default)
+        {
+            return new EnvironmentVersionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Environment version details. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="autoRebuild"> AutoRebuild setting for the derived image. </param>
+        /// <param name="build"> Configuration settings for Docker build context. </param>
+        /// <param name="condaFile">
+        /// Standard configuration file used by Conda that lets you install any kind of package, including Python, R, and C/C++ packages.
+        /// <see href="https://repo2docker.readthedocs.io/en/latest/config_files.html#environment-yml-install-a-conda-environment" />
+        /// </param>
+        /// <param name="environmentType">
+        /// Environment type is either user managed or curated by the Azure ML service
+        /// <see href="https://docs.microsoft.com/en-us/azure/machine-learning/resource-curated-environments" />
+        /// </param>
+        /// <param name="image">
+        /// Name of the image that will be used for the environment.
+        /// &lt;seealso href="https://docs.microsoft.com/en-us/azure/machine-learning/how-to-deploy-custom-docker-image#use-a-custom-base-image" /&gt;
+        /// </param>
+        /// <param name="inferenceConfig"> Defines configuration specific to inference. </param>
+        /// <param name="osType"> The type of operating system. </param>
+        /// <param name="provisioningState"> Provisioning state for the environment version. </param>
+        /// <param name="stage"> Stage in the environment lifecycle assigned to this environment. </param>
+        /// <returns> A new <see cref="Models.EnvironmentVersionProperties"/> instance for mocking. </returns>
+        public static EnvironmentVersionProperties EnvironmentVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, AutoRebuildSetting? autoRebuild = default, BuildContext build = default, string condaFile = default, EnvironmentType? environmentType = default, string image = default, InferenceContainerProperties inferenceConfig = default, OperatingSystemType? osType = default, AssetProvisioningState? provisioningState = default, string stage = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new EnvironmentVersionProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isAnonymous,
+                isArchived,
+                autoRebuild,
+                build,
+                condaFile,
+                environmentType,
+                image,
+                inferenceConfig,
+                osType,
+                provisioningState,
+                stage);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.ModelContainerData"/> instance for mocking. </returns>
+        public static ModelContainerData ModelContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ModelContainerProperties properties = default)
+        {
+            return new ModelContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> The ModelContainerProperties. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="provisioningState"> Provisioning state for the model container. </param>
+        /// <returns> A new <see cref="Models.ModelContainerProperties"/> instance for mocking. </returns>
+        public static ModelContainerProperties ModelContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ModelContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                provisioningState);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.ModelVersionData"/> instance for mocking. </returns>
+        public static ModelVersionData ModelVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ModelVersionProperties properties = default)
+        {
+            return new ModelVersionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Model asset version details. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="flavors"> Mapping of model flavors to their properties. </param>
+        /// <param name="jobName"> Name of the training job which produced this model. </param>
+        /// <param name="modelType"> The storage format for this entity. Used for NCD. </param>
+        /// <param name="modelUri"> The URI path to the model contents. </param>
+        /// <param name="provisioningState"> Provisioning state for the model version. </param>
+        /// <param name="stage"> Stage in the model lifecycle assigned to this model. </param>
+        /// <param name="datasets"> Array of dataset references. </param>
+        /// <returns> A new <see cref="Models.ModelVersionProperties"/> instance for mocking. </returns>
+        public static ModelVersionProperties ModelVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, IDictionary<string, FlavorData> flavors = default, string jobName = default, string modelType = default, string modelUri = default, AssetProvisioningState? provisioningState = default, string stage = default, IEnumerable<DatasetReference> datasets = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            flavors ??= new ChangeTrackingDictionary<string, FlavorData>();
+            datasets ??= new ChangeTrackingList<DatasetReference>();
+
+            return new ModelVersionProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isAnonymous,
+                isArchived,
+                flavors,
+                jobName,
+                modelType,
+                modelUri,
+                provisioningState,
+                stage,
+                datasets.ToList());
+        }
+
+        /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="MachineLearning.BatchEndpointData"/> instance for mocking. </returns>
+        public static BatchEndpointData BatchEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BatchEndpointProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchEndpointData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                tags,
+                location,
+                properties,
+                identity,
+                kind,
+                sku);
+        }
+
+        /// <param name="authMode"> [Required] The authentication method for invoking the endpoint (data plane operation). Use 'Key' for key-based authentication. Use 'AMLToken' for Azure Machine Learning token-based authentication. Use 'AADToken' for Microsoft Entra token-based authentication. </param>
+        /// <param name="description"> Description of the inference endpoint. </param>
+        /// <param name="keys">
+        /// EndpointAuthKeys to set initially on an Endpoint.
+        /// This property will always be returned as null. AuthKey values must be retrieved using the ListKeys API.
+        /// </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="scoringUri"> Endpoint URI. </param>
+        /// <param name="swaggerUri"> Endpoint Swagger URI. </param>
+        /// <param name="defaultsDeploymentName">
+        /// Name of the deployment that will be default for the endpoint.
+        /// This deployment will end up getting 100% traffic when the endpoint scoring URL is invoked.
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state for the endpoint. </param>
+        /// <returns> A new <see cref="Models.BatchEndpointProperties"/> instance for mocking. </returns>
+        public static BatchEndpointProperties BatchEndpointProperties(EndpointAuthMode authMode = default, string description = default, EndpointAuthKeys keys = default, IDictionary<string, string> properties = default, Uri scoringUri = default, Uri swaggerUri = default, string defaultsDeploymentName = default, MachineLearningEndpointProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchEndpointProperties(
+                authMode,
+                description,
+                keys,
+                properties,
+                scoringUri,
+                swaggerUri,
+                additionalBinaryDataProperties: null,
+                defaultsDeploymentName is null ? default : new BatchEndpointDefaults(defaultsDeploymentName, null),
+                provisioningState);
+        }
+
+        /// <summary> Inference Endpoint base definition. </summary>
+        /// <param name="authMode"> [Required] The authentication method for invoking the endpoint (data plane operation). Use 'Key' for key-based authentication. Use 'AMLToken' for Azure Machine Learning token-based authentication. Use 'AADToken' for Microsoft Entra token-based authentication. </param>
+        /// <param name="description"> Description of the inference endpoint. </param>
+        /// <param name="keys">
+        /// EndpointAuthKeys to set initially on an Endpoint.
+        /// This property will always be returned as null. AuthKey values must be retrieved using the ListKeys API.
+        /// </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="scoringUri"> Endpoint URI. </param>
+        /// <param name="swaggerUri"> Endpoint Swagger URI. </param>
+        /// <returns> A new <see cref="Models.EndpointPropertiesBase"/> instance for mocking. </returns>
+        public static EndpointPropertiesBase EndpointPropertiesBase(EndpointAuthMode authMode = default, string description = default, EndpointAuthKeys keys = default, IDictionary<string, string> properties = default, Uri scoringUri = default, Uri swaggerUri = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new EndpointPropertiesBase(
+                authMode,
+                description,
+                keys,
+                properties,
+                scoringUri,
+                swaggerUri,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <returns> A new <see cref="Models.PartialMinimalTrackedResourceWithIdentity"/> instance for mocking. </returns>
+        public static PartialMinimalTrackedResourceWithIdentity PartialMinimalTrackedResourceWithIdentity(IDictionary<string, string> tags = default, PartialManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new PartialMinimalTrackedResourceWithIdentity(tags, additionalBinaryDataProperties: null, identity);
+        }
+
+        /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
+        /// <param name="type"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="userAssignedIdentities"> The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. </param>
+        /// <returns> A new <see cref="Models.PartialManagedServiceIdentity"/> instance for mocking. </returns>
+        public static PartialManagedServiceIdentity PartialManagedServiceIdentity(ManagedServiceIdentityType? @type = default, IDictionary<string, BinaryData> userAssignedIdentities = default)
+        {
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new PartialManagedServiceIdentity(@type, userAssignedIdentities, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.PartialMinimalTrackedResource"/> instance for mocking. </returns>
+        public static PartialMinimalTrackedResource PartialMinimalTrackedResource(IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new PartialMinimalTrackedResource(tags, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="MachineLearning.BatchDeploymentData"/> instance for mocking. </returns>
+        public static BatchDeploymentData BatchDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BatchDeploymentProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchDeploymentData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                tags,
+                location,
+                properties,
+                identity,
+                kind,
+                sku);
+        }
+
+        /// <summary> Batch inference settings per deployment. </summary>
+        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
+        /// <param name="description"> Description of the endpoint deployment. </param>
+        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
+        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="compute"> Compute target for batch inference operation. </param>
+        /// <param name="deploymentConfiguration"> Properties relevant to different deployment types. </param>
+        /// <param name="errorThreshold">
+        /// Error threshold, if the error count for the entire input goes above this value,
+        /// the batch inference will be aborted. Range is [-1, int.MaxValue].
+        /// For FileDataset, this value is the count of file failures.
+        /// For TabularDataset, this value is the count of record failures.
+        /// If set to -1 (the lower bound), all failures during batch inference will be ignored.
+        /// </param>
+        /// <param name="loggingLevel">
+        /// Log verbosity for batch inferencing.
+        /// Increasing verbosity order for logging is : Warning, Info and Debug.
+        /// The default value is Info.
+        /// </param>
+        /// <param name="maxConcurrencyPerInstance"> Indicates maximum number of parallelism per instance. </param>
+        /// <param name="miniBatchSize">
+        /// Size of the mini-batch passed to each batch invocation.
+        /// For FileDataset, this is the number of files per mini-batch.
+        /// For TabularDataset, this is the size of the records in bytes, per mini-batch.
+        /// </param>
+        /// <param name="model"> Reference to the model asset for the endpoint deployment. </param>
+        /// <param name="outputAction"> Enum to determine how batch inferencing will handle output. </param>
+        /// <param name="outputFileName"> Customized output file name for append_row output action. </param>
+        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
+        /// <param name="resources">
+        /// Indicates compute configuration for the job.
+        /// If not provided, will default to the defaults defined in ResourceConfiguration.
+        /// </param>
+        /// <param name="retrySettings">
+        /// Retry Settings for the batch inference operation.
+        /// If not provided, will default to the defaults defined in BatchRetrySettings.
+        /// </param>
+        /// <returns> A new <see cref="Models.BatchDeploymentProperties"/> instance for mocking. </returns>
+        public static BatchDeploymentProperties BatchDeploymentProperties(CodeConfiguration codeConfiguration = default, string description = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, string> properties = default, string compute = default, BatchDeploymentConfiguration deploymentConfiguration = default, int? errorThreshold = default, BatchLoggingLevel? loggingLevel = default, int? maxConcurrencyPerInstance = default, long? miniBatchSize = default, AssetReferenceBase model = default, BatchOutputAction? outputAction = default, string outputFileName = default, DeploymentProvisioningState? provisioningState = default, DeploymentResourceConfiguration resources = default, BatchRetrySettings retrySettings = default)
+        {
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchDeploymentProperties(
+                codeConfiguration,
+                description,
+                environmentId,
+                environmentVariables,
+                properties,
+                additionalBinaryDataProperties: null,
+                compute,
+                deploymentConfiguration,
+                errorThreshold,
+                loggingLevel,
+                maxConcurrencyPerInstance,
+                miniBatchSize,
+                model,
+                outputAction,
+                outputFileName,
+                provisioningState,
+                resources,
+                retrySettings);
+        }
+
+        /// <param name="partialBatchDeploymentDescription"> Description of the endpoint deployment. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.BatchDeploymentPatch"/> instance for mocking. </returns>
+        public static BatchDeploymentPatch BatchDeploymentPatch(string partialBatchDeploymentDescription = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchDeploymentPatch(partialBatchDeploymentDescription is null ? default : new PartialBatchDeployment(partialBatchDeploymentDescription, null), tags, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.CapabilityHostData"/> instance for mocking. </returns>
+        public static CapabilityHostData CapabilityHostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CapabilityHostProperties properties = default)
+        {
+            return new CapabilityHostData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> The CapabilityHostProperties. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="acaEnvironmentConnections"> List of Aca Environment connections. </param>
+        /// <param name="aiServicesConnections"> List of AI services connections. </param>
+        /// <param name="capabilityHostKind"> Kind of this capability host. </param>
+        /// <param name="customerSubnet"> Customer subnet info to help set up this capability host. </param>
+        /// <param name="provisioningState"> Provisioning state for the CapabilityHost. </param>
+        /// <param name="storageConnections"> List of Storage connections. </param>
+        /// <param name="threadStorageConnections"> List of Thread storage connections. </param>
+        /// <param name="vectorStoreConnections"> List of VectorStore connections. </param>
+        /// <param name="messages"> List of messages containing errors. </param>
+        /// <returns> A new <see cref="Models.CapabilityHostProperties"/> instance for mocking. </returns>
+        public static CapabilityHostProperties CapabilityHostProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, IEnumerable<string> acaEnvironmentConnections = default, IEnumerable<string> aiServicesConnections = default, CapabilityHostKind? capabilityHostKind = default, string customerSubnet = default, CapabilityHostProvisioningState? provisioningState = default, IEnumerable<string> storageConnections = default, IEnumerable<string> threadStorageConnections = default, IEnumerable<string> vectorStoreConnections = default, IEnumerable<string> messages = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            acaEnvironmentConnections ??= new ChangeTrackingList<string>();
+            aiServicesConnections ??= new ChangeTrackingList<string>();
+            storageConnections ??= new ChangeTrackingList<string>();
+            threadStorageConnections ??= new ChangeTrackingList<string>();
+            vectorStoreConnections ??= new ChangeTrackingList<string>();
+            messages ??= new ChangeTrackingList<string>();
+
+            return new CapabilityHostProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                acaEnvironmentConnections.ToList(),
+                aiServicesConnections.ToList(),
+                capabilityHostKind,
+                customerSubnet,
+                provisioningState,
+                storageConnections.ToList(),
+                threadStorageConnections.ToList(),
+                vectorStoreConnections.ToList(),
+                messages.ToList());
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.DatastoreData"/> instance for mocking. </returns>
+        public static DatastoreData DatastoreData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatastoreProperties properties = default)
+        {
+            return new DatastoreData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary>
+        /// Base definition for datastore contents configuration.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AzureBlobDatastore"/>, <see cref="Models.AzureDataLakeGen1Datastore"/>, <see cref="Models.AzureDataLakeGen2Datastore"/>, <see cref="Models.AzureFileDatastore"/>, and <see cref="Models.OneLakeDatastore"/>.
+        /// </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="credentials"> [Required] Account credentials. </param>
+        /// <param name="datastoreType"> Enum to determine the datastore contents type. </param>
+        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
+        /// <returns> A new <see cref="Models.DatastoreProperties"/> instance for mocking. </returns>
+        public static DatastoreProperties DatastoreProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, MachineLearningDatastoreCredentials credentials = default, string datastoreType = default, bool? isDefault = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new UnknownDatastoreProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                credentials,
+                new DatastoreType(datastoreType),
+                isDefault);
+        }
+
+        /// <summary> Azure Blob datastore configuration. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="credentials"> [Required] Account credentials. </param>
+        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
+        /// <param name="resourceGroup"> Azure Resource Group name. </param>
+        /// <param name="subscriptionId"> Azure Subscription Id. </param>
+        /// <param name="accountName"> Storage account name. </param>
+        /// <param name="containerName"> Storage account container name. </param>
+        /// <param name="endpoint"> Azure cloud endpoint for the storage account. </param>
+        /// <param name="protocol"> Protocol used to communicate with the storage account. </param>
+        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
+        /// <returns> A new <see cref="Models.AzureBlobDatastore"/> instance for mocking. </returns>
+        public static AzureBlobDatastore AzureBlobDatastore(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, MachineLearningDatastoreCredentials credentials = default, bool? isDefault = default, string resourceGroup = default, string subscriptionId = default, string accountName = default, string containerName = default, string endpoint = default, string protocol = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AzureBlobDatastore(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                credentials,
+                DatastoreType.AzureBlob,
+                isDefault,
+                resourceGroup,
+                subscriptionId,
+                accountName,
+                containerName,
+                endpoint,
+                protocol,
+                serviceDataAccessAuthIdentity);
+        }
+
+        /// <summary> Azure Data Lake Gen1 datastore configuration. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="credentials"> [Required] Account credentials. </param>
+        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
+        /// <param name="resourceGroup"> Azure Resource Group name. </param>
+        /// <param name="subscriptionId"> Azure Subscription Id. </param>
+        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
+        /// <param name="storeName"> [Required] Azure Data Lake store name. </param>
+        /// <returns> A new <see cref="Models.AzureDataLakeGen1Datastore"/> instance for mocking. </returns>
+        public static AzureDataLakeGen1Datastore AzureDataLakeGen1Datastore(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, MachineLearningDatastoreCredentials credentials = default, bool? isDefault = default, string resourceGroup = default, string subscriptionId = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default, string storeName = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AzureDataLakeGen1Datastore(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                credentials,
+                DatastoreType.AzureDataLakeGen1,
+                isDefault,
+                resourceGroup,
+                subscriptionId,
+                serviceDataAccessAuthIdentity,
+                storeName);
+        }
+
+        /// <summary> Azure Data Lake Gen2 datastore configuration. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="credentials"> [Required] Account credentials. </param>
+        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
+        /// <param name="resourceGroup"> Azure Resource Group name. </param>
+        /// <param name="subscriptionId"> Azure Subscription Id. </param>
+        /// <param name="accountName"> [Required] Storage account name. </param>
+        /// <param name="endpoint"> Azure cloud endpoint for the storage account. </param>
+        /// <param name="filesystem"> [Required] The name of the Data Lake Gen2 filesystem. </param>
+        /// <param name="protocol"> Protocol used to communicate with the storage account. </param>
+        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
+        /// <returns> A new <see cref="Models.AzureDataLakeGen2Datastore"/> instance for mocking. </returns>
+        public static AzureDataLakeGen2Datastore AzureDataLakeGen2Datastore(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, MachineLearningDatastoreCredentials credentials = default, bool? isDefault = default, string resourceGroup = default, string subscriptionId = default, string accountName = default, string endpoint = default, string filesystem = default, string protocol = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AzureDataLakeGen2Datastore(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                credentials,
+                DatastoreType.AzureDataLakeGen2,
+                isDefault,
+                resourceGroup,
+                subscriptionId,
+                accountName,
+                endpoint,
+                filesystem,
+                protocol,
+                serviceDataAccessAuthIdentity);
+        }
+
+        /// <summary> Azure File datastore configuration. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="credentials"> [Required] Account credentials. </param>
+        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
+        /// <param name="resourceGroup"> Azure Resource Group name. </param>
+        /// <param name="subscriptionId"> Azure Subscription Id. </param>
+        /// <param name="accountName"> [Required] Storage account name. </param>
+        /// <param name="endpoint"> Azure cloud endpoint for the storage account. </param>
+        /// <param name="fileShareName"> [Required] The name of the Azure file share that the datastore points to. </param>
+        /// <param name="protocol"> Protocol used to communicate with the storage account. </param>
+        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
+        /// <returns> A new <see cref="Models.AzureFileDatastore"/> instance for mocking. </returns>
+        public static AzureFileDatastore AzureFileDatastore(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, MachineLearningDatastoreCredentials credentials = default, bool? isDefault = default, string resourceGroup = default, string subscriptionId = default, string accountName = default, string endpoint = default, string fileShareName = default, string protocol = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AzureFileDatastore(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                credentials,
+                DatastoreType.AzureFile,
+                isDefault,
+                resourceGroup,
+                subscriptionId,
+                accountName,
+                endpoint,
+                fileShareName,
+                protocol,
+                serviceDataAccessAuthIdentity);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.FeaturesetContainerData"/> instance for mocking. </returns>
+        public static FeaturesetContainerData FeaturesetContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FeaturesetContainerProperties properties = default)
+        {
+            return new FeaturesetContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> DTO object representing feature set. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="provisioningState"> Provisioning state for the featureset container. </param>
+        /// <returns> A new <see cref="Models.FeaturesetContainerProperties"/> instance for mocking. </returns>
+        public static FeaturesetContainerProperties FeaturesetContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new FeaturesetContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                provisioningState);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.FeatureData"/> instance for mocking. </returns>
+        public static FeatureData FeatureData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FeatureProperties properties = default)
+        {
+            return new FeatureData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> DTO object representing feature. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="dataType"> Specifies type. </param>
+        /// <param name="featureName"> Specifies name. </param>
+        /// <returns> A new <see cref="Models.FeatureProperties"/> instance for mocking. </returns>
+        public static FeatureProperties FeatureProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, FeatureDataType? dataType = default, string featureName = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new FeatureProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                dataType,
+                featureName);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.FeaturesetVersionData"/> instance for mocking. </returns>
+        public static FeaturesetVersionData FeaturesetVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FeaturesetVersionProperties properties = default)
+        {
+            return new FeaturesetVersionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="entities"> Specifies list of entities. </param>
+        /// <param name="materializationSettings"> Specifies the materialization settings. </param>
+        /// <param name="provisioningState"> Provisioning state for the featureset version container. </param>
+        /// <param name="specificationPath"> Specifies the spec path. </param>
+        /// <param name="stage"> Specifies the asset stage. </param>
+        /// <returns> A new <see cref="Models.FeaturesetVersionProperties"/> instance for mocking. </returns>
+        public static FeaturesetVersionProperties FeaturesetVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, IEnumerable<string> entities = default, MaterializationSettings materializationSettings = default, AssetProvisioningState? provisioningState = default, string specificationPath = default, string stage = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            entities ??= new ChangeTrackingList<string>();
+
+            return new FeaturesetVersionProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isAnonymous,
+                isArchived,
+                entities.ToList(),
+                materializationSettings,
+                provisioningState,
+                specificationPath is null ? default : new FeaturesetSpecification(specificationPath, null),
+                stage);
+        }
+
+        /// <summary> The RecurrenceSchedule. </summary>
+        /// <param name="hours"> [Required] List of hours for the schedule. </param>
+        /// <param name="minutes"> [Required] List of minutes for the schedule. </param>
+        /// <param name="monthDays"> List of month days for the schedule. </param>
+        /// <param name="weekDays"> List of days for the schedule. </param>
+        /// <returns> A new <see cref="Models.RecurrenceSchedule"/> instance for mocking. </returns>
+        public static RecurrenceSchedule RecurrenceSchedule(IEnumerable<int> hours = default, IEnumerable<int> minutes = default, IEnumerable<int> monthDays = default, IEnumerable<WeekDay> weekDays = default)
+        {
+            hours ??= new ChangeTrackingList<int>();
+            minutes ??= new ChangeTrackingList<int>();
+            monthDays ??= new ChangeTrackingList<int>();
+            weekDays ??= new ChangeTrackingList<WeekDay>();
+
+            return new RecurrenceSchedule(hours.ToList(), minutes.ToList(), monthDays.ToList(), weekDays.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <param name="dataAvailabilityStatus"> Specified the data availability status that you want to backfill. </param>
+        /// <param name="description"> Specifies description. </param>
+        /// <param name="displayName"> Specifies description. </param>
+        /// <param name="featureWindow"> Specifies the backfill feature window to be materialized. </param>
+        /// <param name="jobId"> Specify the jobId to retry the failed materialization. </param>
+        /// <param name="properties"> Specifies the properties. </param>
+        /// <param name="resourceInstanceType"> Specifies the instance type. </param>
+        /// <param name="sparkConfiguration"> Specifies the spark compute settings. </param>
+        /// <param name="tags"> Specifies the tags. </param>
+        /// <returns> A new <see cref="Models.FeaturesetVersionBackfillRequest"/> instance for mocking. </returns>
+        public static FeaturesetVersionBackfillRequest FeaturesetVersionBackfillRequest(IEnumerable<DataAvailabilityStatus> dataAvailabilityStatus = default, string description = default, string displayName = default, FeatureWindow featureWindow = default, string jobId = default, IDictionary<string, string> properties = default, string resourceInstanceType = default, IDictionary<string, string> sparkConfiguration = default, IDictionary<string, string> tags = default)
+        {
+            dataAvailabilityStatus ??= new ChangeTrackingList<DataAvailabilityStatus>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            sparkConfiguration ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new FeaturesetVersionBackfillRequest(
+                dataAvailabilityStatus.ToList(),
+                description,
+                displayName,
+                featureWindow,
+                jobId,
+                properties,
+                resourceInstanceType is null ? default : new MaterializationComputeResource(resourceInstanceType, null),
+                sparkConfiguration,
+                tags,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Response payload for creating a backfill request for a given feature set version. </summary>
+        /// <param name="jobIds"> List of jobs submitted as part of the backfill request. </param>
+        /// <returns> A new <see cref="Models.FeaturesetVersionBackfillResponse"/> instance for mocking. </returns>
+        public static FeaturesetVersionBackfillResponse FeaturesetVersionBackfillResponse(IEnumerable<string> jobIds = default)
+        {
+            jobIds ??= new ChangeTrackingList<string>();
+
+            return new FeaturesetVersionBackfillResponse(jobIds.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.FeaturestoreEntityContainerData"/> instance for mocking. </returns>
+        public static FeaturestoreEntityContainerData FeaturestoreEntityContainerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FeaturestoreEntityContainerProperties properties = default)
+        {
+            return new FeaturestoreEntityContainerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> DTO object representing feature entity. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="latestVersion"> The latest version inside this container. </param>
+        /// <param name="nextVersion"> The next auto incremental version. </param>
+        /// <param name="provisioningState"> Provisioning state for the featurestore entity container. </param>
+        /// <returns> A new <see cref="Models.FeaturestoreEntityContainerProperties"/> instance for mocking. </returns>
+        public static FeaturestoreEntityContainerProperties FeaturestoreEntityContainerProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isArchived = default, string latestVersion = default, string nextVersion = default, AssetProvisioningState? provisioningState = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new FeaturestoreEntityContainerProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isArchived,
+                latestVersion,
+                nextVersion,
+                provisioningState);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.FeaturestoreEntityVersionData"/> instance for mocking. </returns>
+        public static FeaturestoreEntityVersionData FeaturestoreEntityVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FeaturestoreEntityVersionProperties properties = default)
+        {
+            return new FeaturestoreEntityVersionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> DTO object representing feature entity version. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="indexColumns"> Specifies index columns. </param>
+        /// <param name="provisioningState"> Provisioning state for the featurestore entity version. </param>
+        /// <param name="stage"> Specifies the asset stage. </param>
+        /// <returns> A new <see cref="Models.FeaturestoreEntityVersionProperties"/> instance for mocking. </returns>
+        public static FeaturestoreEntityVersionProperties FeaturestoreEntityVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, IEnumerable<IndexColumn> indexColumns = default, AssetProvisioningState? provisioningState = default, string stage = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            indexColumns ??= new ChangeTrackingList<IndexColumn>();
+
+            return new FeaturestoreEntityVersionProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                isAnonymous,
+                isArchived,
+                indexColumns.ToList(),
+                provisioningState,
+                stage);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.MarketplaceSubscriptionData"/> instance for mocking. </returns>
+        public static MarketplaceSubscriptionData MarketplaceSubscriptionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MarketplaceSubscriptionProperties properties = default)
+        {
+            return new MarketplaceSubscriptionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> The MarketplaceSubscriptionProperties. </summary>
+        /// <param name="marketplacePlan"> Marketplace Plan associated with the Marketplace Subscription. </param>
+        /// <param name="marketplaceSubscriptionStatus"> Current status of the Marketplace Subscription. </param>
+        /// <param name="modelId"> [Required] Target Marketplace Model ID to create a Marketplace Subscription for. </param>
+        /// <param name="provisioningState"> Provisioning State of the Marketplace Subscription. </param>
+        /// <returns> A new <see cref="Models.MarketplaceSubscriptionProperties"/> instance for mocking. </returns>
+        public static MarketplaceSubscriptionProperties MarketplaceSubscriptionProperties(MarketplacePlan marketplacePlan = default, MarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, string modelId = default, MarketplaceSubscriptionProvisioningState? provisioningState = default)
+        {
+            return new MarketplaceSubscriptionProperties(marketplacePlan, marketplaceSubscriptionStatus, modelId, provisioningState, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The MarketplacePlan. </summary>
+        /// <param name="offerId"> The identifying name of the Offer of the Marketplace Plan. </param>
+        /// <param name="planId"> The identifying name of the Plan of the Marketplace Plan. </param>
+        /// <param name="publisherId"> The identifying name of the Publisher of the Marketplace Plan. </param>
+        /// <returns> A new <see cref="Models.MarketplacePlan"/> instance for mocking. </returns>
+        public static MarketplacePlan MarketplacePlan(string offerId = default, string planId = default, string publisherId = default)
+        {
+            return new MarketplacePlan(offerId, planId, publisherId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="MachineLearning.OnlineEndpointData"/> instance for mocking. </returns>
+        public static OnlineEndpointData OnlineEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OnlineEndpointProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new OnlineEndpointData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                tags,
+                location,
+                properties,
+                identity,
+                kind,
+                sku);
+        }
+
+        /// <summary> Online endpoint configuration. </summary>
+        /// <param name="authMode"> [Required] The authentication method for invoking the endpoint (data plane operation). Use 'Key' for key-based authentication. Use 'AMLToken' for Azure Machine Learning token-based authentication. Use 'AADToken' for Microsoft Entra token-based authentication. </param>
+        /// <param name="description"> Description of the inference endpoint. </param>
+        /// <param name="keys">
+        /// EndpointAuthKeys to set initially on an Endpoint.
+        /// This property will always be returned as null. AuthKey values must be retrieved using the ListKeys API.
+        /// </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="scoringUri"> Endpoint URI. </param>
+        /// <param name="swaggerUri"> Endpoint Swagger URI. </param>
+        /// <param name="compute">
+        /// ARM resource ID of the compute if it exists.
+        /// optional
+        /// </param>
+        /// <param name="mirrorTraffic"> Percentage of traffic to be mirrored to each deployment without using returned scoring. Traffic values need to sum to utmost 50. </param>
+        /// <param name="provisioningState"> Provisioning state for the endpoint. </param>
+        /// <param name="publicNetworkAccess"> Enum to determine whether PublicNetworkAccess is Enabled or Disabled. </param>
+        /// <param name="traffic"> Percentage of traffic from endpoint to divert to each deployment. Traffic values need to sum to 100. </param>
+        /// <returns> A new <see cref="Models.OnlineEndpointProperties"/> instance for mocking. </returns>
+        public static OnlineEndpointProperties OnlineEndpointProperties(EndpointAuthMode authMode = default, string description = default, EndpointAuthKeys keys = default, IDictionary<string, string> properties = default, Uri scoringUri = default, Uri swaggerUri = default, string compute = default, IDictionary<string, int> mirrorTraffic = default, MachineLearningEndpointProvisioningState? provisioningState = default, PublicNetworkAccessType? publicNetworkAccess = default, IDictionary<string, int> traffic = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            mirrorTraffic ??= new ChangeTrackingDictionary<string, int>();
+            traffic ??= new ChangeTrackingDictionary<string, int>();
+
+            return new OnlineEndpointProperties(
+                authMode,
+                description,
+                keys,
+                properties,
+                scoringUri,
+                swaggerUri,
+                additionalBinaryDataProperties: null,
+                compute,
+                mirrorTraffic,
+                provisioningState,
+                publicNetworkAccess,
+                traffic);
+        }
+
+        /// <summary> The RegenerateEndpointKeysRequest. </summary>
+        /// <param name="keyType"> [Required] Specification for which type of key to generate. Primary or Secondary. </param>
+        /// <param name="keyValue"> The value the key is set to. </param>
+        /// <returns> A new <see cref="Models.RegenerateEndpointKeysRequest"/> instance for mocking. </returns>
+        public static RegenerateEndpointKeysRequest RegenerateEndpointKeysRequest(KeyType keyType = default, string keyValue = default)
+        {
+            return new RegenerateEndpointKeysRequest(keyType, keyValue, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Service Token. </summary>
+        /// <param name="accessToken"> Access token for endpoint authentication. </param>
+        /// <param name="expiryTimeUtc"> Access token expiry time (UTC). </param>
+        /// <param name="refreshAfterTimeUtc"> Refresh access token after time (UTC). </param>
+        /// <param name="tokenType"> Access token type. </param>
+        /// <returns> A new <see cref="Models.EndpointAuthToken"/> instance for mocking. </returns>
+        public static EndpointAuthToken EndpointAuthToken(string accessToken = default, long? expiryTimeUtc = default, long? refreshAfterTimeUtc = default, string tokenType = default)
+        {
+            return new EndpointAuthToken(accessToken, expiryTimeUtc, refreshAfterTimeUtc, tokenType, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="MachineLearning.OnlineDeploymentData"/> instance for mocking. </returns>
+        public static OnlineDeploymentData OnlineDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OnlineDeploymentProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new OnlineDeploymentData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                tags,
+                location,
+                properties,
+                identity,
+                kind,
+                sku);
+        }
+
+        /// <summary>
+        /// The OnlineDeploymentProperties.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.KubernetesOnlineDeployment"/> and <see cref="Models.ManagedOnlineDeployment"/>.
+        /// </summary>
+        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
+        /// <param name="description"> Description of the endpoint deployment. </param>
+        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
+        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="appInsightsEnabled"> If true, enables Application Insights logging. </param>
+        /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
+        /// <param name="egressPublicNetworkAccess"> Enum to determine whether PublicNetworkAccess is Enabled or Disabled for egress of a deployment. </param>
+        /// <param name="endpointComputeType"> [Required] The compute type of the endpoint. </param>
+        /// <param name="instanceType"> Compute instance type. Default: Standard_F4s_v2. </param>
+        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
+        /// <param name="model"> The URI path to the model. </param>
+        /// <param name="modelMountPath"> The path to mount the model in custom container. </param>
+        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
+        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
+        /// <param name="requestSettings"> Request settings for the deployment. </param>
+        /// <param name="scaleSettings">
+        /// Scale settings for the deployment.
+        /// If it is null or not provided,
+        /// it defaults to TargetUtilizationScaleSettings for KubernetesOnlineDeployment
+        /// and to DefaultScaleSettings for ManagedOnlineDeployment.
+        /// </param>
+        /// <param name="startupProbe"> Startup probe verify whether an application within a container has started successfully. </param>
+        /// <returns> A new <see cref="Models.OnlineDeploymentProperties"/> instance for mocking. </returns>
+        public static OnlineDeploymentProperties OnlineDeploymentProperties(CodeConfiguration codeConfiguration = default, string description = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, string> properties = default, bool? appInsightsEnabled = default, DataCollector dataCollector = default, EgressPublicNetworkAccessType? egressPublicNetworkAccess = default, string endpointComputeType = default, string instanceType = default, ProbeSettings livenessProbe = default, string model = default, string modelMountPath = default, DeploymentProvisioningState? provisioningState = default, ProbeSettings readinessProbe = default, OnlineRequestSettings requestSettings = default, OnlineScaleSettings scaleSettings = default, ProbeSettings startupProbe = default)
+        {
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new UnknownOnlineDeploymentProperties(
+                codeConfiguration,
+                description,
+                environmentId,
+                environmentVariables,
+                properties,
+                additionalBinaryDataProperties: null,
+                appInsightsEnabled,
+                dataCollector,
+                egressPublicNetworkAccess,
+                new EndpointComputeType(endpointComputeType),
+                instanceType,
+                livenessProbe,
+                model,
+                modelMountPath,
+                provisioningState,
+                readinessProbe,
+                requestSettings,
+                scaleSettings,
+                startupProbe);
+        }
+
+        /// <param name="collections">
+        /// [Required] The collection configuration. Each collection has it own configuration to collect model data and the name of collection can be arbitrary string.
+        /// Model data collector can be used for either payload logging or custom logging or both of them. Collection request and response are reserved for payload logging, others are for custom logging.
+        /// </param>
+        /// <param name="requestLoggingCaptureHeaders"> For payload logging, we only collect payload by default. If customers also want to collect the specified headers, they can set them in captureHeaders so that backend will collect those headers along with payload. </param>
+        /// <param name="rollingRate">
+        /// When model data is collected to blob storage, we need to roll the data to different path to avoid logging all of them in a single blob file.
+        /// If the rolling rate is hour, all data will be collected in the blob path /yyyy/MM/dd/HH/.
+        /// If it's day, all data will be collected in blob path /yyyy/MM/dd/.
+        /// The other benefit of rolling path is that model monitoring ui is able to select a time range of data very quickly.
+        /// </param>
+        /// <returns> A new <see cref="Models.DataCollector"/> instance for mocking. </returns>
+        public static DataCollector DataCollector(IDictionary<string, DataCollectionConfiguration> collections = default, IEnumerable<string> requestLoggingCaptureHeaders = default, RollingRateType? rollingRate = default)
+        {
+            collections ??= new ChangeTrackingDictionary<string, DataCollectionConfiguration>();
+
+            return new DataCollector(collections, requestLoggingCaptureHeaders is null ? default : new RequestLogging((requestLoggingCaptureHeaders ?? new ChangeTrackingList<string>()).ToList(), null), rollingRate, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Properties specific to a KubernetesOnlineDeployment. </summary>
+        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
+        /// <param name="description"> Description of the endpoint deployment. </param>
+        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
+        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="appInsightsEnabled"> If true, enables Application Insights logging. </param>
+        /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
+        /// <param name="egressPublicNetworkAccess"> Enum to determine whether PublicNetworkAccess is Enabled or Disabled for egress of a deployment. </param>
+        /// <param name="instanceType"> Compute instance type. Default: Standard_F4s_v2. </param>
+        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
+        /// <param name="model"> The URI path to the model. </param>
+        /// <param name="modelMountPath"> The path to mount the model in custom container. </param>
+        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
+        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
+        /// <param name="requestSettings"> Request settings for the deployment. </param>
+        /// <param name="scaleSettings">
+        /// Scale settings for the deployment.
+        /// If it is null or not provided,
+        /// it defaults to TargetUtilizationScaleSettings for KubernetesOnlineDeployment
+        /// and to DefaultScaleSettings for ManagedOnlineDeployment.
+        /// </param>
+        /// <param name="startupProbe"> Startup probe verify whether an application within a container has started successfully. </param>
+        /// <param name="containerResourceRequirements"> The resource requirements for the container (cpu and memory). </param>
+        /// <returns> A new <see cref="Models.KubernetesOnlineDeployment"/> instance for mocking. </returns>
+        public static KubernetesOnlineDeployment KubernetesOnlineDeployment(CodeConfiguration codeConfiguration = default, string description = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, string> properties = default, bool? appInsightsEnabled = default, DataCollector dataCollector = default, EgressPublicNetworkAccessType? egressPublicNetworkAccess = default, string instanceType = default, ProbeSettings livenessProbe = default, string model = default, string modelMountPath = default, DeploymentProvisioningState? provisioningState = default, ProbeSettings readinessProbe = default, OnlineRequestSettings requestSettings = default, OnlineScaleSettings scaleSettings = default, ProbeSettings startupProbe = default, ContainerResourceRequirements containerResourceRequirements = default)
+        {
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new KubernetesOnlineDeployment(
+                codeConfiguration,
+                description,
+                environmentId,
+                environmentVariables,
+                properties,
+                additionalBinaryDataProperties: null,
+                appInsightsEnabled,
+                dataCollector,
+                egressPublicNetworkAccess,
+                EndpointComputeType.Kubernetes,
+                instanceType,
+                livenessProbe,
+                model,
+                modelMountPath,
+                provisioningState,
+                readinessProbe,
+                requestSettings,
+                scaleSettings,
+                startupProbe,
+                containerResourceRequirements);
+        }
+
+        /// <summary> Properties specific to a ManagedOnlineDeployment. </summary>
+        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
+        /// <param name="description"> Description of the endpoint deployment. </param>
+        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
+        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="appInsightsEnabled"> If true, enables Application Insights logging. </param>
+        /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
+        /// <param name="egressPublicNetworkAccess"> Enum to determine whether PublicNetworkAccess is Enabled or Disabled for egress of a deployment. </param>
+        /// <param name="instanceType"> Compute instance type. Default: Standard_F4s_v2. </param>
+        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
+        /// <param name="model"> The URI path to the model. </param>
+        /// <param name="modelMountPath"> The path to mount the model in custom container. </param>
+        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
+        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
+        /// <param name="requestSettings"> Request settings for the deployment. </param>
+        /// <param name="scaleSettings">
+        /// Scale settings for the deployment.
+        /// If it is null or not provided,
+        /// it defaults to TargetUtilizationScaleSettings for KubernetesOnlineDeployment
+        /// and to DefaultScaleSettings for ManagedOnlineDeployment.
+        /// </param>
+        /// <param name="startupProbe"> Startup probe verify whether an application within a container has started successfully. </param>
+        /// <returns> A new <see cref="Models.ManagedOnlineDeployment"/> instance for mocking. </returns>
+        public static ManagedOnlineDeployment ManagedOnlineDeployment(CodeConfiguration codeConfiguration = default, string description = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, string> properties = default, bool? appInsightsEnabled = default, DataCollector dataCollector = default, EgressPublicNetworkAccessType? egressPublicNetworkAccess = default, string instanceType = default, ProbeSettings livenessProbe = default, string model = default, string modelMountPath = default, DeploymentProvisioningState? provisioningState = default, ProbeSettings readinessProbe = default, OnlineRequestSettings requestSettings = default, OnlineScaleSettings scaleSettings = default, ProbeSettings startupProbe = default)
+        {
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ManagedOnlineDeployment(
+                codeConfiguration,
+                description,
+                environmentId,
+                environmentVariables,
+                properties,
+                additionalBinaryDataProperties: null,
+                appInsightsEnabled,
+                dataCollector,
+                egressPublicNetworkAccess,
+                EndpointComputeType.Managed,
+                instanceType,
+                livenessProbe,
+                model,
+                modelMountPath,
+                provisioningState,
+                readinessProbe,
+                requestSettings,
+                scaleSettings,
+                startupProbe);
+        }
+
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="Models.OnlineDeploymentPatch"/> instance for mocking. </returns>
+        public static OnlineDeploymentPatch OnlineDeploymentPatch(IDictionary<string, string> tags = default, PartialSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new OnlineDeploymentPatch(tags, additionalBinaryDataProperties: null, sku);
+        }
+
+        /// <summary> The DeploymentLogs. </summary>
+        /// <param name="content"> The retrieved online deployment logs. </param>
+        /// <returns> A new <see cref="Models.DeploymentLogs"/> instance for mocking. </returns>
+        public static DeploymentLogs DeploymentLogs(string content = default)
+        {
+            return new DeploymentLogs(content, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Fulfills ARM Contract requirement to list all available SKUS for a resource. </summary>
+        /// <param name="capacity"> Gets or sets the Sku Capacity. </param>
+        /// <param name="resourceType"> The resource type name. </param>
+        /// <param name="sku"> Gets or sets the Sku. </param>
+        /// <returns> A new <see cref="Models.SkuResource"/> instance for mocking. </returns>
+        public static SkuResource SkuResource(SkuCapacity capacity = default, string resourceType = default, SkuSetting sku = default)
+        {
+            return new SkuResource(capacity, resourceType, sku, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> SKU capacity information. </summary>
+        /// <param name="default"> Gets or sets the default capacity. </param>
+        /// <param name="maximum"> Gets or sets the maximum. </param>
+        /// <param name="minimum"> Gets or sets the minimum. </param>
+        /// <param name="scaleType"> Node scaling setting for the compute sku. </param>
+        /// <returns> A new <see cref="Models.SkuCapacity"/> instance for mocking. </returns>
+        public static SkuCapacity SkuCapacity(int? @default = default, int? maximum = default, int? minimum = default, SkuScaleType? scaleType = default)
+        {
+            return new SkuCapacity(@default, maximum, minimum, scaleType, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> SkuSetting fulfills the need for stripped down SKU info in ARM contract. </summary>
+        /// <param name="name"> [Required] The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
+        /// <param name="tier"> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </param>
+        /// <returns> A new <see cref="Models.SkuSetting"/> instance for mocking. </returns>
+        public static SkuSetting SkuSetting(string name = default, MachineLearningSkuTier? tier = default)
+        {
+            return new SkuSetting(name, tier, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.ScheduleData"/> instance for mocking. </returns>
+        public static ScheduleData ScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduleProperties properties = default)
+        {
+            return new ScheduleData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Base definition of a schedule. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="action"> [Required] Specifies the action of the schedule. </param>
+        /// <param name="displayName"> Display name of schedule. </param>
+        /// <param name="isEnabled"> Is the schedule enabled?. </param>
+        /// <param name="provisioningState"> Provisioning state for the schedule. </param>
+        /// <param name="trigger"> [Required] Specifies the trigger details. </param>
+        /// <returns> A new <see cref="Models.ScheduleProperties"/> instance for mocking. </returns>
+        public static ScheduleProperties ScheduleProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ScheduleActionBase action = default, string displayName = default, bool? isEnabled = default, ScheduleProvisioningStatus? provisioningState = default, TriggerBase trigger = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ScheduleProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                action,
+                displayName,
+                isEnabled,
+                provisioningState,
+                trigger);
+        }
+
+        /// <param name="alertNotificationEmails"> The email recipient list which has a limitation of 499 characters in total. </param>
+        /// <param name="computeConfiguration"> [Required] The ARM resource ID of the compute resource to run the monitoring job on. </param>
+        /// <param name="monitoringTarget"> The entities targeted by the monitor. </param>
+        /// <param name="signals"> [Required] The signals to monitor. </param>
+        /// <returns> A new <see cref="Models.MonitorDefinition"/> instance for mocking. </returns>
+        public static MonitorDefinition MonitorDefinition(IEnumerable<string> alertNotificationEmails = default, MonitorComputeConfigurationBase computeConfiguration = default, MonitoringTarget monitoringTarget = default, IDictionary<string, MonitoringSignalBase> signals = default)
+        {
+            signals ??= new ChangeTrackingDictionary<string, MonitoringSignalBase>();
+
+            return new MonitorDefinition(alertNotificationEmails is null ? default : new MonitorNotificationSettings(new MonitorEmailNotificationSettings((alertNotificationEmails ?? new ChangeTrackingList<string>()).ToList(), null), null), computeConfiguration, monitoringTarget, signals, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The CustomMonitoringSignal. </summary>
+        /// <param name="notificationTypes"> The current notification mode for this signal. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="componentId"> [Required] Reference to the component asset used to calculate the custom metrics. </param>
+        /// <param name="inputAssets"> Monitoring assets to take as input. Key is the component input port name, value is the data asset. </param>
+        /// <param name="inputs"> Extra component parameters to take as input. Key is the component literal input port name, value is the parameter value. </param>
+        /// <param name="metricThresholds"> [Required] A list of metrics to calculate and their associated thresholds. </param>
+        /// <returns> A new <see cref="Models.CustomMonitoringSignal"/> instance for mocking. </returns>
+        public static CustomMonitoringSignal CustomMonitoringSignal(IEnumerable<MonitoringNotificationType> notificationTypes = default, IDictionary<string, string> properties = default, string componentId = default, IDictionary<string, MonitoringInputDataBase> inputAssets = default, IDictionary<string, MachineLearningJobInput> inputs = default, IEnumerable<CustomMetricThreshold> metricThresholds = default)
+        {
+            notificationTypes ??= new ChangeTrackingList<MonitoringNotificationType>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            inputAssets ??= new ChangeTrackingDictionary<string, MonitoringInputDataBase>();
+            inputs ??= new ChangeTrackingDictionary<string, MachineLearningJobInput>();
+            metricThresholds ??= new ChangeTrackingList<CustomMetricThreshold>();
+
+            return new CustomMonitoringSignal(
+                notificationTypes.ToList(),
+                properties,
+                MonitoringSignalType.Custom,
+                additionalBinaryDataProperties: null,
+                componentId,
+                inputAssets,
+                inputs,
+                metricThresholds.ToList());
+        }
+
+        /// <summary> The DataDriftMonitoringSignal. </summary>
+        /// <param name="notificationTypes"> The current notification mode for this signal. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="featureDataTypeOverride"> A dictionary that maps feature names to their respective data types. </param>
+        /// <param name="featureImportanceSettings"> The settings for computing feature importance. </param>
+        /// <param name="features"> The feature filter which identifies which feature to calculate drift over. </param>
+        /// <param name="metricThresholds"> [Required] A list of metrics to calculate and their associated thresholds. </param>
+        /// <param name="productionData"> [Required] The data which drift will be calculated for. </param>
+        /// <param name="referenceData"> [Required] The data to calculate drift against. </param>
+        /// <returns> A new <see cref="Models.DataDriftMonitoringSignal"/> instance for mocking. </returns>
+        public static DataDriftMonitoringSignal DataDriftMonitoringSignal(IEnumerable<MonitoringNotificationType> notificationTypes = default, IDictionary<string, string> properties = default, IDictionary<string, MonitoringFeatureDataType> featureDataTypeOverride = default, FeatureImportanceSettings featureImportanceSettings = default, MonitoringFeatureFilterBase features = default, IEnumerable<DataDriftMetricThresholdBase> metricThresholds = default, MonitoringInputDataBase productionData = default, MonitoringInputDataBase referenceData = default)
+        {
+            notificationTypes ??= new ChangeTrackingList<MonitoringNotificationType>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            featureDataTypeOverride ??= new ChangeTrackingDictionary<string, MonitoringFeatureDataType>();
+            metricThresholds ??= new ChangeTrackingList<DataDriftMetricThresholdBase>();
+
+            return new DataDriftMonitoringSignal(
+                notificationTypes.ToList(),
+                properties,
+                MonitoringSignalType.DataDrift,
+                additionalBinaryDataProperties: null,
+                featureDataTypeOverride,
+                featureImportanceSettings,
+                features,
+                metricThresholds.ToList(),
+                productionData,
+                referenceData);
+        }
+
+        /// <summary> The FeatureSubset. </summary>
+        /// <param name="features"> [Required] The list of features to include. </param>
+        /// <returns> A new <see cref="Models.FeatureSubset"/> instance for mocking. </returns>
+        public static FeatureSubset FeatureSubset(IEnumerable<string> features = default)
+        {
+            features ??= new ChangeTrackingList<string>();
+
+            return new FeatureSubset(MonitoringFeatureFilterType.FeatureSubset, additionalBinaryDataProperties: null, features.ToList());
+        }
+
+        /// <summary> The DataQualityMonitoringSignal. </summary>
+        /// <param name="notificationTypes"> The current notification mode for this signal. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="featureDataTypeOverride"> A dictionary that maps feature names to their respective data types. </param>
+        /// <param name="featureImportanceSettings"> The settings for computing feature importance. </param>
+        /// <param name="features"> The features to calculate drift over. </param>
+        /// <param name="metricThresholds"> [Required] A list of metrics to calculate and their associated thresholds. </param>
+        /// <param name="productionData"> [Required] The data produced by the production service which drift will be calculated for. </param>
+        /// <param name="referenceData"> [Required] The data to calculate drift against. </param>
+        /// <returns> A new <see cref="Models.DataQualityMonitoringSignal"/> instance for mocking. </returns>
+        public static DataQualityMonitoringSignal DataQualityMonitoringSignal(IEnumerable<MonitoringNotificationType> notificationTypes = default, IDictionary<string, string> properties = default, IDictionary<string, MonitoringFeatureDataType> featureDataTypeOverride = default, FeatureImportanceSettings featureImportanceSettings = default, MonitoringFeatureFilterBase features = default, IEnumerable<DataQualityMetricThresholdBase> metricThresholds = default, MonitoringInputDataBase productionData = default, MonitoringInputDataBase referenceData = default)
+        {
+            notificationTypes ??= new ChangeTrackingList<MonitoringNotificationType>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            featureDataTypeOverride ??= new ChangeTrackingDictionary<string, MonitoringFeatureDataType>();
+            metricThresholds ??= new ChangeTrackingList<DataQualityMetricThresholdBase>();
+
+            return new DataQualityMonitoringSignal(
+                notificationTypes.ToList(),
+                properties,
+                MonitoringSignalType.DataQuality,
+                additionalBinaryDataProperties: null,
+                featureDataTypeOverride,
+                featureImportanceSettings,
+                features,
+                metricThresholds.ToList(),
+                productionData,
+                referenceData);
+        }
+
+        /// <summary> The FeatureAttributionDriftMonitoringSignal. </summary>
+        /// <param name="notificationTypes"> The current notification mode for this signal. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="featureDataTypeOverride"> A dictionary that maps feature names to their respective data types. </param>
+        /// <param name="featureImportanceSettings"> [Required] The settings for computing feature importance. </param>
+        /// <param name="metricThreshold"> [Required] A list of metrics to calculate and their associated thresholds. </param>
+        /// <param name="productionData"> [Required] The data which drift will be calculated for. </param>
+        /// <param name="referenceData"> [Required] The data to calculate drift against. </param>
+        /// <returns> A new <see cref="Models.FeatureAttributionDriftMonitoringSignal"/> instance for mocking. </returns>
+        public static FeatureAttributionDriftMonitoringSignal FeatureAttributionDriftMonitoringSignal(IEnumerable<MonitoringNotificationType> notificationTypes = default, IDictionary<string, string> properties = default, IDictionary<string, MonitoringFeatureDataType> featureDataTypeOverride = default, FeatureImportanceSettings featureImportanceSettings = default, FeatureAttributionMetricThreshold metricThreshold = default, IEnumerable<MonitoringInputDataBase> productionData = default, MonitoringInputDataBase referenceData = default)
+        {
+            notificationTypes ??= new ChangeTrackingList<MonitoringNotificationType>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            featureDataTypeOverride ??= new ChangeTrackingDictionary<string, MonitoringFeatureDataType>();
+            productionData ??= new ChangeTrackingList<MonitoringInputDataBase>();
+
+            return new FeatureAttributionDriftMonitoringSignal(
+                notificationTypes.ToList(),
+                properties,
+                MonitoringSignalType.FeatureAttributionDrift,
+                additionalBinaryDataProperties: null,
+                featureDataTypeOverride,
+                featureImportanceSettings,
+                metricThreshold,
+                productionData.ToList(),
+                referenceData);
+        }
+
+        /// <summary> The PredictionDriftMonitoringSignal. </summary>
+        /// <param name="notificationTypes"> The current notification mode for this signal. </param>
+        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
+        /// <param name="featureDataTypeOverride"> A dictionary that maps feature names to their respective data types. </param>
+        /// <param name="metricThresholds"> [Required] A list of metrics to calculate and their associated thresholds. </param>
+        /// <param name="productionData"> [Required] The data which drift will be calculated for. </param>
+        /// <param name="referenceData"> [Required] The data to calculate drift against. </param>
+        /// <returns> A new <see cref="Models.PredictionDriftMonitoringSignal"/> instance for mocking. </returns>
+        public static PredictionDriftMonitoringSignal PredictionDriftMonitoringSignal(IEnumerable<MonitoringNotificationType> notificationTypes = default, IDictionary<string, string> properties = default, IDictionary<string, MonitoringFeatureDataType> featureDataTypeOverride = default, IEnumerable<PredictionDriftMetricThresholdBase> metricThresholds = default, MonitoringInputDataBase productionData = default, MonitoringInputDataBase referenceData = default)
+        {
+            notificationTypes ??= new ChangeTrackingList<MonitoringNotificationType>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            featureDataTypeOverride ??= new ChangeTrackingDictionary<string, MonitoringFeatureDataType>();
+            metricThresholds ??= new ChangeTrackingList<PredictionDriftMetricThresholdBase>();
+
+            return new PredictionDriftMonitoringSignal(
+                notificationTypes.ToList(),
+                properties,
+                MonitoringSignalType.PredictionDrift,
+                additionalBinaryDataProperties: null,
+                featureDataTypeOverride,
+                metricThresholds.ToList(),
+                productionData,
+                referenceData);
+        }
+
+        /// <summary> The EndpointScheduleAction. </summary>
+        /// <param name="endpointInvocationDefinition">
+        /// [Required] Defines Schedule action definition details.
+        /// <see href="TBD" />
+        /// </param>
+        /// <returns> A new <see cref="Models.EndpointScheduleAction"/> instance for mocking. </returns>
+        public static EndpointScheduleAction EndpointScheduleAction(IDictionary<string, BinaryData> endpointInvocationDefinition = default)
+        {
+            endpointInvocationDefinition ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new EndpointScheduleAction(ScheduleActionType.InvokeBatchEndpoint, additionalBinaryDataProperties: null, endpointInvocationDefinition);
+        }
+
+        /// <summary>
+        /// Base definition for a job.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AutoMLJob"/>, <see cref="Models.CommandJob"/>, <see cref="Models.PipelineJob"/>, <see cref="Models.SparkJob"/>, and <see cref="Models.SweepJob"/>.
+        /// </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="componentId"> ARM resource ID of the component resource. </param>
+        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
+        /// <param name="displayName"> Display name of job. </param>
+        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
+        /// <param name="identity">
+        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
+        /// Defaults to AmlToken if null.
+        /// </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="jobType"> [Required] Specifies the type of job. </param>
+        /// <param name="notificationSetting"> Notification setting for the job. </param>
+        /// <param name="services">
+        /// List of JobEndpoints.
+        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        /// </param>
+        /// <param name="status"> Status of the job. </param>
+        /// <returns> A new <see cref="Models.JobBaseProperties"/> instance for mocking. </returns>
+        public static JobBaseProperties JobBaseProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, string componentId = default, string computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, string jobType = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+
+            return new UnknownJobBaseProperties(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                new JobType(jobType),
+                notificationSetting,
+                services,
+                status);
+        }
+
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="componentId"> ARM resource ID of the component resource. </param>
+        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
+        /// <param name="displayName"> Display name of job. </param>
+        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
+        /// <param name="identity">
+        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
+        /// Defaults to AmlToken if null.
+        /// </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="notificationSetting"> Notification setting for the job. </param>
+        /// <param name="services">
+        /// List of JobEndpoints.
+        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        /// </param>
+        /// <param name="status"> Status of the job. </param>
+        /// <param name="environmentId">
+        /// The ARM resource ID of the Environment specification for the job.
+        /// This is optional value to provide, if not provided, AutoML will default this to Production AutoML curated environment version when running the job.
+        /// </param>
+        /// <param name="environmentVariables"> Environment variables included in the job. </param>
+        /// <param name="outputs"> Mapping of output data bindings used in the job. </param>
+        /// <param name="queueJobTier"> Enum to determine the job tier. </param>
+        /// <param name="resources"> Compute Resource configuration for the job. </param>
+        /// <param name="taskDetails"> [Required] This represents scenario which can be one of Tables/NLP/Image. </param>
+        /// <returns> A new <see cref="Models.AutoMLJob"/> instance for mocking. </returns>
+        public static AutoMLJob AutoMLJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, string componentId = default, string computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, MachineLearningJobResourceConfiguration resources = default, AutoMLVertical taskDetails = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
+
+            return new AutoMLJob(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                JobType.AutoML,
+                notificationSetting,
+                services,
+                status,
+                environmentId,
+                environmentVariables,
+                outputs,
+                queueJobTier is null ? default : new QueueSettings(queueJobTier, null),
+                resources,
+                taskDetails);
+        }
+
+        /// <summary> The CustomTargetLags. </summary>
+        /// <param name="values"> [Required] Set target lags values. </param>
+        /// <returns> A new <see cref="Models.CustomTargetLags"/> instance for mocking. </returns>
+        public static CustomTargetLags CustomTargetLags(IEnumerable<int> values = default)
+        {
+            values ??= new ChangeTrackingList<int>();
+
+            return new CustomTargetLags(TargetLagsMode.Custom, additionalBinaryDataProperties: null, values.ToList());
+        }
+
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="componentId"> ARM resource ID of the component resource. </param>
+        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
+        /// <param name="displayName"> Display name of job. </param>
+        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
+        /// <param name="identity">
+        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
+        /// Defaults to AmlToken if null.
+        /// </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="notificationSetting"> Notification setting for the job. </param>
+        /// <param name="services">
+        /// List of JobEndpoints.
+        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        /// </param>
+        /// <param name="status"> Status of the job. </param>
+        /// <param name="codeId"> ARM resource ID of the code asset. </param>
+        /// <param name="command"> [Required] The command to execute on startup of the job. eg. "python train.py". </param>
+        /// <param name="distribution"> Distribution configuration of the job. If set, this should be one of Mpi, Tensorflow, PyTorch, or null. </param>
+        /// <param name="environmentId"> [Required] The ARM resource ID of the Environment specification for the job. </param>
+        /// <param name="environmentVariables"> Environment variables included in the job. </param>
+        /// <param name="inputs"> Mapping of input data bindings used in the job. </param>
+        /// <param name="limitsTimeout"> The max run duration in ISO 8601 format, after which the job will be cancelled. Only supports duration with precision as low as Seconds. </param>
+        /// <param name="outputs"> Mapping of output data bindings used in the job. </param>
+        /// <param name="parameters"> Input parameters. </param>
+        /// <param name="queueJobTier"> Enum to determine the job tier. </param>
+        /// <param name="resources"> Compute Resource configuration for the job. </param>
+        /// <returns> A new <see cref="Models.CommandJob"/> instance for mocking. </returns>
+        public static CommandJob CommandJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, string componentId = default, string computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, string codeId = default, string command = default, DistributionConfiguration distribution = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, MachineLearningJobInput> inputs = default, TimeSpan? limitsTimeout = default, IDictionary<string, MachineLearningJobOutput> outputs = default, BinaryData parameters = default, JobTier? queueJobTier = default, MachineLearningJobResourceConfiguration resources = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            inputs ??= new ChangeTrackingDictionary<string, MachineLearningJobInput>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
+
+            return new CommandJob(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                JobType.Command,
+                notificationSetting,
+                services,
+                status,
+                codeId,
+                command,
+                distribution,
+                environmentId,
+                environmentVariables,
+                inputs,
+                limitsTimeout is null ? default : new CommandJobLimits(default, limitsTimeout, null),
+                outputs,
+                parameters,
+                queueJobTier is null ? default : new QueueSettings(queueJobTier, null),
+                resources);
+        }
+
+        /// <summary> Pipeline Job definition: defines generic to MFE attributes. </summary>
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="componentId"> ARM resource ID of the component resource. </param>
+        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
+        /// <param name="displayName"> Display name of job. </param>
+        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
+        /// <param name="identity">
+        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
+        /// Defaults to AmlToken if null.
+        /// </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="notificationSetting"> Notification setting for the job. </param>
+        /// <param name="services">
+        /// List of JobEndpoints.
+        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        /// </param>
+        /// <param name="status"> Status of the job. </param>
+        /// <param name="inputs"> Inputs for the pipeline job. </param>
+        /// <param name="jobs"> Jobs construct the Pipeline Job. </param>
+        /// <param name="outputs"> Outputs for the pipeline job. </param>
+        /// <param name="settings"> Pipeline settings, for things like ContinueRunOnStepFailure etc. </param>
+        /// <param name="sourceJobId"> ARM resource ID of source job. </param>
+        /// <returns> A new <see cref="Models.PipelineJob"/> instance for mocking. </returns>
+        public static PipelineJob PipelineJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, string componentId = default, string computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, BinaryData> jobs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, BinaryData settings = default, string sourceJobId = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            inputs ??= new ChangeTrackingDictionary<string, MachineLearningJobInput>();
+            jobs ??= new ChangeTrackingDictionary<string, BinaryData>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
+
+            return new PipelineJob(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                JobType.Pipeline,
+                notificationSetting,
+                services,
+                status,
+                inputs,
+                jobs,
+                outputs,
+                settings,
+                sourceJobId);
+        }
+
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="componentId"> ARM resource ID of the component resource. </param>
+        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
+        /// <param name="displayName"> Display name of job. </param>
+        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
+        /// <param name="identity">
+        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
+        /// Defaults to AmlToken if null.
+        /// </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="notificationSetting"> Notification setting for the job. </param>
+        /// <param name="services">
+        /// List of JobEndpoints.
+        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        /// </param>
+        /// <param name="status"> Status of the job. </param>
+        /// <param name="archives"> Archive files used in the job. </param>
+        /// <param name="args"> Arguments for the job. </param>
+        /// <param name="codeId"> [Required] arm-id of the code asset. </param>
+        /// <param name="conf"> Spark configured properties. </param>
+        /// <param name="entry"> [Required] The entry to execute on startup of the job. </param>
+        /// <param name="environmentId"> The ARM resource ID of the Environment specification for the job. </param>
+        /// <param name="environmentVariables"> Environment variables included in the job. </param>
+        /// <param name="files"> Files used in the job. </param>
+        /// <param name="inputs"> Mapping of input data bindings used in the job. </param>
+        /// <param name="jars"> Jar files used in the job. </param>
+        /// <param name="outputs"> Mapping of output data bindings used in the job. </param>
+        /// <param name="pyFiles"> Python files used in the job. </param>
+        /// <param name="queueJobTier"> Enum to determine the job tier. </param>
+        /// <param name="resources"> Compute Resource configuration for the job. </param>
+        /// <returns> A new <see cref="Models.SparkJob"/> instance for mocking. </returns>
+        public static SparkJob SparkJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, string componentId = default, string computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, IEnumerable<string> archives = default, string args = default, ResourceIdentifier codeId = default, IDictionary<string, string> conf = default, SparkJobEntry entry = default, ResourceIdentifier environmentId = default, IDictionary<string, string> environmentVariables = default, IEnumerable<string> files = default, IDictionary<string, MachineLearningJobInput> inputs = default, IEnumerable<string> jars = default, IDictionary<string, MachineLearningJobOutput> outputs = default, IEnumerable<string> pyFiles = default, JobTier? queueJobTier = default, SparkResourceConfiguration resources = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            archives ??= new ChangeTrackingList<string>();
+            conf ??= new ChangeTrackingDictionary<string, string>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            files ??= new ChangeTrackingList<string>();
+            inputs ??= new ChangeTrackingDictionary<string, MachineLearningJobInput>();
+            jars ??= new ChangeTrackingList<string>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
+            pyFiles ??= new ChangeTrackingList<string>();
+
+            return new SparkJob(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                JobType.Spark,
+                notificationSetting,
+                services,
+                status,
+                archives.ToList(),
+                args,
+                codeId,
+                conf,
+                entry,
+                environmentId,
+                environmentVariables,
+                files.ToList(),
+                inputs,
+                jars.ToList(),
+                outputs,
+                pyFiles.ToList(),
+                queueJobTier is null ? default : new QueueSettings(queueJobTier, null),
+                resources);
+        }
+
+        /// <param name="description"> The asset description text. </param>
+        /// <param name="properties"> The asset property dictionary. </param>
+        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
+        /// <param name="componentId"> ARM resource ID of the component resource. </param>
+        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
+        /// <param name="displayName"> Display name of job. </param>
+        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
+        /// <param name="identity">
+        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
+        /// Defaults to AmlToken if null.
+        /// </param>
+        /// <param name="isArchived"> Is the asset archived?. </param>
+        /// <param name="notificationSetting"> Notification setting for the job. </param>
+        /// <param name="services">
+        /// List of JobEndpoints.
+        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        /// </param>
+        /// <param name="status"> Status of the job. </param>
+        /// <param name="earlyTermination"> Early termination policies enable canceling poor-performing runs before they complete. </param>
+        /// <param name="inputs"> Mapping of input data bindings used in the job. </param>
+        /// <param name="limits"> Sweep Job limit. </param>
+        /// <param name="objective"> [Required] Optimization objective. </param>
+        /// <param name="outputs"> Mapping of output data bindings used in the job. </param>
+        /// <param name="queueJobTier"> Enum to determine the job tier. </param>
+        /// <param name="samplingAlgorithm"> [Required] The hyperparameter sampling algorithm. </param>
+        /// <param name="searchSpace"> [Required] A dictionary containing each parameter and its distribution. The dictionary key is the name of the parameter. </param>
+        /// <param name="trial"> [Required] Trial component definition. </param>
+        /// <returns> A new <see cref="Models.SweepJob"/> instance for mocking. </returns>
+        public static SweepJob SweepJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, string componentId = default, string computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, EarlyTerminationPolicy earlyTermination = default, IDictionary<string, MachineLearningJobInput> inputs = default, SweepJobLimits limits = default, Objective objective = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, SamplingAlgorithm samplingAlgorithm = default, BinaryData searchSpace = default, TrialComponent trial = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            inputs ??= new ChangeTrackingDictionary<string, MachineLearningJobInput>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
+
+            return new SweepJob(
+                description,
+                properties,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                JobType.Sweep,
+                notificationSetting,
+                services,
+                status,
+                earlyTermination,
+                inputs,
+                limits,
+                objective,
+                outputs,
+                queueJobTier is null ? default : new QueueSettings(queueJobTier, null),
+                samplingAlgorithm,
+                searchSpace,
+                trial);
+        }
+
+        /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="MachineLearning.ServerlessEndpointData"/> instance for mocking. </returns>
+        public static ServerlessEndpointData ServerlessEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ServerlessEndpointProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ServerlessEndpointData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                tags,
+                location,
+                properties,
+                identity,
+                kind,
+                sku);
+        }
+
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="Models.ServerlessEndpointPatch"/> instance for mocking. </returns>
+        public static ServerlessEndpointPatch ServerlessEndpointPatch(IDictionary<string, string> tags = default, PartialManagedServiceIdentity identity = default, PartialSku sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ServerlessEndpointPatch(tags, additionalBinaryDataProperties: null, identity, sku);
+        }
+
+        /// <summary> Machine Learning compute object wrapped into ARM resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="location"> Specifies the location of the resource. </param>
+        /// <param name="tags"> Contains resource tags defined as key/value pairs. </param>
+        /// <param name="sku"> The sku of the workspace. </param>
+        /// <param name="identity"> The identity of the resource. </param>
+        /// <returns> A new <see cref="MachineLearning.ComputeResourceData"/> instance for mocking. </returns>
+        public static ComputeResourceData ComputeResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, Compute properties = default, string location = default, IDictionary<string, string> tags = default, MachineLearningSku sku = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ComputeResourceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties,
+                location,
+                tags,
+                sku,
+                identity);
+        }
+
+        /// <summary>
+        /// Machine Learning compute object.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AKS"/>, <see cref="Models.Kubernetes"/>, <see cref="Models.AmlCompute"/>, <see cref="Models.ComputeInstance"/>, <see cref="Models.VirtualMachine"/>, <see cref="Models.HDInsight"/>, <see cref="Models.DataFactory"/>, <see cref="Models.Databricks"/>, <see cref="Models.DataLakeAnalytics"/>, and <see cref="Models.SynapseSpark"/>.
+        /// </summary>
+        /// <param name="computeType"> The type of compute. </param>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <returns> A new <see cref="Models.Compute"/> instance for mocking. </returns>
+        public static Compute Compute(string computeType = default, string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new UnknownCompute(
+                new ComputeType(computeType),
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A Machine Learning compute based on AKS. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"> AKS properties. </param>
+        /// <returns> A new <see cref="Models.AKS"/> instance for mocking. </returns>
+        public static AKS AKS(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, AKSSchemaProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new AKS(
+                ComputeType.AKS,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> AKS properties. </summary>
+        /// <param name="clusterFqdn"> Cluster full qualified domain name. </param>
+        /// <param name="systemServices"> System services. </param>
+        /// <param name="agentCount"> Number of agents. </param>
+        /// <param name="agentVmSize"> Agent virtual machine size. </param>
+        /// <param name="clusterPurpose"> Intended usage of the cluster. </param>
+        /// <param name="sslConfiguration"> SSL configuration. </param>
+        /// <param name="aksNetworkingConfiguration"> AKS networking configuration for vnet. </param>
+        /// <param name="loadBalancerType"> Load Balancer Type. </param>
+        /// <param name="loadBalancerSubnet"> Load Balancer Subnet. </param>
+        /// <returns> A new <see cref="Models.AKSSchemaProperties"/> instance for mocking. </returns>
+        public static AKSSchemaProperties AKSSchemaProperties(string clusterFqdn = default, IEnumerable<SystemService> systemServices = default, int? agentCount = default, string agentVmSize = default, ClusterPurpose? clusterPurpose = default, SslConfiguration sslConfiguration = default, AksNetworkingConfiguration aksNetworkingConfiguration = default, LoadBalancerType? loadBalancerType = default, string loadBalancerSubnet = default)
+        {
+            systemServices ??= new ChangeTrackingList<SystemService>();
+
+            return new AKSSchemaProperties(
+                clusterFqdn,
+                systemServices.ToList(),
+                agentCount,
+                agentVmSize,
+                clusterPurpose,
+                sslConfiguration,
+                aksNetworkingConfiguration,
+                loadBalancerType,
+                loadBalancerSubnet,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A system service running on a compute. </summary>
+        /// <param name="systemServiceType"> The type of this system service. </param>
+        /// <param name="publicIpAddress"> Public IP address. </param>
+        /// <param name="version"> The version for this type. </param>
+        /// <returns> A new <see cref="Models.SystemService"/> instance for mocking. </returns>
+        public static SystemService SystemService(string systemServiceType = default, string publicIpAddress = default, string version = default)
+        {
+            return new SystemService(systemServiceType, publicIpAddress, version, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A Machine Learning compute based on Kubernetes Compute. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"> Properties of Kubernetes. </param>
+        /// <returns> A new <see cref="Models.Kubernetes"/> instance for mocking. </returns>
+        public static Kubernetes Kubernetes(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, KubernetesProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new Kubernetes(
+                ComputeType.Kubernetes,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Kubernetes properties. </summary>
+        /// <param name="relayConnectionString"> Relay connection string. </param>
+        /// <param name="serviceBusConnectionString"> ServiceBus connection string. </param>
+        /// <param name="extensionPrincipalId"> Extension principal-id. </param>
+        /// <param name="extensionInstanceReleaseTrain"> Extension instance release train. </param>
+        /// <param name="vcName"> VC name. </param>
+        /// <param name="namespace"> Compute namespace. </param>
+        /// <param name="defaultInstanceType"> Default instance type. </param>
+        /// <param name="instanceTypes"> Instance Type Schema. </param>
+        /// <returns> A new <see cref="Models.KubernetesProperties"/> instance for mocking. </returns>
+        public static KubernetesProperties KubernetesProperties(string relayConnectionString = default, string serviceBusConnectionString = default, string extensionPrincipalId = default, string extensionInstanceReleaseTrain = default, string vcName = default, string @namespace = default, string defaultInstanceType = default, IDictionary<string, InstanceTypeSchema> instanceTypes = default)
+        {
+            instanceTypes ??= new ChangeTrackingDictionary<string, InstanceTypeSchema>();
+
+            return new KubernetesProperties(
+                relayConnectionString,
+                serviceBusConnectionString,
+                extensionPrincipalId,
+                extensionInstanceReleaseTrain,
+                vcName,
+                @namespace,
+                defaultInstanceType,
+                instanceTypes,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Resource requests/limits for this instance type. </summary>
+        /// <param name="requests"> Resource requests for this instance type. </param>
+        /// <param name="limits"> Resource limits for this instance type. </param>
+        /// <returns> A new <see cref="Models.InstanceTypeSchemaResources"/> instance for mocking. </returns>
+        public static InstanceTypeSchemaResources InstanceTypeSchemaResources(IDictionary<string, string> requests = default, IDictionary<string, string> limits = default)
+        {
+            requests ??= new ChangeTrackingDictionary<string, string>();
+            limits ??= new ChangeTrackingDictionary<string, string>();
+
+            return new InstanceTypeSchemaResources(requests, limits, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> An Azure Machine Learning compute. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"> Properties of AmlCompute. </param>
+        /// <returns> A new <see cref="Models.AmlCompute"/> instance for mocking. </returns>
+        public static AmlCompute AmlCompute(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, AmlComputeProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new AmlCompute(
+                ComputeType.AmlCompute,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <param name="osType"> Compute OS Type. </param>
+        /// <param name="vmSize"> Virtual Machine Size. </param>
+        /// <param name="vmPriority"> Virtual Machine priority. </param>
+        /// <param name="virtualMachineImageId"> Virtual Machine image path. </param>
+        /// <param name="isolatedNetwork"> Network is isolated or not. </param>
+        /// <param name="scaleSettings"> Scale settings for AML Compute. </param>
+        /// <param name="userAccountCredentials"> Credentials for an administrator user account that will be created on each compute node. </param>
+        /// <param name="subnetId"> The ID of the resource. </param>
+        /// <param name="remoteLoginPortPublicAccess"> State of the public SSH port. Possible values are: Disabled - Indicates that the public ssh port is closed on all nodes of the cluster. Enabled - Indicates that the public ssh port is open on all nodes of the cluster. NotSpecified - Indicates that the public ssh port is closed on all nodes of the cluster if VNet is defined, else is open all public nodes. It can be default only during cluster creation time, after creation it will be either enabled or disabled. </param>
+        /// <param name="allocationState"> Allocation state of the compute. Possible values are: steady - Indicates that the compute is not resizing. There are no changes to the number of compute nodes in the compute in progress. A compute enters this state when it is created and when no operations are being performed on the compute to change the number of compute nodes. resizing - Indicates that the compute is resizing; that is, compute nodes are being added to or removed from the compute. </param>
+        /// <param name="allocationStateTransitionOn"> The time at which the compute entered its current allocation state. </param>
+        /// <param name="errors"> Collection of errors encountered by various compute nodes during node setup. </param>
+        /// <param name="currentNodeCount"> The number of compute nodes currently assigned to the compute. </param>
+        /// <param name="targetNodeCount"> The target number of compute nodes for the compute. If the allocationState is resizing, this property denotes the target node count for the ongoing resize operation. If the allocationState is steady, this property denotes the target node count for the previous resize operation. </param>
+        /// <param name="nodeStateCounts"> Counts of various node states on the compute. </param>
+        /// <param name="enableNodePublicIp"> Enable or disable node public IP address provisioning. Possible values are: Possible values are: true - Indicates that the compute nodes will have public IPs provisioned. false - Indicates that the compute nodes will have a private endpoint and no public IPs. </param>
+        /// <param name="propertyBag"> A property bag containing additional properties. </param>
+        /// <returns> A new <see cref="Models.AmlComputeProperties"/> instance for mocking. </returns>
+        public static AmlComputeProperties AmlComputeProperties(MachineLearningOSType? osType = default, string vmSize = default, MachineLearningVmPriority? vmPriority = default, string virtualMachineImageId = default, bool? isolatedNetwork = default, AmlComputeScaleSettings scaleSettings = default, MachineLearningUserAccountCredentials userAccountCredentials = default, string subnetId = default, MachineLearningRemoteLoginPortPublicAccess? remoteLoginPortPublicAccess = default, MachineLearningAllocationState? allocationState = default, DateTimeOffset? allocationStateTransitionOn = default, IEnumerable<ErrorResponse> errors = default, int? currentNodeCount = default, int? targetNodeCount = default, MachineLearningNodeStateCounts nodeStateCounts = default, bool? enableNodePublicIp = default, BinaryData propertyBag = default)
+        {
+            errors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new AmlComputeProperties(
+                osType,
+                vmSize,
+                vmPriority,
+                virtualMachineImageId is null ? default : new VirtualMachineImage(virtualMachineImageId, null),
+                isolatedNetwork,
+                scaleSettings,
+                userAccountCredentials,
+                subnetId is null ? default : new ResourceId(subnetId, null),
+                remoteLoginPortPublicAccess,
+                allocationState,
+                allocationStateTransitionOn,
+                errors.ToList(),
+                currentNodeCount,
+                targetNodeCount,
+                nodeStateCounts,
+                enableNodePublicIp,
+                propertyBag,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Counts of various compute node states on the amlCompute. </summary>
+        /// <param name="idleNodeCount"> Number of compute nodes in idle state. </param>
+        /// <param name="runningNodeCount"> Number of compute nodes which are running jobs. </param>
+        /// <param name="preparingNodeCount"> Number of compute nodes which are being prepared. </param>
+        /// <param name="unusableNodeCount"> Number of compute nodes which are in unusable state. </param>
+        /// <param name="leavingNodeCount"> Number of compute nodes which are leaving the amlCompute. </param>
+        /// <param name="preemptedNodeCount"> Number of compute nodes which are in preempted state. </param>
+        /// <returns> A new <see cref="Models.MachineLearningNodeStateCounts"/> instance for mocking. </returns>
+        public static MachineLearningNodeStateCounts MachineLearningNodeStateCounts(int? idleNodeCount = default, int? runningNodeCount = default, int? preparingNodeCount = default, int? unusableNodeCount = default, int? leavingNodeCount = default, int? preemptedNodeCount = default)
+        {
+            return new MachineLearningNodeStateCounts(
+                idleNodeCount,
+                runningNodeCount,
+                preparingNodeCount,
+                unusableNodeCount,
+                leavingNodeCount,
+                preemptedNodeCount,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> An Azure Machine Learning compute instance. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"> Properties of ComputeInstance. </param>
+        /// <returns> A new <see cref="Models.ComputeInstance"/> instance for mocking. </returns>
+        public static ComputeInstance ComputeInstance(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, ComputeInstanceProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new ComputeInstance(
+                ComputeType.ComputeInstance,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <param name="vmSize"> Virtual Machine Size. </param>
+        /// <param name="subnetId"> The ID of the resource. </param>
+        /// <param name="applicationSharingPolicy"> Policy for sharing applications on this compute instance among users of parent workspace. If Personal, only the creator can access applications on this compute instance. When Shared, any workspace user can access applications on this instance depending on his/her assigned role. </param>
+        /// <param name="sshSettings"> Specifies policy and settings for SSH access. </param>
+        /// <param name="customServices"> List of Custom Services added to the compute. </param>
+        /// <param name="osImageMetadata"> Returns metadata about the operating system image for this compute instance. </param>
+        /// <param name="connectivityEndpoints"> Describes all connectivity endpoints available for this ComputeInstance. </param>
+        /// <param name="applications"> Describes available applications and their endpoints on this ComputeInstance. </param>
+        /// <param name="createdBy"> Describes information on user who created this ComputeInstance. </param>
+        /// <param name="errors"> Collection of errors encountered on this ComputeInstance. </param>
+        /// <param name="state"> The current state of this ComputeInstance. </param>
+        /// <param name="computeInstanceAuthorizationType"> The Compute Instance Authorization type. Available values are personal (default). </param>
+        /// <param name="enableSSO"> Enable SSO (single sign on). Possible values are: true, false. </param>
+        /// <param name="personalComputeInstanceAssignedUser"> A user explicitly assigned to a personal compute instance. </param>
+        /// <param name="scripts"> Customized setup scripts. </param>
+        /// <param name="lastOperation"> The last operation on ComputeInstance. </param>
+        /// <param name="schedulesComputeStartStop"> The list of compute start stop schedules to be applied. </param>
+        /// <param name="idleTimeBeforeShutdown"> Stops compute instance after user defined period of inactivity. Time is defined in ISO8601 format. Minimum is 15 min, maximum is 3 days. </param>
+        /// <param name="enableNodePublicIp"> Enable or disable node public IP address provisioning. Possible values are: Possible values are: true - Indicates that the compute nodes will have public IPs provisioned. false - Indicates that the compute nodes will have a private endpoint and no public IPs. </param>
+        /// <param name="containers"> Describes informations of containers on this ComputeInstance. </param>
+        /// <param name="dataDisks"> Describes informations of dataDisks on this ComputeInstance. </param>
+        /// <param name="dataMounts"> Describes informations of dataMounts on this ComputeInstance. </param>
+        /// <param name="versionsRuntime"> Runtime of compute instance. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceProperties"/> instance for mocking. </returns>
+        public static ComputeInstanceProperties ComputeInstanceProperties(string vmSize = default, string subnetId = default, ApplicationSharingPolicy? applicationSharingPolicy = default, ComputeInstanceSshSettings sshSettings = default, IEnumerable<CustomService> customServices = default, ImageMetadata osImageMetadata = default, ComputeInstanceConnectivityEndpoints connectivityEndpoints = default, IEnumerable<ComputeInstanceApplication> applications = default, ComputeInstanceCreatedBy createdBy = default, IEnumerable<ErrorResponse> errors = default, ComputeInstanceState? state = default, ComputeInstanceAuthorizationType? computeInstanceAuthorizationType = default, bool? enableSSO = default, AssignedUser personalComputeInstanceAssignedUser = default, ScriptsToExecute scripts = default, ComputeInstanceLastOperation lastOperation = default, IEnumerable<MachineLearningComputeStartStopSchedule> schedulesComputeStartStop = default, string idleTimeBeforeShutdown = default, bool? enableNodePublicIp = default, IEnumerable<ComputeInstanceContainer> containers = default, IEnumerable<ComputeInstanceDataDisk> dataDisks = default, IEnumerable<ComputeInstanceDataMount> dataMounts = default, string versionsRuntime = default)
+        {
+            customServices ??= new ChangeTrackingList<CustomService>();
+            applications ??= new ChangeTrackingList<ComputeInstanceApplication>();
+            errors ??= new ChangeTrackingList<ErrorResponse>();
+            containers ??= new ChangeTrackingList<ComputeInstanceContainer>();
+            dataDisks ??= new ChangeTrackingList<ComputeInstanceDataDisk>();
+            dataMounts ??= new ChangeTrackingList<ComputeInstanceDataMount>();
+
+            return new ComputeInstanceProperties(
+                vmSize,
+                subnetId is null ? default : new ResourceId(subnetId, null),
+                applicationSharingPolicy,
+                sshSettings,
+                customServices.ToList(),
+                osImageMetadata,
+                connectivityEndpoints,
+                applications.ToList(),
+                createdBy,
+                errors.ToList(),
+                state,
+                computeInstanceAuthorizationType,
+                enableSSO,
+                personalComputeInstanceAssignedUser is null ? default : new PersonalComputeInstanceSettings(personalComputeInstanceAssignedUser, null),
+                scripts is null ? default : new SetupScripts(scripts, null),
+                lastOperation,
+                schedulesComputeStartStop is null ? default : new ComputeSchedules((schedulesComputeStartStop ?? new ChangeTrackingList<MachineLearningComputeStartStopSchedule>()).ToList(), null),
+                idleTimeBeforeShutdown,
+                enableNodePublicIp,
+                containers.ToList(),
+                dataDisks.ToList(),
+                dataMounts.ToList(),
+                versionsRuntime is null ? default : new ComputeInstanceVersion(versionsRuntime, null),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Specifies policy and settings for SSH access. </summary>
+        /// <param name="sshPublicAccess"> State of the public SSH port. Possible values are: Disabled - Indicates that the public ssh port is closed on this instance. Enabled - Indicates that the public ssh port is open and accessible according to the VNet/subnet policy if applicable. </param>
+        /// <param name="adminUserName"> Describes the admin user name. </param>
+        /// <param name="sshPort"> Describes the port for connecting through SSH. </param>
+        /// <param name="adminPublicKey"> Specifies the SSH rsa public key file as a string. Use "ssh-keygen -t rsa -b 2048" to generate your SSH key pairs. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceSshSettings"/> instance for mocking. </returns>
+        public static ComputeInstanceSshSettings ComputeInstanceSshSettings(SshPublicAccess? sshPublicAccess = default, string adminUserName = default, int? sshPort = default, string adminPublicKey = default)
+        {
+            return new ComputeInstanceSshSettings(sshPublicAccess, adminUserName, sshPort, adminPublicKey, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Specifies the custom service configuration. </summary>
+        /// <param name="name"> Name of the Custom Service. </param>
+        /// <param name="image"> Describes the Image Specifications. </param>
+        /// <param name="environmentVariables"> Environment Variable for the container. </param>
+        /// <param name="docker"> Describes the docker settings for the image. </param>
+        /// <param name="endpoints"> Configuring the endpoints for the container. </param>
+        /// <param name="volumes"> Configuring the volumes for the container. </param>
+        /// <param name="kernel"> Describes the jupyter kernel settings for the image if its a custom environment. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.CustomService"/> instance for mocking. </returns>
+        public static CustomService CustomService(string name = default, Image image = default, IDictionary<string, EnvironmentVariable> environmentVariables = default, Docker docker = default, IEnumerable<ContainerEndpoint> endpoints = default, IEnumerable<VolumeDefinition> volumes = default, JupyterKernelConfig kernel = default, IDictionary<string, BinaryData> additionalProperties = default)
+        {
+            environmentVariables ??= new ChangeTrackingDictionary<string, EnvironmentVariable>();
+            endpoints ??= new ChangeTrackingList<ContainerEndpoint>();
+            volumes ??= new ChangeTrackingList<VolumeDefinition>();
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new CustomService(
+                name,
+                image,
+                environmentVariables,
+                docker,
+                endpoints.ToList(),
+                volumes.ToList(),
+                kernel,
+                additionalProperties);
+        }
+
+        /// <summary> The Image. </summary>
+        /// <param name="type"> Type of the image. Possible values are: docker - For docker images. azureml - For AzureML Environment images (custom and curated). </param>
+        /// <param name="reference"> Image reference URL if type is docker. Environment name if type is azureml. </param>
+        /// <param name="version"> Version of image being used. If latest then skip this field. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.Image"/> instance for mocking. </returns>
+        public static Image Image(ImageType? @type = default, string reference = default, string version = default, IDictionary<string, BinaryData> additionalProperties = default)
+        {
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new Image(@type, reference, version, additionalProperties);
+        }
+
+        /// <summary> The EnvironmentVariable. </summary>
+        /// <param name="type"> Type of the Environment Variable. Possible values are: local - For local variable. </param>
+        /// <param name="value"> Value of the Environment variable. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.EnvironmentVariable"/> instance for mocking. </returns>
+        public static EnvironmentVariable EnvironmentVariable(EnvironmentVariableType? @type = default, string value = default, IDictionary<string, BinaryData> additionalProperties = default)
+        {
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new EnvironmentVariable(@type, value, additionalProperties);
+        }
+
+        /// <summary> The Docker. </summary>
+        /// <param name="privileged"> Indicate whether container shall run in privileged or non-privileged mode. </param>
+        /// <param name="additionalProperties"></param>
+        /// <returns> A new <see cref="Models.Docker"/> instance for mocking. </returns>
+        public static Docker Docker(bool? privileged = default, IDictionary<string, BinaryData> additionalProperties = default)
+        {
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new Docker(privileged, additionalProperties);
+        }
+
+        /// <summary> Jupyter kernel configuration. </summary>
+        /// <param name="argv"> Argument to the the runtime. </param>
+        /// <param name="displayName"> Display name of the kernel. </param>
+        /// <param name="language"> Language of the kernel [Example value: python]. </param>
+        /// <returns> A new <see cref="Models.JupyterKernelConfig"/> instance for mocking. </returns>
+        public static JupyterKernelConfig JupyterKernelConfig(IEnumerable<string> argv = default, string displayName = default, string language = default)
+        {
+            argv ??= new ChangeTrackingList<string>();
+
+            return new JupyterKernelConfig(argv.ToList(), displayName, language, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Returns metadata about the operating system image for this compute instance. </summary>
+        /// <param name="currentImageVersion"> Specifies the current operating system image version this compute instance is running on. </param>
+        /// <param name="latestImageVersion"> Specifies the latest available operating system image version. </param>
+        /// <param name="isLatestOsImageVersion"> Specifies whether this compute instance is running on the latest operating system image. </param>
+        /// <param name="osPatchingStatus"> Metadata about the os patching. </param>
+        /// <returns> A new <see cref="Models.ImageMetadata"/> instance for mocking. </returns>
+        public static ImageMetadata ImageMetadata(string currentImageVersion = default, string latestImageVersion = default, bool? isLatestOsImageVersion = default, OsPatchingStatus osPatchingStatus = default)
+        {
+            return new ImageMetadata(currentImageVersion, latestImageVersion, isLatestOsImageVersion, osPatchingStatus, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Returns metadata about the os patching. </summary>
+        /// <param name="patchStatus"> The os patching status. </param>
+        /// <param name="latestPatchTime"> Time of the latest os patching. </param>
+        /// <param name="rebootPending"> Specifies whether this compute instance is pending for reboot to finish os patching. </param>
+        /// <param name="scheduledRebootTime"> Time of scheduled reboot. </param>
+        /// <param name="osPatchingErrors"> Collection of errors encountered when doing os patching. </param>
+        /// <returns> A new <see cref="Models.OsPatchingStatus"/> instance for mocking. </returns>
+        public static OsPatchingStatus OsPatchingStatus(PatchStatus? patchStatus = default, string latestPatchTime = default, bool? rebootPending = default, string scheduledRebootTime = default, IEnumerable<ErrorResponse> osPatchingErrors = default)
+        {
+            osPatchingErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new OsPatchingStatus(
+                patchStatus,
+                latestPatchTime,
+                rebootPending,
+                scheduledRebootTime,
+                osPatchingErrors.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Defines all connectivity endpoints and properties for an ComputeInstance. </summary>
+        /// <param name="publicIpAddress"> Public IP Address of this ComputeInstance. </param>
+        /// <param name="privateIpAddress"> Private IP Address of this ComputeInstance (local to the VNET in which the compute instance is deployed). </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceConnectivityEndpoints"/> instance for mocking. </returns>
+        public static ComputeInstanceConnectivityEndpoints ComputeInstanceConnectivityEndpoints(string publicIpAddress = default, string privateIpAddress = default)
+        {
+            return new ComputeInstanceConnectivityEndpoints(publicIpAddress, privateIpAddress, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Defines an Aml Instance application and its connectivity endpoint URI. </summary>
+        /// <param name="displayName"> Name of the ComputeInstance application. </param>
+        /// <param name="endpointUri"> Application' endpoint URI. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceApplication"/> instance for mocking. </returns>
+        public static ComputeInstanceApplication ComputeInstanceApplication(string displayName = default, string endpointUri = default)
+        {
+            return new ComputeInstanceApplication(displayName, endpointUri, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Describes information on user who created this ComputeInstance. </summary>
+        /// <param name="userName"> Name of the user. </param>
+        /// <param name="userOrgId"> Uniquely identifies user' Azure Active Directory organization. </param>
+        /// <param name="userId"> Uniquely identifies the user within his/her organization. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceCreatedBy"/> instance for mocking. </returns>
+        public static ComputeInstanceCreatedBy ComputeInstanceCreatedBy(string userName = default, string userOrgId = default, string userId = default)
+        {
+            return new ComputeInstanceCreatedBy(userName, userOrgId, userId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The last operation on ComputeInstance. </summary>
+        /// <param name="operationName"> Name of the last operation. </param>
+        /// <param name="operationOn"> Time of the last operation. </param>
+        /// <param name="operationStatus"> Operation status. </param>
+        /// <param name="operationTrigger"> Trigger of operation. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceLastOperation"/> instance for mocking. </returns>
+        public static ComputeInstanceLastOperation ComputeInstanceLastOperation(OperationName? operationName = default, DateTimeOffset? operationOn = default, OperationStatus? operationStatus = default, OperationTrigger? operationTrigger = default)
+        {
+            return new ComputeInstanceLastOperation(operationName, operationOn, operationStatus, operationTrigger, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Compute start stop schedule properties. </summary>
+        /// <param name="id"> A system assigned id for the schedule. </param>
+        /// <param name="provisioningStatus"> The current deployment state of schedule. </param>
+        /// <param name="status"> Is the schedule enabled or disabled?. </param>
+        /// <param name="action"> [Required] The compute power action. </param>
+        /// <param name="triggerType"> [Required] The schedule trigger type. </param>
+        /// <param name="recurrence"> Required if triggerType is Recurrence. </param>
+        /// <param name="cron"> Required if triggerType is Cron. </param>
+        /// <param name="schedule"> [Deprecated] Not used any more. </param>
+        /// <returns> A new <see cref="Models.ComputeStartStopSchedule"/> instance for mocking. </returns>
+        public static ComputeStartStopSchedule ComputeStartStopSchedule(string id = default, ProvisioningStatus? provisioningStatus = default, ScheduleStatus? status = default, ComputePowerAction? action = default, ComputeTriggerType? triggerType = default, Recurrence recurrence = default, Cron cron = default, ScheduleBase schedule = default)
+        {
+            return new ComputeStartStopSchedule(
+                id,
+                provisioningStatus,
+                status,
+                action,
+                triggerType,
+                recurrence,
+                cron,
+                schedule,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The ComputeRecurrenceSchedule. </summary>
+        /// <param name="hours"> [Required] List of hours for the schedule. </param>
+        /// <param name="minutes"> [Required] List of minutes for the schedule. </param>
+        /// <param name="monthDays"> List of month days for the schedule. </param>
+        /// <param name="weekDays"> List of days for the schedule. </param>
+        /// <returns> A new <see cref="Models.ComputeRecurrenceSchedule"/> instance for mocking. </returns>
+        public static ComputeRecurrenceSchedule ComputeRecurrenceSchedule(IEnumerable<int> hours = default, IEnumerable<int> minutes = default, IEnumerable<int> monthDays = default, IEnumerable<ComputeWeekDay> weekDays = default)
+        {
+            hours ??= new ChangeTrackingList<int>();
+            minutes ??= new ChangeTrackingList<int>();
+            monthDays ??= new ChangeTrackingList<int>();
+            weekDays ??= new ChangeTrackingList<ComputeWeekDay>();
+
+            return new ComputeRecurrenceSchedule(hours.ToList(), minutes.ToList(), monthDays.ToList(), weekDays.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Defines an Aml Instance container. </summary>
+        /// <param name="name"> Name of the ComputeInstance container. </param>
+        /// <param name="autosave"> Auto save settings. </param>
+        /// <param name="gpu"> Information of GPU. </param>
+        /// <param name="network"> network of this container. </param>
+        /// <param name="environment"> Environment information of this container. </param>
+        /// <param name="services"> services of this containers. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceContainer"/> instance for mocking. </returns>
+        public static ComputeInstanceContainer ComputeInstanceContainer(string name = default, Autosave? autosave = default, string gpu = default, Network? network = default, ComputeInstanceEnvironmentInfo environment = default, IEnumerable<BinaryData> services = default)
+        {
+            services ??= new ChangeTrackingList<BinaryData>();
+
+            return new ComputeInstanceContainer(
+                name,
+                autosave,
+                gpu,
+                network,
+                environment,
+                services.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Environment information. </summary>
+        /// <param name="name"> name of environment. </param>
+        /// <param name="version"> version of environment. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceEnvironmentInfo"/> instance for mocking. </returns>
+        public static ComputeInstanceEnvironmentInfo ComputeInstanceEnvironmentInfo(string name = default, string version = default)
+        {
+            return new ComputeInstanceEnvironmentInfo(name, version, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Defines an Aml Instance DataDisk. </summary>
+        /// <param name="caching"> Caching type of Data Disk. </param>
+        /// <param name="diskSizeGB"> The initial disk size in gigabytes. </param>
+        /// <param name="lun"> The lun is used to uniquely identify each data disk. If attaching multiple disks, each should have a distinct lun. </param>
+        /// <param name="storageAccountType"> type of this storage account. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceDataDisk"/> instance for mocking. </returns>
+        public static ComputeInstanceDataDisk ComputeInstanceDataDisk(Caching? caching = default, int? diskSizeGB = default, int? lun = default, StorageAccountType? storageAccountType = default)
+        {
+            return new ComputeInstanceDataDisk(caching, diskSizeGB, lun, storageAccountType, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Defines an Aml Instance DataMount. </summary>
+        /// <param name="source"> Source of the ComputeInstance data mount. </param>
+        /// <param name="sourceType"> Data source type. </param>
+        /// <param name="mountName"> name of the ComputeInstance data mount. </param>
+        /// <param name="mountAction"> Mount Action. </param>
+        /// <param name="mountMode"> Mount Mode. </param>
+        /// <param name="createdBy"> who this data mount created by. </param>
+        /// <param name="mountPath"> Path of this data mount. </param>
+        /// <param name="mountState"> Mount state. </param>
+        /// <param name="mountedOn"> The time when the disk mounted. </param>
+        /// <param name="error"> Error of this data mount. </param>
+        /// <returns> A new <see cref="Models.ComputeInstanceDataMount"/> instance for mocking. </returns>
+        public static ComputeInstanceDataMount ComputeInstanceDataMount(string source = default, SourceType? sourceType = default, string mountName = default, MountAction? mountAction = default, MountMode? mountMode = default, string createdBy = default, string mountPath = default, MountState? mountState = default, DateTimeOffset? mountedOn = default, string error = default)
+        {
+            return new ComputeInstanceDataMount(
+                source,
+                sourceType,
+                mountName,
+                mountAction,
+                mountMode,
+                createdBy,
+                mountPath,
+                mountState,
+                mountedOn,
+                error,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A Machine Learning compute based on Azure Virtual Machines. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.VirtualMachine"/> instance for mocking. </returns>
+        public static VirtualMachine VirtualMachine(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, VirtualMachineSchemaProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new VirtualMachine(
+                ComputeType.VirtualMachine,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> A HDInsight compute. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.HDInsight"/> instance for mocking. </returns>
+        public static HDInsight HDInsight(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, HDInsightProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new HDInsight(
+                ComputeType.HDInsight,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> A DataFactory compute. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <returns> A new <see cref="Models.DataFactory"/> instance for mocking. </returns>
+        public static DataFactory DataFactory(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new DataFactory(
+                ComputeType.DataFactory,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A DataFactory compute. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.Databricks"/> instance for mocking. </returns>
+        public static Databricks Databricks(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, DatabricksProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new Databricks(
+                ComputeType.Databricks,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="dataLakeStoreAccountName"> DataLake Store Account Name. </param>
+        /// <returns> A new <see cref="Models.DataLakeAnalytics"/> instance for mocking. </returns>
+        public static DataLakeAnalytics DataLakeAnalytics(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, string dataLakeStoreAccountName = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new DataLakeAnalytics(
+                ComputeType.DataLakeAnalytics,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                dataLakeStoreAccountName is null ? default : new DataLakeAnalyticsSchemaProperties(dataLakeStoreAccountName, null));
+        }
+
+        /// <summary> A SynapseSpark compute. </summary>
+        /// <param name="computeLocation"> Location for the underlying compute. </param>
+        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
+        /// <param name="description"> The description of the Machine Learning compute. </param>
+        /// <param name="createdOn"> The time at which the compute was created. </param>
+        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
+        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
+        /// <param name="provisioningErrors"> Errors during provisioning. </param>
+        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
+        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.SynapseSpark"/> instance for mocking. </returns>
+        public static SynapseSpark SynapseSpark(string computeLocation = default, ProvisioningState? provisioningState = default, string description = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string resourceId = default, IEnumerable<ErrorResponse> provisioningErrors = default, bool? isAttachedCompute = default, bool? disableLocalAuth = default, SynapseSparkProperties properties = default)
+        {
+            provisioningErrors ??= new ChangeTrackingList<ErrorResponse>();
+
+            return new SynapseSpark(
+                ComputeType.SynapseSpark,
+                computeLocation,
+                provisioningState,
+                description,
+                createdOn,
+                modifiedOn,
+                resourceId,
+                provisioningErrors.ToList(),
+                isAttachedCompute,
+                disableLocalAuth,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Compute node information related to a AmlCompute. </summary>
+        /// <param name="nodeId"> ID of the compute node. </param>
+        /// <param name="privateIpAddress"> Private IP address of the compute node. </param>
+        /// <param name="publicIpAddress"> Public IP address of the compute node. </param>
+        /// <param name="port"> SSH port number of the node. </param>
+        /// <param name="nodeState"> State of the compute node. Values are idle, running, preparing, unusable, leaving and preempted. </param>
+        /// <param name="runId"> ID of the Experiment running on the node, if any else null. </param>
+        /// <returns> A new <see cref="Models.AmlComputeNodeInformation"/> instance for mocking. </returns>
+        public static AmlComputeNodeInformation AmlComputeNodeInformation(string nodeId = default, string privateIpAddress = default, string publicIpAddress = default, int? port = default, MachineLearningNodeState? nodeState = default, string runId = default)
+        {
+            return new AmlComputeNodeInformation(
+                nodeId,
+                privateIpAddress,
+                publicIpAddress,
+                port,
+                nodeState,
+                runId,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Secrets related to a Machine Learning compute based on AKS. </summary>
+        /// <param name="userKubeConfig"> Content of kubeconfig file that can be used to connect to the Kubernetes cluster. </param>
+        /// <param name="adminKubeConfig"> Content of kubeconfig file that can be used to connect to the Kubernetes cluster. </param>
+        /// <param name="imagePullSecretName"> Image registry pull secret. </param>
+        /// <returns> A new <see cref="Models.AksComputeSecrets"/> instance for mocking. </returns>
+        public static AksComputeSecrets AksComputeSecrets(string userKubeConfig = default, string adminKubeConfig = default, string imagePullSecretName = default)
+        {
+            return new AksComputeSecrets(ComputeType.AKS, additionalBinaryDataProperties: null, userKubeConfig, adminKubeConfig, imagePullSecretName);
+        }
+
+        /// <summary> Secrets related to a Machine Learning compute based on AKS. </summary>
+        /// <param name="administratorAccount"> Admin credentials for virtual machine. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineSecrets"/> instance for mocking. </returns>
+        public static VirtualMachineSecrets VirtualMachineSecrets(VirtualMachineSshCredentials administratorAccount = default)
+        {
+            return new VirtualMachineSecrets(ComputeType.VirtualMachine, additionalBinaryDataProperties: null, administratorAccount);
+        }
+
+        /// <summary> Secrets related to a Machine Learning compute based on Databricks. </summary>
+        /// <param name="databricksAccessToken"> access token for databricks account. </param>
+        /// <returns> A new <see cref="Models.DatabricksComputeSecrets"/> instance for mocking. </returns>
+        public static DatabricksComputeSecrets DatabricksComputeSecrets(string databricksAccessToken = default)
+        {
+            return new DatabricksComputeSecrets(ComputeType.Databricks, additionalBinaryDataProperties: null, databricksAccessToken);
+        }
+
+        /// <summary> Features enabled for a workspace. </summary>
+        /// <param name="id"> Specifies the feature ID. </param>
+        /// <param name="displayName"> Specifies the feature name. </param>
+        /// <param name="description"> Describes the feature for user experience. </param>
+        /// <returns> A new <see cref="Models.AmlUserFeature"/> instance for mocking. </returns>
+        public static AmlUserFeature AmlUserFeature(string id = default, string displayName = default, string description = default)
+        {
+            return new AmlUserFeature(id, displayName, description, additionalBinaryDataProperties: null);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="identity"></param>
+        /// <param name="location"> Same as workspace location. </param>
+        /// <param name="groupId"> The private link resource group id. </param>
+        /// <param name="requiredMembers"> The private link resource required member names. </param>
+        /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
+        /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
+        /// <param name="tags"></param>
+        /// <returns> A new <see cref="Models.MachineLearningPrivateLinkResource"/> instance for mocking. </returns>
+        public static MachineLearningPrivateLinkResource MachineLearningPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedServiceIdentity identity = default, string location = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default, MachineLearningSku sku = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MachineLearningPrivateLinkResource(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                identity,
+                location,
+                groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new MachineLearningPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), null),
+                sku,
+                tags);
+        }
+
+        /// <summary> BlobReferenceSASResponse for getBlobReferenceSAS API. </summary>
+        /// <param name="blobReferenceForConsumption"> Blob reference for consumption details. </param>
+        /// <returns> A new <see cref="Models.GetBlobReferenceSASResponseDto"/> instance for mocking. </returns>
+        public static GetBlobReferenceSASResponseDto GetBlobReferenceSASResponseDto(GetBlobReferenceForConsumptionDto blobReferenceForConsumption = default)
+        {
+            return new GetBlobReferenceSASResponseDto(blobReferenceForConsumption, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Credential for docker with username and password. </summary>
+        /// <param name="password"> DockerCredential user password. </param>
+        /// <param name="userName"> DockerCredential user name. </param>
+        /// <returns> A new <see cref="Models.DockerCredential"/> instance for mocking. </returns>
+        public static DockerCredential DockerCredential(string password = default, string userName = default)
+        {
+            return new DockerCredential(DataReferenceCredentialType.DockerCredentials, additionalBinaryDataProperties: null, password, userName);
+        }
+
+        /// <summary> Credential for user managed identity. </summary>
+        /// <param name="managedIdentityType"> ManagedIdentityCredential identity type. </param>
+        /// <param name="userManagedIdentityClientId"> ClientId for the UAMI. For ManagedIdentityType = SystemManaged, this field is null. </param>
+        /// <param name="userManagedIdentityPrincipalId"> PrincipalId for the UAMI. For ManagedIdentityType = SystemManaged, this field is null. </param>
+        /// <param name="userManagedIdentityResourceId"> Full arm scope for the Id. For ManagedIdentityType = SystemManaged, this field is null. </param>
+        /// <param name="userManagedIdentityTenantId"> TenantId for the UAMI. For ManagedIdentityType = SystemManaged, this field is null. </param>
+        /// <returns> A new <see cref="Models.ManagedIdentityCredential"/> instance for mocking. </returns>
+        public static ManagedIdentityCredential ManagedIdentityCredential(string managedIdentityType = default, string userManagedIdentityClientId = default, string userManagedIdentityPrincipalId = default, string userManagedIdentityResourceId = default, string userManagedIdentityTenantId = default)
+        {
+            return new ManagedIdentityCredential(
+                DataReferenceCredentialType.ManagedIdentity,
+                additionalBinaryDataProperties: null,
+                managedIdentityType,
+                userManagedIdentityClientId,
+                userManagedIdentityPrincipalId,
+                userManagedIdentityResourceId,
+                userManagedIdentityTenantId);
+        }
+
+        /// <summary> Access with full SAS uri. </summary>
+        /// <param name="sasUri"> Full SAS Uri, including the storage, container/blob path and SAS token. </param>
+        /// <returns> A new <see cref="Models.SASCredential"/> instance for mocking. </returns>
+        public static SASCredential SASCredential(Uri sasUri = default)
+        {
+            return new SASCredential(DataReferenceCredentialType.SAS, additionalBinaryDataProperties: null, sasUri);
+        }
+
+        /// <summary> Azure Resource Manager resource envelope. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
+        /// <returns> A new <see cref="MachineLearning.JobBaseData"/> instance for mocking. </returns>
+        public static JobBaseData JobBaseData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, JobBaseProperties properties = default)
+        {
+            return new JobBaseData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="MachineLearning.WorkspaceConnectionPropertiesV2BasicResourceData"/> instance for mocking. </returns>
+        public static WorkspaceConnectionPropertiesV2BasicResourceData WorkspaceConnectionPropertiesV2BasicResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkspaceConnectionPropertiesV2 properties = default)
+        {
+            return new WorkspaceConnectionPropertiesV2BasicResourceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary>
+        /// The WorkspaceConnectionPropertiesV2.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AADAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/>, <see cref="Models.CustomKeysWorkspaceConnectionProperties"/>, <see cref="Models.ManagedIdentityAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.NoneAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.PATAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.SASAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/>, and <see cref="Models.UsernamePasswordAuthTypeWorkspaceConnectionProperties"/>.
+        /// </summary>
+        /// <param name="authType"> Authentication type of the connection target. </param>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <returns> A new <see cref="Models.WorkspaceConnectionPropertiesV2"/> instance for mocking. </returns>
+        public static WorkspaceConnectionPropertiesV2 WorkspaceConnectionPropertiesV2(string authType = default, MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new UnknownWorkspaceConnectionPropertiesV2(
+                new ConnectionAuthType(authType),
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> This connection type covers the AAD auth for any applicable Azure service. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <returns> A new <see cref="Models.AADAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static AADAuthTypeWorkspaceConnectionProperties AADAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new AADAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.AAD,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The AccessKeyAuthTypeWorkspaceConnectionProperties. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentials"></param>
+        /// <returns> A new <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static AccessKeyAuthTypeWorkspaceConnectionProperties AccessKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, WorkspaceConnectionAccessKey credentials = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new AccessKeyAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.AccessKey,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentials);
+        }
+
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentialsKey"> Gets or sets the Key. </param>
+        /// <returns> A new <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static AccountKeyAuthTypeWorkspaceConnectionProperties AccountKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, string credentialsKey = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new AccountKeyAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.AccountKey,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentialsKey is null ? default : new WorkspaceConnectionAccountKey(credentialsKey, null));
+        }
+
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentialsKey"> Gets or sets the Key. </param>
+        /// <returns> A new <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static ApiKeyAuthWorkspaceConnectionProperties ApiKeyAuthWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, string credentialsKey = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new ApiKeyAuthWorkspaceConnectionProperties(
+                ConnectionAuthType.ApiKey,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentialsKey is null ? default : new WorkspaceConnectionApiKey(credentialsKey, null));
+        }
+
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentialsKeys"> Gets the Keys. </param>
+        /// <returns> A new <see cref="Models.CustomKeysWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static CustomKeysWorkspaceConnectionProperties CustomKeysWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, IDictionary<string, string> credentialsKeys = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new CustomKeysWorkspaceConnectionProperties(
+                ConnectionAuthType.CustomKeys,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentialsKeys is null ? default : new CustomKeys(credentialsKeys, null));
+        }
+
+        /// <summary> The ManagedIdentityAuthTypeWorkspaceConnectionProperties. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentials"></param>
+        /// <returns> A new <see cref="Models.ManagedIdentityAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static ManagedIdentityAuthTypeWorkspaceConnectionProperties ManagedIdentityAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, WorkspaceConnectionManagedIdentity credentials = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new ManagedIdentityAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.ManagedIdentity,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentials);
+        }
+
+        /// <summary> The NoneAuthTypeWorkspaceConnectionProperties. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <returns> A new <see cref="Models.NoneAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static NoneAuthTypeWorkspaceConnectionProperties NoneAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new NoneAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.None,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The OAuth2AuthTypeWorkspaceConnectionProperties. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentials"></param>
+        /// <returns> A new <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static OAuth2AuthTypeWorkspaceConnectionProperties OAuth2AuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, WorkspaceConnectionOAuth2 credentials = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new OAuth2AuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.OAuth2,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentials);
+        }
+
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentialsPat"> Gets or sets the Pat. </param>
+        /// <returns> A new <see cref="Models.PATAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static PATAuthTypeWorkspaceConnectionProperties PATAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, string credentialsPat = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new PATAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.PAT,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentialsPat is null ? default : new WorkspaceConnectionPersonalAccessToken(credentialsPat, null));
+        }
+
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentialsSas"> Gets or sets the Sas. </param>
+        /// <returns> A new <see cref="Models.SASAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static SASAuthTypeWorkspaceConnectionProperties SASAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, string credentialsSas = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new SASAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.SAS,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentialsSas is null ? default : new WorkspaceConnectionSharedAccessSignature(credentialsSas, null));
+        }
+
+        /// <summary> The ServicePrincipalAuthTypeWorkspaceConnectionProperties. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentials"></param>
+        /// <returns> A new <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static ServicePrincipalAuthTypeWorkspaceConnectionProperties ServicePrincipalAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, WorkspaceConnectionServicePrincipal credentials = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new ServicePrincipalAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.ServicePrincipal,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentials);
+        }
+
+        /// <summary> The UsernamePasswordAuthTypeWorkspaceConnectionProperties. </summary>
+        /// <param name="category"> Category of the connection. </param>
+        /// <param name="createdByWorkspaceArmId"></param>
+        /// <param name="error"></param>
+        /// <param name="expiryOn"></param>
+        /// <param name="group"> Group based on connection category. </param>
+        /// <param name="isSharedToAll"></param>
+        /// <param name="metadata"> Store user metadata for this connection. </param>
+        /// <param name="peRequirement"></param>
+        /// <param name="peStatus"></param>
+        /// <param name="sharedUserList"></param>
+        /// <param name="target"></param>
+        /// <param name="useWorkspaceManagedIdentity"></param>
+        /// <param name="credentials"></param>
+        /// <returns> A new <see cref="Models.UsernamePasswordAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
+        public static UsernamePasswordAuthTypeWorkspaceConnectionProperties UsernamePasswordAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, string error = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, IDictionary<string, string> metadata = default, ManagedPERequirement? peRequirement = default, ManagedPEStatus? peStatus = default, IEnumerable<string> sharedUserList = default, string target = default, bool? useWorkspaceManagedIdentity = default, WorkspaceConnectionUsernamePassword credentials = default)
+        {
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+
+            return new UsernamePasswordAuthTypeWorkspaceConnectionProperties(
+                ConnectionAuthType.UsernamePassword,
+                category,
+                createdByWorkspaceArmId,
+                error,
+                expiryOn,
+                @group,
+                isSharedToAll,
+                metadata,
+                peRequirement,
+                peStatus,
+                sharedUserList.ToList(),
+                target,
+                useWorkspaceManagedIdentity,
+                additionalBinaryDataProperties: null,
+                credentials);
+        }
+
+        /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> Outbound Rule for the managed network of a machine learning workspace. </param>
+        /// <returns> A new <see cref="MachineLearning.OutboundRuleBasicResourceData"/> instance for mocking. </returns>
+        public static OutboundRuleBasicResourceData OutboundRuleBasicResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MachineLearningOutboundRule properties = default)
+        {
+            return new OutboundRuleBasicResourceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                additionalBinaryDataProperties: null,
+                properties);
+        }
+
+        /// <summary> Describes AML Resource Usage. </summary>
+        /// <param name="id"> Specifies the resource ID. </param>
+        /// <param name="amlWorkspaceLocation"> Region of the AML workspace in the id. </param>
+        /// <param name="type"> Specifies the resource type. </param>
+        /// <param name="unit"> An enum describing the unit of usage measurement. </param>
+        /// <param name="currentValue"> The current usage of the resource. </param>
+        /// <param name="limit"> The maximum permitted usage of the resource. </param>
+        /// <param name="name"> The name of the type of usage. </param>
+        /// <returns> A new <see cref="Models.MachineLearningUsage"/> instance for mocking. </returns>
+        public static MachineLearningUsage MachineLearningUsage(string id = default, string amlWorkspaceLocation = default, string @type = default, MachineLearningUsageUnit? unit = default, long? currentValue = default, long? limit = default, MachineLearningUsageName name = default)
+        {
+            return new MachineLearningUsage(
+                id,
+                amlWorkspaceLocation,
+                @type,
+                unit,
+                currentValue,
+                limit,
+                name,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The Usage Names. </summary>
+        /// <param name="value"> The name of the resource. </param>
+        /// <param name="localizedValue"> The localized name of the resource. </param>
+        /// <returns> A new <see cref="Models.MachineLearningUsageName"/> instance for mocking. </returns>
+        public static MachineLearningUsageName MachineLearningUsageName(string value = default, string localizedValue = default)
+        {
+            return new MachineLearningUsageName(value, localizedValue, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The List Virtual Machine size operation response. </summary>
+        /// <param name="value"> The list of virtual machine sizes supported by AmlCompute. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineSizeListResult"/> instance for mocking. </returns>
+        public static VirtualMachineSizeListResult VirtualMachineSizeListResult(IEnumerable<VirtualMachineSize> value = default)
+        {
+            value ??= new ChangeTrackingList<VirtualMachineSize>();
+
+            return new VirtualMachineSizeListResult(value.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Describes the properties of a VM size. </summary>
+        /// <param name="name"> The name of the virtual machine size. </param>
+        /// <param name="family"> The family name of the virtual machine size. </param>
+        /// <param name="vcpUs"> The number of vCPUs supported by the virtual machine size. </param>
+        /// <param name="gpus"> The number of gPUs supported by the virtual machine size. </param>
+        /// <param name="osVhdSizeMB"> The OS VHD disk size, in MB, allowed by the virtual machine size. </param>
+        /// <param name="maxResourceVolumeMB"> The resource volume size, in MB, allowed by the virtual machine size. </param>
+        /// <param name="memoryGB"> The amount of memory, in GB, supported by the virtual machine size. </param>
+        /// <param name="lowPriorityCapable"> Specifies if the virtual machine size supports low priority VMs. </param>
+        /// <param name="premiumIO"> Specifies if the virtual machine size supports premium IO. </param>
+        /// <param name="estimatedVMPrices"> The estimated price information for using a VM. </param>
+        /// <param name="supportedComputeTypes"> Specifies the compute types supported by the virtual machine size. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineSize"/> instance for mocking. </returns>
+        public static VirtualMachineSize VirtualMachineSize(string name = default, string family = default, int? vcpUs = default, int? gpus = default, int? osVhdSizeMB = default, int? maxResourceVolumeMB = default, double? memoryGB = default, bool? lowPriorityCapable = default, bool? premiumIO = default, EstimatedVMPrices estimatedVMPrices = default, IEnumerable<string> supportedComputeTypes = default)
+        {
+            supportedComputeTypes ??= new ChangeTrackingList<string>();
+
+            return new VirtualMachineSize(
+                name,
+                family,
+                vcpUs,
+                gpus,
+                osVhdSizeMB,
+                maxResourceVolumeMB,
+                memoryGB,
+                lowPriorityCapable,
+                premiumIO,
+                estimatedVMPrices,
+                supportedComputeTypes.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The estimated price info for using a VM. </summary>
+        /// <param name="billingCurrency"> Three lettered code specifying the currency of the VM price. Example: USD. </param>
+        /// <param name="unitOfMeasure"> The unit of time measurement for the specified VM price. Example: OneHour. </param>
+        /// <param name="values"> The list of estimated prices for using a VM of a particular OS type, tier, etc. </param>
+        /// <returns> A new <see cref="Models.EstimatedVMPrices"/> instance for mocking. </returns>
+        public static EstimatedVMPrices EstimatedVMPrices(BillingCurrency billingCurrency = default, UnitOfMeasure unitOfMeasure = default, IEnumerable<EstimatedVMPrice> values = default)
+        {
+            values ??= new ChangeTrackingList<EstimatedVMPrice>();
+
+            return new EstimatedVMPrices(billingCurrency, unitOfMeasure, values.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The estimated price info for using a VM of a particular OS type, tier, etc. </summary>
+        /// <param name="retailPrice"> The price charged for using the VM. </param>
+        /// <param name="osType"> Operating system type used by the VM. </param>
+        /// <param name="vmTier"> The type of the VM. </param>
+        /// <returns> A new <see cref="Models.EstimatedVMPrice"/> instance for mocking. </returns>
+        public static EstimatedVMPrice EstimatedVMPrice(double retailPrice = default, VMPriceOSType osType = default, VMTier vmTier = default)
+        {
+            return new EstimatedVMPrice(retailPrice, osType, vmTier, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Quota update parameters. </summary>
+        /// <param name="value"> The list for update quota. </param>
+        /// <param name="location"> Region of workspace quota to be updated. </param>
+        /// <returns> A new <see cref="Models.QuotaUpdateParameters"/> instance for mocking. </returns>
+        public static QuotaUpdateParameters QuotaUpdateParameters(IEnumerable<QuotaBaseProperties> value = default, string location = default)
+        {
+            value ??= new ChangeTrackingList<QuotaBaseProperties>();
+
+            return new QuotaUpdateParameters(value.ToList(), location, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The result of update workspace quota. </summary>
+        /// <param name="value"> The list of workspace quota update result. </param>
+        /// <param name="nextLink"> The URI to fetch the next page of workspace quota update result. Call ListNext() with this to fetch the next page of Workspace Quota update result. </param>
+        /// <returns> A new <see cref="Models.UpdateWorkspaceQuotasResult"/> instance for mocking. </returns>
+        public static UpdateWorkspaceQuotasResult UpdateWorkspaceQuotasResult(IEnumerable<UpdateWorkspaceQuotas> value = default, string nextLink = default)
+        {
+            value ??= new ChangeTrackingList<UpdateWorkspaceQuotas>();
+
+            return new UpdateWorkspaceQuotasResult(value.ToList(), nextLink, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The properties for update Quota response. </summary>
+        /// <param name="id"> Specifies the resource ID. </param>
+        /// <param name="type"> Specifies the resource type. </param>
+        /// <param name="limit"> The maximum permitted quota of the resource. </param>
+        /// <param name="unit"> An enum describing the unit of quota measurement. </param>
+        /// <param name="status"> Status of update workspace quota. </param>
+        /// <returns> A new <see cref="Models.UpdateWorkspaceQuotas"/> instance for mocking. </returns>
+        public static UpdateWorkspaceQuotas UpdateWorkspaceQuotas(string id = default, string @type = default, long? limit = default, QuotaUnit? unit = default, Status? status = default)
+        {
+            return new UpdateWorkspaceQuotas(
+                id,
+                @type,
+                limit,
+                unit,
+                status,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The quota assigned to a resource. </summary>
+        /// <param name="id"> Specifies the resource ID. </param>
+        /// <param name="amlWorkspaceLocation"> Region of the AML workspace in the id. </param>
+        /// <param name="type"> Specifies the resource type. </param>
+        /// <param name="name"> Name of the resource. </param>
+        /// <param name="limit"> The maximum permitted quota of the resource. </param>
+        /// <param name="unit"> An enum describing the unit of quota measurement. </param>
+        /// <returns> A new <see cref="Models.ResourceQuota"/> instance for mocking. </returns>
+        public static ResourceQuota ResourceQuota(string id = default, string amlWorkspaceLocation = default, string @type = default, ResourceName name = default, long? limit = default, QuotaUnit? unit = default)
+        {
+            return new ResourceQuota(
+                id,
+                amlWorkspaceLocation,
+                @type,
+                name,
+                limit,
+                unit,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The Resource Name. </summary>
+        /// <param name="value"> The name of the resource. </param>
+        /// <param name="localizedValue"> The localized name of the resource. </param>
+        /// <returns> A new <see cref="Models.ResourceName"/> instance for mocking. </returns>
+        public static ResourceName ResourceName(string value = default, string localizedValue = default)
+        {
+            return new ResourceName(value, localizedValue, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningPrivateEndpointConnectionData"/>. </summary>
@@ -133,50 +4631,22 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static MachineLearningPrivateEndpointConnectionData MachineLearningPrivateEndpointConnectionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ManagedServiceIdentity identity = null, MachineLearningSku sku = null, ResourceIdentifier subResourceId = null, MachineLearningPrivateLinkServiceConnectionState connectionState = null, MachineLearningPrivateEndpointConnectionProvisioningState? provisioningState = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MachineLearningPrivateEndpointConnectionData MachineLearningPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, MachineLearningSku sku, ResourceIdentifier subResourceId, MachineLearningPrivateLinkServiceConnectionState connectionState, MachineLearningPrivateEndpointConnectionProvisioningState? provisioningState)
         {
-            tags ??= new Dictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new MachineLearningPrivateEndpointConnectionData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags,
-                location,
+                additionalBinaryDataProperties: null,
+                default,
                 identity,
                 sku,
-                subResourceId != null ? ResourceManagerModelFactory.SubResource(subResourceId) : null,
-                connectionState,
-                provisioningState,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.PrivateEndpointBase"/>. </summary>
-        /// <param name="id"> The ARM identifier for Private Endpoint. </param>
-        /// <returns> A new <see cref="Models.PrivateEndpointBase"/> instance for mocking. </returns>
-        public static PrivateEndpointBase PrivateEndpointBase(ResourceIdentifier id = null)
-        {
-            return new PrivateEndpointBase(id, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningNotebookResourceInfo"/>. </summary>
-        /// <param name="fqdn"></param>
-        /// <param name="resourceId"> the data plane resourceId that used to initialize notebook component. </param>
-        /// <param name="notebookPreparationError"> The error that occurs when preparing notebook. </param>
-        /// <returns> A new <see cref="Models.MachineLearningNotebookResourceInfo"/> instance for mocking. </returns>
-        public static MachineLearningNotebookResourceInfo MachineLearningNotebookResourceInfo(string fqdn = null, string resourceId = null, MachineLearningNotebookPreparationError notebookPreparationError = null)
-        {
-            return new MachineLearningNotebookResourceInfo(fqdn, resourceId, notebookPreparationError, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningNotebookPreparationError"/>. </summary>
-        /// <param name="errorMessage"></param>
-        /// <param name="statusCode"></param>
-        /// <returns> A new <see cref="Models.MachineLearningNotebookPreparationError"/> instance for mocking. </returns>
-        public static MachineLearningNotebookPreparationError MachineLearningNotebookPreparationError(string errorMessage = null, int? statusCode = null)
-        {
-            return new MachineLearningNotebookPreparationError(errorMessage, statusCode, serializedAdditionalRawData: null);
+                location,
+                tags);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ManagedNetworkSettings"/>. </summary>
@@ -184,312 +4654,15 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="networkId"></param>
         /// <param name="outboundRules">
         /// Dictionary of &lt;OutboundRule&gt;
-        /// Please note <see cref="MachineLearningOutboundRule"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="FqdnOutboundRule"/>, <see cref="PrivateEndpointOutboundRule"/> and <see cref="ServiceTagOutboundRule"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include ,  and .
         /// </param>
         /// <param name="status"> Status of the Provisioning for the managed network of a machine learning workspace. </param>
         /// <returns> A new <see cref="Models.ManagedNetworkSettings"/> instance for mocking. </returns>
-        public static ManagedNetworkSettings ManagedNetworkSettings(IsolationMode? isolationMode = null, string networkId = null, IDictionary<string, MachineLearningOutboundRule> outboundRules = null, ManagedNetworkProvisionStatus status = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ManagedNetworkSettings ManagedNetworkSettings(IsolationMode? isolationMode, string networkId, IDictionary<string, MachineLearningOutboundRule> outboundRules, ManagedNetworkProvisionStatus status)
         {
-            outboundRules ??= new Dictionary<string, MachineLearningOutboundRule>();
-
-            return new ManagedNetworkSettings(isolationMode, networkId, outboundRules, status, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceDiagnoseResult"/>. </summary>
-        /// <param name="value"></param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceDiagnoseResult"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceDiagnoseResult MachineLearningWorkspaceDiagnoseResult(MachineLearningDiagnoseResultValue value = null)
-        {
-            return new MachineLearningWorkspaceDiagnoseResult(value, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDiagnoseResultValue"/>. </summary>
-        /// <param name="userDefinedRouteResults"></param>
-        /// <param name="networkSecurityRuleResults"></param>
-        /// <param name="resourceLockResults"></param>
-        /// <param name="dnsResolutionResults"></param>
-        /// <param name="storageAccountResults"></param>
-        /// <param name="keyVaultResults"></param>
-        /// <param name="containerRegistryResults"></param>
-        /// <param name="applicationInsightsResults"></param>
-        /// <param name="otherResults"></param>
-        /// <returns> A new <see cref="Models.MachineLearningDiagnoseResultValue"/> instance for mocking. </returns>
-        public static MachineLearningDiagnoseResultValue MachineLearningDiagnoseResultValue(IEnumerable<MachineLearningDiagnoseResult> userDefinedRouteResults = null, IEnumerable<MachineLearningDiagnoseResult> networkSecurityRuleResults = null, IEnumerable<MachineLearningDiagnoseResult> resourceLockResults = null, IEnumerable<MachineLearningDiagnoseResult> dnsResolutionResults = null, IEnumerable<MachineLearningDiagnoseResult> storageAccountResults = null, IEnumerable<MachineLearningDiagnoseResult> keyVaultResults = null, IEnumerable<MachineLearningDiagnoseResult> containerRegistryResults = null, IEnumerable<MachineLearningDiagnoseResult> applicationInsightsResults = null, IEnumerable<MachineLearningDiagnoseResult> otherResults = null)
-        {
-            userDefinedRouteResults ??= new List<MachineLearningDiagnoseResult>();
-            networkSecurityRuleResults ??= new List<MachineLearningDiagnoseResult>();
-            resourceLockResults ??= new List<MachineLearningDiagnoseResult>();
-            dnsResolutionResults ??= new List<MachineLearningDiagnoseResult>();
-            storageAccountResults ??= new List<MachineLearningDiagnoseResult>();
-            keyVaultResults ??= new List<MachineLearningDiagnoseResult>();
-            containerRegistryResults ??= new List<MachineLearningDiagnoseResult>();
-            applicationInsightsResults ??= new List<MachineLearningDiagnoseResult>();
-            otherResults ??= new List<MachineLearningDiagnoseResult>();
-
-            return new MachineLearningDiagnoseResultValue(
-                userDefinedRouteResults?.ToList(),
-                networkSecurityRuleResults?.ToList(),
-                resourceLockResults?.ToList(),
-                dnsResolutionResults?.ToList(),
-                storageAccountResults?.ToList(),
-                keyVaultResults?.ToList(),
-                containerRegistryResults?.ToList(),
-                applicationInsightsResults?.ToList(),
-                otherResults?.ToList(),
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDiagnoseResult"/>. </summary>
-        /// <param name="code"> Code for workspace setup error. </param>
-        /// <param name="level"> Level of workspace setup error. </param>
-        /// <param name="message"> Message of workspace setup error. </param>
-        /// <returns> A new <see cref="Models.MachineLearningDiagnoseResult"/> instance for mocking. </returns>
-        public static MachineLearningDiagnoseResult MachineLearningDiagnoseResult(string code = null, MachineLearningDiagnoseResultLevel? level = null, string message = null)
-        {
-            return new MachineLearningDiagnoseResult(code, level, message, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceGetKeysResult"/>. </summary>
-        /// <param name="userStorageKey"></param>
-        /// <param name="userStorageResourceId"></param>
-        /// <param name="appInsightsInstrumentationKey"></param>
-        /// <param name="containerRegistryCredentials"></param>
-        /// <param name="notebookAccessKeys"></param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceGetKeysResult"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceGetKeysResult MachineLearningWorkspaceGetKeysResult(string userStorageKey = null, string userStorageResourceId = null, string appInsightsInstrumentationKey = null, MachineLearningContainerRegistryCredentials containerRegistryCredentials = null, MachineLearningWorkspaceGetNotebookKeysResult notebookAccessKeys = null)
-        {
-            return new MachineLearningWorkspaceGetKeysResult(
-                userStorageKey,
-                userStorageResourceId,
-                appInsightsInstrumentationKey,
-                containerRegistryCredentials,
-                notebookAccessKeys,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningContainerRegistryCredentials"/>. </summary>
-        /// <param name="location"></param>
-        /// <param name="username"></param>
-        /// <param name="passwords"></param>
-        /// <returns> A new <see cref="Models.MachineLearningContainerRegistryCredentials"/> instance for mocking. </returns>
-        public static MachineLearningContainerRegistryCredentials MachineLearningContainerRegistryCredentials(AzureLocation? location = null, string username = null, IEnumerable<MachineLearningPasswordDetail> passwords = null)
-        {
-            passwords ??= new List<MachineLearningPasswordDetail>();
-
-            return new MachineLearningContainerRegistryCredentials(location, username, passwords?.ToList(), serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningPasswordDetail"/>. </summary>
-        /// <param name="name"></param>
-        /// <param name="value"></param>
-        /// <returns> A new <see cref="Models.MachineLearningPasswordDetail"/> instance for mocking. </returns>
-        public static MachineLearningPasswordDetail MachineLearningPasswordDetail(string name = null, string value = null)
-        {
-            return new MachineLearningPasswordDetail(name, value, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceGetNotebookKeysResult"/>. </summary>
-        /// <param name="primaryAccessKey"></param>
-        /// <param name="secondaryAccessKey"></param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceGetNotebookKeysResult"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceGetNotebookKeysResult MachineLearningWorkspaceGetNotebookKeysResult(string primaryAccessKey = null, string secondaryAccessKey = null)
-        {
-            return new MachineLearningWorkspaceGetNotebookKeysResult(primaryAccessKey, secondaryAccessKey, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningUsage"/>. </summary>
-        /// <param name="id"> Specifies the resource ID. </param>
-        /// <param name="amlWorkspaceLocation"> Region of the AML workspace in the id. </param>
-        /// <param name="usageType"> Specifies the resource type. </param>
-        /// <param name="unit"> An enum describing the unit of usage measurement. </param>
-        /// <param name="currentValue"> The current usage of the resource. </param>
-        /// <param name="limit"> The maximum permitted usage of the resource. </param>
-        /// <param name="name"> The name of the type of usage. </param>
-        /// <returns> A new <see cref="Models.MachineLearningUsage"/> instance for mocking. </returns>
-        public static MachineLearningUsage MachineLearningUsage(string id = null, string amlWorkspaceLocation = null, string usageType = null, MachineLearningUsageUnit? unit = null, long? currentValue = null, long? limit = null, MachineLearningUsageName name = null)
-        {
-            return new MachineLearningUsage(
-                id,
-                amlWorkspaceLocation,
-                usageType,
-                unit,
-                currentValue,
-                limit,
-                name,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningUsageName"/>. </summary>
-        /// <param name="value"> The name of the resource. </param>
-        /// <param name="localizedValue"> The localized name of the resource. </param>
-        /// <returns> A new <see cref="Models.MachineLearningUsageName"/> instance for mocking. </returns>
-        public static MachineLearningUsageName MachineLearningUsageName(string value = null, string localizedValue = null)
-        {
-            return new MachineLearningUsageName(value, localizedValue, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningVmSize"/>. </summary>
-        /// <param name="name"> The name of the virtual machine size. </param>
-        /// <param name="family"> The family name of the virtual machine size. </param>
-        /// <param name="vCpus"> The number of vCPUs supported by the virtual machine size. </param>
-        /// <param name="gpus"> The number of gPUs supported by the virtual machine size. </param>
-        /// <param name="osVhdSizeMB"> The OS VHD disk size, in MB, allowed by the virtual machine size. </param>
-        /// <param name="maxResourceVolumeMB"> The resource volume size, in MB, allowed by the virtual machine size. </param>
-        /// <param name="memoryGB"> The amount of memory, in GB, supported by the virtual machine size. </param>
-        /// <param name="lowPriorityCapable"> Specifies if the virtual machine size supports low priority VMs. </param>
-        /// <param name="isPremiumIOSupported"> Specifies if the virtual machine size supports premium IO. </param>
-        /// <param name="estimatedVmPrices"> The estimated price information for using a VM. </param>
-        /// <param name="supportedComputeTypes"> Specifies the compute types supported by the virtual machine size. </param>
-        /// <returns> A new <see cref="Models.MachineLearningVmSize"/> instance for mocking. </returns>
-        public static MachineLearningVmSize MachineLearningVmSize(string name = null, string family = null, int? vCpus = null, int? gpus = null, int? osVhdSizeMB = null, int? maxResourceVolumeMB = null, double? memoryGB = null, bool? lowPriorityCapable = null, bool? isPremiumIOSupported = null, MachineLearningEstimatedVmPrices estimatedVmPrices = null, IEnumerable<string> supportedComputeTypes = null)
-        {
-            supportedComputeTypes ??= new List<string>();
-
-            return new MachineLearningVmSize(
-                name,
-                family,
-                vCpus,
-                gpus,
-                osVhdSizeMB,
-                maxResourceVolumeMB,
-                memoryGB,
-                lowPriorityCapable,
-                isPremiumIOSupported,
-                estimatedVmPrices,
-                supportedComputeTypes?.ToList(),
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEstimatedVmPrices"/>. </summary>
-        /// <param name="billingCurrency"> Three lettered code specifying the currency of the VM price. Example: USD. </param>
-        /// <param name="unitOfMeasure"> The unit of time measurement for the specified VM price. Example: OneHour. </param>
-        /// <param name="values"> The list of estimated prices for using a VM of a particular OS type, tier, etc. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEstimatedVmPrices"/> instance for mocking. </returns>
-        public static MachineLearningEstimatedVmPrices MachineLearningEstimatedVmPrices(MachineLearningBillingCurrency billingCurrency = default, MachineLearningUnitOfMeasure unitOfMeasure = default, IEnumerable<MachineLearningEstimatedVmPrice> values = null)
-        {
-            values ??= new List<MachineLearningEstimatedVmPrice>();
-
-            return new MachineLearningEstimatedVmPrices(billingCurrency, unitOfMeasure, values?.ToList(), serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEstimatedVmPrice"/>. </summary>
-        /// <param name="retailPrice"> The price charged for using the VM. </param>
-        /// <param name="osType"> Operating system type used by the VM. </param>
-        /// <param name="vmTier"> The type of the VM. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEstimatedVmPrice"/> instance for mocking. </returns>
-        public static MachineLearningEstimatedVmPrice MachineLearningEstimatedVmPrice(double retailPrice = default, MachineLearningVmPriceOSType osType = default, MachineLearningVmTier vmTier = default)
-        {
-            return new MachineLearningEstimatedVmPrice(retailPrice, osType, vmTier, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceQuotaUpdate"/>. </summary>
-        /// <param name="id"> Specifies the resource ID. </param>
-        /// <param name="updateWorkspaceQuotasType"> Specifies the resource type. </param>
-        /// <param name="limit"> The maximum permitted quota of the resource. </param>
-        /// <param name="unit"> An enum describing the unit of quota measurement. </param>
-        /// <param name="status"> Status of update workspace quota. </param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceQuotaUpdate"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceQuotaUpdate MachineLearningWorkspaceQuotaUpdate(string id = null, string updateWorkspaceQuotasType = null, long? limit = null, MachineLearningQuotaUnit? unit = null, MachineLearningWorkspaceQuotaStatus? status = null)
-        {
-            return new MachineLearningWorkspaceQuotaUpdate(
-                id,
-                updateWorkspaceQuotasType,
-                limit,
-                unit,
-                status,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningResourceQuota"/>. </summary>
-        /// <param name="id"> Specifies the resource ID. </param>
-        /// <param name="amlWorkspaceLocation"> Region of the AML workspace in the id. </param>
-        /// <param name="resourceQuotaType"> Specifies the resource type. </param>
-        /// <param name="name"> Name of the resource. </param>
-        /// <param name="limit"> The maximum permitted quota of the resource. </param>
-        /// <param name="unit"> An enum describing the unit of quota measurement. </param>
-        /// <returns> A new <see cref="Models.MachineLearningResourceQuota"/> instance for mocking. </returns>
-        public static MachineLearningResourceQuota MachineLearningResourceQuota(string id = null, string amlWorkspaceLocation = null, string resourceQuotaType = null, MachineLearningResourceName name = null, long? limit = null, MachineLearningQuotaUnit? unit = null)
-        {
-            return new MachineLearningResourceQuota(
-                id,
-                amlWorkspaceLocation,
-                resourceQuotaType,
-                name,
-                limit,
-                unit,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningResourceName"/>. </summary>
-        /// <param name="value"> The name of the resource. </param>
-        /// <param name="localizedValue"> The localized name of the resource. </param>
-        /// <returns> A new <see cref="Models.MachineLearningResourceName"/> instance for mocking. </returns>
-        public static MachineLearningResourceName MachineLearningResourceName(string value = null, string localizedValue = null)
-        {
-            return new MachineLearningResourceName(value, localizedValue, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningComputeData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="identity"> The identity of the resource. </param>
-        /// <param name="sku"> The sku of the workspace. </param>
-        /// <param name="properties">
-        /// Compute properties
-        /// Please note <see cref="Models.MachineLearningComputeProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.MachineLearningAksCompute"/>, <see cref="Models.AmlCompute"/>, <see cref="Models.MachineLearningComputeInstance"/>, <see cref="Models.MachineLearningDatabricksCompute"/>, <see cref="Models.MachineLearningDataFactoryCompute"/>, <see cref="Models.MachineLearningDataLakeAnalytics"/>, <see cref="Models.MachineLearningHDInsightCompute"/>, <see cref="Models.MachineLearningKubernetesCompute"/>, <see cref="Models.MachineLearningSynapseSpark"/> and <see cref="Models.MachineLearningVirtualMachineCompute"/>.
-        /// </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningComputeData"/> instance for mocking. </returns>
-        public static MachineLearningComputeData MachineLearningComputeData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ManagedServiceIdentity identity = null, MachineLearningSku sku = null, MachineLearningComputeProperties properties = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new MachineLearningComputeData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                identity,
-                sku,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeProperties"/>. </summary>
-        /// <param name="computeType"> The type of compute. </param>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeProperties"/> instance for mocking. </returns>
-        public static MachineLearningComputeProperties MachineLearningComputeProperties(string computeType = null, string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new UnknownCompute(
-                computeType == null ? default : new ComputeType(computeType),
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null);
+            return ManagedNetworkSettings(enableNetworkMonitor: default, isolationMode, networkId, outboundRules, status, firewallSku: default, managedNetworkKind: default, firewallPublicIpAddress: default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.AmlComputeNodeInformation"/>. </summary>
@@ -500,40 +4673,17 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="nodeState"> State of the compute node. Values are idle, running, preparing, unusable, leaving and preempted. </param>
         /// <param name="runId"> ID of the Experiment running on the node, if any else null. </param>
         /// <returns> A new <see cref="Models.AmlComputeNodeInformation"/> instance for mocking. </returns>
-        public static AmlComputeNodeInformation AmlComputeNodeInformation(string nodeId = null, IPAddress privateIPAddress = null, IPAddress publicIPAddress = null, int? port = null, MachineLearningNodeState? nodeState = null, string runId = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AmlComputeNodeInformation AmlComputeNodeInformation(string nodeId, IPAddress privateIPAddress, IPAddress publicIPAddress, int? port, MachineLearningNodeState? nodeState, string runId)
         {
             return new AmlComputeNodeInformation(
                 nodeId,
-                privateIPAddress,
-                publicIPAddress,
+                default,
+                default,
                 port,
                 nodeState,
                 runId,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceNotebookAccessTokenResult"/>. </summary>
-        /// <param name="notebookResourceId"></param>
-        /// <param name="hostName"></param>
-        /// <param name="publicDns"></param>
-        /// <param name="accessToken"></param>
-        /// <param name="tokenType"></param>
-        /// <param name="expiresIn"></param>
-        /// <param name="refreshToken"></param>
-        /// <param name="scope"></param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceNotebookAccessTokenResult"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceNotebookAccessTokenResult MachineLearningWorkspaceNotebookAccessTokenResult(string notebookResourceId = null, string hostName = null, string publicDns = null, string accessToken = null, string tokenType = null, int? expiresIn = null, string refreshToken = null, string scope = null)
-        {
-            return new MachineLearningWorkspaceNotebookAccessTokenResult(
-                notebookResourceId,
-                hostName,
-                publicDns,
-                accessToken,
-                tokenType,
-                expiresIn,
-                refreshToken,
-                scope,
-                serializedAdditionalRawData: null);
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.MachineLearningPrivateLinkResource"/>. </summary>
@@ -549,445 +4699,42 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.MachineLearningPrivateLinkResource"/> instance for mocking. </returns>
-        public static MachineLearningPrivateLinkResource MachineLearningPrivateLinkResource(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ManagedServiceIdentity identity = null, MachineLearningSku sku = null, string groupId = null, IEnumerable<string> requiredMembers = null, IEnumerable<string> requiredZoneNames = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MachineLearningPrivateLinkResource MachineLearningPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, MachineLearningSku sku, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
         {
-            tags ??= new Dictionary<string, string>();
-            requiredMembers ??= new List<string>();
-            requiredZoneNames ??= new List<string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            requiredMembers ??= new ChangeTrackingList<string>();
+            requiredZoneNames ??= new ChangeTrackingList<string>();
 
             return new MachineLearningPrivateLinkResource(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags,
-                location,
+                additionalBinaryDataProperties: null,
                 identity,
+                location,
+                default,
                 sku,
-                groupId,
-                requiredMembers?.ToList(),
-                requiredZoneNames?.ToList(),
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceGetStorageAccountKeysResult"/>. </summary>
-        /// <param name="userStorageKey"></param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceGetStorageAccountKeysResult"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceGetStorageAccountKeysResult MachineLearningWorkspaceGetStorageAccountKeysResult(string userStorageKey = null)
-        {
-            return new MachineLearningWorkspaceGetStorageAccountKeysResult(userStorageKey, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningWorkspaceConnectionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties">
-        /// Please note <see cref="Models.MachineLearningWorkspaceConnectionProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.AadAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/>, <see cref="Models.CustomKeysWorkspaceConnectionProperties"/>, <see cref="Models.MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningNoneAuthTypeWorkspaceConnection"/>, <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.MachineLearningPatAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningSasAuthTypeWorkspaceConnection"/>, <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/> and <see cref="Models.MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/>.
-        /// </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningWorkspaceConnectionData"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceConnectionData MachineLearningWorkspaceConnectionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningWorkspaceConnectionProperties properties = null)
-        {
-            return new MachineLearningWorkspaceConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningWorkspaceConnectionProperties"/>. </summary>
-        /// <param name="authType"> Authentication type of the connection target. </param>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <returns> A new <see cref="Models.MachineLearningWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceConnectionProperties MachineLearningWorkspaceConnectionProperties(string authType = null, MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new UnknownWorkspaceConnectionPropertiesV2(
-                authType == null ? default : new MachineLearningConnectionAuthType(authType),
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFqdnEndpoints"/>. </summary>
-        /// <param name="properties"></param>
-        /// <returns> A new <see cref="Models.MachineLearningFqdnEndpoints"/> instance for mocking. </returns>
-        public static MachineLearningFqdnEndpoints MachineLearningFqdnEndpoints(MachineLearningFqdnEndpointsProperties properties = null)
-        {
-            return new MachineLearningFqdnEndpoints(properties, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFqdnEndpointsProperties"/>. </summary>
-        /// <param name="category"></param>
-        /// <param name="endpoints"></param>
-        /// <returns> A new <see cref="Models.MachineLearningFqdnEndpointsProperties"/> instance for mocking. </returns>
-        public static MachineLearningFqdnEndpointsProperties MachineLearningFqdnEndpointsProperties(string category = null, IEnumerable<MachineLearningFqdnEndpoint> endpoints = null)
-        {
-            endpoints ??= new List<MachineLearningFqdnEndpoint>();
-
-            return new MachineLearningFqdnEndpointsProperties(category, endpoints?.ToList(), serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFqdnEndpoint"/>. </summary>
-        /// <param name="domainName"></param>
-        /// <param name="endpointDetails"></param>
-        /// <returns> A new <see cref="Models.MachineLearningFqdnEndpoint"/> instance for mocking. </returns>
-        public static MachineLearningFqdnEndpoint MachineLearningFqdnEndpoint(string domainName = null, IEnumerable<MachineLearningFqdnEndpointDetail> endpointDetails = null)
-        {
-            endpointDetails ??= new List<MachineLearningFqdnEndpointDetail>();
-
-            return new MachineLearningFqdnEndpoint(domainName, endpointDetails?.ToList(), serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFqdnEndpointDetail"/>. </summary>
-        /// <param name="port"></param>
-        /// <returns> A new <see cref="Models.MachineLearningFqdnEndpointDetail"/> instance for mocking. </returns>
-        public static MachineLearningFqdnEndpointDetail MachineLearningFqdnEndpointDetail(int? port = null)
-        {
-            return new MachineLearningFqdnEndpointDetail(port, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningOutboundRuleBasicData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties">
-        /// Outbound Rule for the managed network of a machine learning workspace.
-        /// Please note <see cref="MachineLearningOutboundRule"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="FqdnOutboundRule"/>, <see cref="PrivateEndpointOutboundRule"/> and <see cref="ServiceTagOutboundRule"/>.
-        /// </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningOutboundRuleBasicData"/> instance for mocking. </returns>
-        public static MachineLearningOutboundRuleBasicData MachineLearningOutboundRuleBasicData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningOutboundRule properties = null)
-        {
-            return new MachineLearningOutboundRuleBasicData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningCodeContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningCodeContainerData"/> instance for mocking. </returns>
-        public static MachineLearningCodeContainerData MachineLearningCodeContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningCodeContainerProperties properties = null)
-        {
-            return new MachineLearningCodeContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningCodeContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="provisioningState"> Provisioning state for the code container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningCodeContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningCodeContainerProperties MachineLearningCodeContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningCodeContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAssetContainer"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAssetContainer"/> instance for mocking. </returns>
-        public static MachineLearningAssetContainer MachineLearningAssetContainer(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningAssetContainer(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningCodeVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningCodeVersionData"/> instance for mocking. </returns>
-        public static MachineLearningCodeVersionData MachineLearningCodeVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningCodeVersionProperties properties = null)
-        {
-            return new MachineLearningCodeVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningCodeVersionProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
-        /// <param name="codeUri"> Uri where code is located. </param>
-        /// <param name="provisioningState"> Provisioning state for the code version. </param>
-        /// <returns> A new <see cref="Models.MachineLearningCodeVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningCodeVersionProperties MachineLearningCodeVersionProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, bool? isAnonymous = null, Uri codeUri = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningCodeVersionProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                isAnonymous,
-                codeUri,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.PendingUploadResponseDto"/>. </summary>
-        /// <param name="blobReferenceForConsumption"> Container level read, write, list SAS. </param>
-        /// <param name="pendingUploadId"> ID for this upload request. </param>
-        /// <param name="pendingUploadType"> TemporaryBlobReference is the only supported type. </param>
-        /// <returns> A new <see cref="Models.PendingUploadResponseDto"/> instance for mocking. </returns>
-        public static PendingUploadResponseDto PendingUploadResponseDto(BlobReferenceForConsumptionDto blobReferenceForConsumption = null, string pendingUploadId = null, PendingUploadType? pendingUploadType = null)
-        {
-            return new PendingUploadResponseDto(blobReferenceForConsumption, pendingUploadId, pendingUploadType, serializedAdditionalRawData: null);
+                tags);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.BlobReferenceForConsumptionDto"/>. </summary>
         /// <param name="blobUri">
         /// Blob URI path for client to upload data.
-        /// Example: https://blob.windows.core.net/Container/Path
+        ///             Example: https://blob.windows.core.net/Container/Path
         /// </param>
         /// <param name="storageAccountArmId"> Arm ID of the storage account to use. </param>
         /// <param name="credential">
         /// Credential info to access storage account
-        /// Please note <see cref="PendingUploadCredentialDto"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.SasCredentialDto"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include .
         /// </param>
         /// <returns> A new <see cref="Models.BlobReferenceForConsumptionDto"/> instance for mocking. </returns>
-        public static BlobReferenceForConsumptionDto BlobReferenceForConsumptionDto(Uri blobUri = null, ResourceIdentifier storageAccountArmId = null, PendingUploadCredentialDto credential = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BlobReferenceForConsumptionDto BlobReferenceForConsumptionDto(Uri blobUri, ResourceIdentifier storageAccountArmId, PendingUploadCredentialDto credential)
         {
-            return new BlobReferenceForConsumptionDto(blobUri, storageAccountArmId, credential, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningComponentContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningComponentContainerData"/> instance for mocking. </returns>
-        public static MachineLearningComponentContainerData MachineLearningComponentContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningComponentContainerProperties properties = null)
-        {
-            return new MachineLearningComponentContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComponentContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="provisioningState"> Provisioning state for the component container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComponentContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningComponentContainerProperties MachineLearningComponentContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningComponentContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningComponentVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningComponentVersionData"/> instance for mocking. </returns>
-        public static MachineLearningComponentVersionData MachineLearningComponentVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningComponentVersionProperties properties = null)
-        {
-            return new MachineLearningComponentVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComponentVersionProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
-        /// <param name="componentSpec">
-        /// Defines Component definition details.
-        /// &lt;see href="https://docs.microsoft.com/en-us/azure/machine-learning/reference-yaml-component-command" /&gt;
-        /// </param>
-        /// <param name="provisioningState"> Provisioning state for the component version. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComponentVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningComponentVersionProperties MachineLearningComponentVersionProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, bool? isAnonymous = null, BinaryData componentSpec = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningComponentVersionProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                isAnonymous,
-                componentSpec,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningDataContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningDataContainerData"/> instance for mocking. </returns>
-        public static MachineLearningDataContainerData MachineLearningDataContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningDataContainerProperties properties = null)
-        {
-            return new MachineLearningDataContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDataContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="dataType"> [Required] Specifies the type of data. </param>
-        /// <returns> A new <see cref="Models.MachineLearningDataContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningDataContainerProperties MachineLearningDataContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, MachineLearningDataType dataType = default)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningDataContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                dataType);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningDataVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties">
-        /// [Required] Additional attributes of the entity.
-        /// Please note <see cref="MachineLearningDataVersionProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningTable"/>, <see cref="MachineLearningUriFileDataVersion"/> and <see cref="MachineLearningUriFolderDataVersion"/>.
-        /// </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningDataVersionData"/> instance for mocking. </returns>
-        public static MachineLearningDataVersionData MachineLearningDataVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningDataVersionProperties properties = null)
-        {
-            return new MachineLearningDataVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.BlobReferenceSasResult"/>. </summary>
-        /// <param name="blobReferenceForConsumption"> Blob reference for consumption details. </param>
-        /// <returns> A new <see cref="Models.BlobReferenceSasResult"/> instance for mocking. </returns>
-        public static BlobReferenceSasResult BlobReferenceSasResult(GetBlobReferenceForConsumptionDto blobReferenceForConsumption = null)
-        {
-            return new BlobReferenceSasResult(blobReferenceForConsumption, serializedAdditionalRawData: null);
+            return new BlobReferenceForConsumptionDto(blobUri, credential, storageAccountArmId, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.GetBlobReferenceForConsumptionDto"/>. </summary>
@@ -995,727 +4742,13 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="storageAccountArmId"> The ARM id of the storage account. </param>
         /// <param name="credential">
         /// Credential info to access storage account
-        /// Please note <see cref="DataReferenceCredential"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.DockerCredential"/>, <see cref="Models.ManagedIdentityCredential"/>, <see cref="AnonymousAccessCredential"/> and <see cref="Models.SasCredential"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include , ,  and .
         /// </param>
         /// <returns> A new <see cref="Models.GetBlobReferenceForConsumptionDto"/> instance for mocking. </returns>
-        public static GetBlobReferenceForConsumptionDto GetBlobReferenceForConsumptionDto(Uri blobUri = null, string storageAccountArmId = null, DataReferenceCredential credential = null)
+        public static GetBlobReferenceForConsumptionDto GetBlobReferenceForConsumptionDto(Uri blobUri = default, string storageAccountArmId = default, DataReferenceCredential credential = default)
         {
-            return new GetBlobReferenceForConsumptionDto(blobUri, storageAccountArmId, credential, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningEnvironmentContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningEnvironmentContainerData"/> instance for mocking. </returns>
-        public static MachineLearningEnvironmentContainerData MachineLearningEnvironmentContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningEnvironmentContainerProperties properties = null)
-        {
-            return new MachineLearningEnvironmentContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEnvironmentContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="provisioningState"> Provisioning state for the environment container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEnvironmentContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningEnvironmentContainerProperties MachineLearningEnvironmentContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningEnvironmentContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningEnvironmentVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningEnvironmentVersionData"/> instance for mocking. </returns>
-        public static MachineLearningEnvironmentVersionData MachineLearningEnvironmentVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningEnvironmentVersionProperties properties = null)
-        {
-            return new MachineLearningEnvironmentVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEnvironmentVersionProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
-        /// <param name="environmentType">
-        /// Environment type is either user managed or curated by the Azure ML service
-        /// &lt;see href="https://docs.microsoft.com/en-us/azure/machine-learning/resource-curated-environments" /&gt;
-        /// </param>
-        /// <param name="image">
-        /// Name of the image that will be used for the environment.
-        /// &lt;seealso href="https://docs.microsoft.com/en-us/azure/machine-learning/how-to-deploy-custom-docker-image#use-a-custom-base-image" /&gt;
-        /// </param>
-        /// <param name="condaFile">
-        /// Standard configuration file used by Conda that lets you install any kind of package, including Python, R, and C/C++ packages.
-        /// &lt;see href="https://repo2docker.readthedocs.io/en/latest/config_files.html#environment-yml-install-a-conda-environment" /&gt;
-        /// </param>
-        /// <param name="build"> Configuration settings for Docker build context. </param>
-        /// <param name="osType"> The OS type of the environment. </param>
-        /// <param name="inferenceConfig"> Defines configuration specific to inference. </param>
-        /// <param name="autoRebuild"> Defines if image needs to be rebuilt based on base image changes. </param>
-        /// <param name="provisioningState"> Provisioning state for the environment version. </param>
-        /// <param name="stage"> Stage in the environment lifecycle assigned to this environment. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEnvironmentVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningEnvironmentVersionProperties MachineLearningEnvironmentVersionProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, bool? isAnonymous = null, MachineLearningEnvironmentType? environmentType = null, string image = null, string condaFile = null, MachineLearningBuildContext build = null, MachineLearningOperatingSystemType? osType = null, MachineLearningInferenceContainerProperties inferenceConfig = null, AutoRebuildSetting? autoRebuild = null, RegistryAssetProvisioningState? provisioningState = null, string stage = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningEnvironmentVersionProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                isAnonymous,
-                environmentType,
-                image,
-                condaFile,
-                build,
-                osType,
-                inferenceConfig,
-                autoRebuild,
-                provisioningState,
-                stage);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningModelContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningModelContainerData"/> instance for mocking. </returns>
-        public static MachineLearningModelContainerData MachineLearningModelContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningModelContainerProperties properties = null)
-        {
-            return new MachineLearningModelContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningModelContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="provisioningState"> Provisioning state for the model container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningModelContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningModelContainerProperties MachineLearningModelContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningModelContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningModelVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningModelVersionData"/> instance for mocking. </returns>
-        public static MachineLearningModelVersionData MachineLearningModelVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningModelVersionProperties properties = null)
-        {
-            return new MachineLearningModelVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningModelVersionProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
-        /// <param name="flavors"> Mapping of model flavors to their properties. </param>
-        /// <param name="modelType"> The storage format for this entity. Used for NCD. </param>
-        /// <param name="modelUri"> The URI path to the model contents. </param>
-        /// <param name="jobName"> Name of the training job which produced this model. </param>
-        /// <param name="provisioningState"> Provisioning state for the model version. </param>
-        /// <param name="stage"> Stage in the model lifecycle assigned to this model. </param>
-        /// <returns> A new <see cref="Models.MachineLearningModelVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningModelVersionProperties MachineLearningModelVersionProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, bool? isAnonymous = null, IDictionary<string, MachineLearningFlavorData> flavors = null, string modelType = null, Uri modelUri = null, string jobName = null, RegistryAssetProvisioningState? provisioningState = null, string stage = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            flavors ??= new Dictionary<string, MachineLearningFlavorData>();
-
-            return new MachineLearningModelVersionProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                isAnonymous,
-                flavors,
-                modelType,
-                modelUri,
-                jobName,
-                provisioningState,
-                stage);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningBatchEndpointData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningBatchEndpointData"/> instance for mocking. </returns>
-        public static MachineLearningBatchEndpointData MachineLearningBatchEndpointData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, MachineLearningBatchEndpointProperties properties = null, string kind = null, ManagedServiceIdentity identity = null, MachineLearningSku sku = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new MachineLearningBatchEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                properties,
-                kind,
-                identity,
-                sku,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningBatchEndpointProperties"/>. </summary>
-        /// <param name="description"> Description of the inference endpoint. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="scoringUri"> Endpoint URI. </param>
-        /// <param name="swaggerUri"> Endpoint Swagger URI. </param>
-        /// <param name="authMode"> [Required] Use 'Key' for key based authentication and 'AMLToken' for Azure Machine Learning token-based authentication. 'Key' doesn't expire but 'AMLToken' does. </param>
-        /// <param name="keys">
-        /// EndpointAuthKeys to set initially on an Endpoint.
-        /// This property will always be returned as null. AuthKey values must be retrieved using the ListKeys API.
-        /// </param>
-        /// <param name="defaultsDeploymentName"> Default values for Batch Endpoint. </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint. </param>
-        /// <returns> A new <see cref="Models.MachineLearningBatchEndpointProperties"/> instance for mocking. </returns>
-        public static MachineLearningBatchEndpointProperties MachineLearningBatchEndpointProperties(string description = null, IDictionary<string, string> properties = null, Uri scoringUri = null, Uri swaggerUri = null, MachineLearningEndpointAuthMode authMode = default, MachineLearningEndpointAuthKeys keys = null, string defaultsDeploymentName = null, MachineLearningEndpointProvisioningState? provisioningState = null)
-        {
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningBatchEndpointProperties(
-                description,
-                properties,
-                scoringUri,
-                swaggerUri,
-                authMode,
-                keys,
-                serializedAdditionalRawData: null,
-                defaultsDeploymentName != null ? new BatchEndpointDefaults(defaultsDeploymentName, serializedAdditionalRawData: null) : null,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEndpointProperties"/>. </summary>
-        /// <param name="description"> Description of the inference endpoint. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="scoringUri"> Endpoint URI. </param>
-        /// <param name="swaggerUri"> Endpoint Swagger URI. </param>
-        /// <param name="authMode"> [Required] Use 'Key' for key based authentication and 'AMLToken' for Azure Machine Learning token-based authentication. 'Key' doesn't expire but 'AMLToken' does. </param>
-        /// <param name="keys">
-        /// EndpointAuthKeys to set initially on an Endpoint.
-        /// This property will always be returned as null. AuthKey values must be retrieved using the ListKeys API.
-        /// </param>
-        /// <returns> A new <see cref="Models.MachineLearningEndpointProperties"/> instance for mocking. </returns>
-        public static MachineLearningEndpointProperties MachineLearningEndpointProperties(string description = null, IDictionary<string, string> properties = null, Uri scoringUri = null, Uri swaggerUri = null, MachineLearningEndpointAuthMode authMode = default, MachineLearningEndpointAuthKeys keys = null)
-        {
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningEndpointProperties(
-                description,
-                properties,
-                scoringUri,
-                swaggerUri,
-                authMode,
-                keys,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningBatchDeploymentData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningBatchDeploymentData"/> instance for mocking. </returns>
-        public static MachineLearningBatchDeploymentData MachineLearningBatchDeploymentData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, MachineLearningBatchDeploymentProperties properties = null, string kind = null, ManagedServiceIdentity identity = null, MachineLearningSku sku = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new MachineLearningBatchDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                properties,
-                kind,
-                identity,
-                sku,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningBatchDeploymentProperties"/>. </summary>
-        /// <param name="description"> Description of the endpoint deployment. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
-        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
-        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
-        /// <param name="compute"> Compute target for batch inference operation. </param>
-        /// <param name="deploymentConfiguration">
-        /// Properties relevant to different deployment types.
-        /// Please note <see cref="BatchDeploymentConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="BatchPipelineComponentDeploymentConfiguration"/>.
-        /// </param>
-        /// <param name="errorThreshold">
-        /// Error threshold, if the error count for the entire input goes above this value,
-        /// the batch inference will be aborted. Range is [-1, int.MaxValue].
-        /// For FileDataset, this value is the count of file failures.
-        /// For TabularDataset, this value is the count of record failures.
-        /// If set to -1 (the lower bound), all failures during batch inference will be ignored.
-        /// </param>
-        /// <param name="retrySettings">
-        /// Retry Settings for the batch inference operation.
-        /// If not provided, will default to the defaults defined in BatchRetrySettings.
-        /// </param>
-        /// <param name="miniBatchSize">
-        /// Size of the mini-batch passed to each batch invocation.
-        /// For FileDataset, this is the number of files per mini-batch.
-        /// For TabularDataset, this is the size of the records in bytes, per mini-batch.
-        /// </param>
-        /// <param name="loggingLevel"> Logging level for batch inference operation. </param>
-        /// <param name="model">
-        /// Reference to the model asset for the endpoint deployment.
-        /// Please note <see cref="MachineLearningAssetReferenceBase"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningDataPathAssetReference"/>, <see cref="MachineLearningIdAssetReference"/> and <see cref="MachineLearningOutputPathAssetReference"/>.
-        /// </param>
-        /// <param name="maxConcurrencyPerInstance"> Indicates maximum number of parallelism per instance. </param>
-        /// <param name="outputAction"> Indicates how the output will be organized. </param>
-        /// <param name="outputFileName"> Customized output file name for append_row output action. </param>
-        /// <param name="resources">
-        /// Indicates compute configuration for the job.
-        /// If not provided, will default to the defaults defined in ResourceConfiguration.
-        /// </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
-        /// <returns> A new <see cref="Models.MachineLearningBatchDeploymentProperties"/> instance for mocking. </returns>
-        public static MachineLearningBatchDeploymentProperties MachineLearningBatchDeploymentProperties(string description = null, IDictionary<string, string> properties = null, MachineLearningCodeConfiguration codeConfiguration = null, string environmentId = null, IDictionary<string, string> environmentVariables = null, string compute = null, BatchDeploymentConfiguration deploymentConfiguration = null, int? errorThreshold = null, MachineLearningBatchRetrySettings retrySettings = null, long? miniBatchSize = null, MachineLearningBatchLoggingLevel? loggingLevel = null, MachineLearningAssetReferenceBase model = null, int? maxConcurrencyPerInstance = null, MachineLearningBatchOutputAction? outputAction = null, string outputFileName = null, MachineLearningDeploymentResourceConfiguration resources = null, MachineLearningDeploymentProvisioningState? provisioningState = null)
-        {
-            properties ??= new Dictionary<string, string>();
-            environmentVariables ??= new Dictionary<string, string>();
-
-            return new MachineLearningBatchDeploymentProperties(
-                description,
-                properties,
-                codeConfiguration,
-                environmentId,
-                environmentVariables,
-                serializedAdditionalRawData: null,
-                compute,
-                deploymentConfiguration,
-                errorThreshold,
-                retrySettings,
-                miniBatchSize,
-                loggingLevel,
-                model,
-                maxConcurrencyPerInstance,
-                outputAction,
-                outputFileName,
-                resources,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningDatastoreData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties">
-        /// [Required] Additional attributes of the entity.
-        /// Please note <see cref="Models.MachineLearningDatastoreProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.MachineLearningAzureBlobDatastore"/>, <see cref="Models.MachineLearningAzureDataLakeGen1Datastore"/>, <see cref="Models.MachineLearningAzureDataLakeGen2Datastore"/>, <see cref="Models.MachineLearningAzureFileDatastore"/> and <see cref="Models.OneLakeDatastore"/>.
-        /// </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningDatastoreData"/> instance for mocking. </returns>
-        public static MachineLearningDatastoreData MachineLearningDatastoreData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningDatastoreProperties properties = null)
-        {
-            return new MachineLearningDatastoreData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDatastoreProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="datastoreType"> [Required] Storage type backing the datastore. </param>
-        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
-        /// <param name="credentials">
-        /// [Required] Account credentials.
-        /// Please note <see cref="MachineLearningDatastoreCredentials"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningAccountKeyDatastoreCredentials"/>, <see cref="MachineLearningCertificateDatastoreCredentials"/>, <see cref="MachineLearningNoneDatastoreCredentials"/>, <see cref="MachineLearningSasDatastoreCredentials"/> and <see cref="MachineLearningServicePrincipalDatastoreCredentials"/>.
-        /// </param>
-        /// <returns> A new <see cref="Models.MachineLearningDatastoreProperties"/> instance for mocking. </returns>
-        public static MachineLearningDatastoreProperties MachineLearningDatastoreProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string datastoreType = null, bool? isDefault = null, MachineLearningDatastoreCredentials credentials = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningDatastoreProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                datastoreType == null ? default : new DatastoreType(datastoreType),
-                isDefault,
-                credentials);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningFeatureSetContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningFeatureSetContainerData"/> instance for mocking. </returns>
-        public static MachineLearningFeatureSetContainerData MachineLearningFeatureSetContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningFeatureSetContainerProperties properties = null)
-        {
-            return new MachineLearningFeatureSetContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFeatureSetContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="provisioningState"> Provisioning state for the featureset container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningFeatureSetContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningFeatureSetContainerProperties MachineLearningFeatureSetContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningFeatureSetContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningFeatureData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningFeatureData"/> instance for mocking. </returns>
-        public static MachineLearningFeatureData MachineLearningFeatureData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningFeatureProperties properties = null)
-        {
-            return new MachineLearningFeatureData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningFeatureSetVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningFeatureSetVersionData"/> instance for mocking. </returns>
-        public static MachineLearningFeatureSetVersionData MachineLearningFeatureSetVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningFeatureSetVersionProperties properties = null)
-        {
-            return new MachineLearningFeatureSetVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFeatureSetVersionProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
-        /// <param name="specificationPath"> Specifies the feature spec details. </param>
-        /// <param name="materializationSettings"> Specifies the materialization settings. </param>
-        /// <param name="stage"> Specifies the asset stage. </param>
-        /// <param name="entities"> Specifies list of entities. </param>
-        /// <param name="provisioningState"> Provisioning state for the featureset version container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningFeatureSetVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningFeatureSetVersionProperties MachineLearningFeatureSetVersionProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, bool? isAnonymous = null, string specificationPath = null, MaterializationSettings materializationSettings = null, string stage = null, IEnumerable<string> entities = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            entities ??= new List<string>();
-
-            return new MachineLearningFeatureSetVersionProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                isAnonymous,
-                specificationPath != null ? new FeaturesetSpecification(specificationPath, serializedAdditionalRawData: null) : null,
-                materializationSettings,
-                stage,
-                entities?.ToList(),
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.FeaturesetVersionBackfillResponse"/>. </summary>
-        /// <param name="jobIds"> List of jobs submitted as part of the backfill request. </param>
-        /// <returns> A new <see cref="Models.FeaturesetVersionBackfillResponse"/> instance for mocking. </returns>
-        public static FeaturesetVersionBackfillResponse FeaturesetVersionBackfillResponse(IEnumerable<string> jobIds = null)
-        {
-            jobIds ??= new List<string>();
-
-            return new FeaturesetVersionBackfillResponse(jobIds?.ToList(), serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningFeatureStoreEntityContainerData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningFeatureStoreEntityContainerData"/> instance for mocking. </returns>
-        public static MachineLearningFeatureStoreEntityContainerData MachineLearningFeatureStoreEntityContainerData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningFeatureStoreEntityContainerProperties properties = null)
-        {
-            return new MachineLearningFeatureStoreEntityContainerData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFeatureStoreEntityContainerProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="latestVersion"> The latest version inside this container. </param>
-        /// <param name="nextVersion"> The next auto incremental version. </param>
-        /// <param name="provisioningState"> Provisioning state for the featurestore entity container. </param>
-        /// <returns> A new <see cref="Models.MachineLearningFeatureStoreEntityContainerProperties"/> instance for mocking. </returns>
-        public static MachineLearningFeatureStoreEntityContainerProperties MachineLearningFeatureStoreEntityContainerProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, string latestVersion = null, string nextVersion = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningFeatureStoreEntityContainerProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                latestVersion,
-                nextVersion,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningFeaturestoreEntityVersionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningFeaturestoreEntityVersionData"/> instance for mocking. </returns>
-        public static MachineLearningFeaturestoreEntityVersionData MachineLearningFeaturestoreEntityVersionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningFeatureStoreEntityVersionProperties properties = null)
-        {
-            return new MachineLearningFeaturestoreEntityVersionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningFeatureStoreEntityVersionProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="isAnonymous"> If the name version are system generated (anonymous registration). </param>
-        /// <param name="indexColumns"> Specifies index columns. </param>
-        /// <param name="stage"> Specifies the asset stage. </param>
-        /// <param name="provisioningState"> Provisioning state for the featurestore entity version. </param>
-        /// <returns> A new <see cref="Models.MachineLearningFeatureStoreEntityVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningFeatureStoreEntityVersionProperties MachineLearningFeatureStoreEntityVersionProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isArchived = null, bool? isAnonymous = null, IEnumerable<IndexColumn> indexColumns = null, string stage = null, RegistryAssetProvisioningState? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            indexColumns ??= new List<IndexColumn>();
-
-            return new MachineLearningFeatureStoreEntityVersionProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                isArchived,
-                isAnonymous,
-                indexColumns?.ToList(),
-                stage,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningJobData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties">
-        /// [Required] Additional attributes of the entity.
-        /// Please note <see cref="Models.MachineLearningJobProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.AutoMLJob"/>, <see cref="Models.MachineLearningCommandJob"/>, <see cref="Models.MachineLearningPipelineJob"/>, <see cref="Models.SparkJob"/> and <see cref="Models.MachineLearningSweepJob"/>.
-        /// </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningJobData"/> instance for mocking. </returns>
-        public static MachineLearningJobData MachineLearningJobData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningJobProperties properties = null)
-        {
-            return new MachineLearningJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningJobProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="jobType"> [Required] Specifies the type of job. </param>
-        /// <param name="displayName"> Display name of job. </param>
-        /// <param name="status"> Status of the job. </param>
-        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
-        /// <param name="services">
-        /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
-        /// </param>
-        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="identity">
-        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// Please note <see cref="MachineLearningIdentityConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="AmlToken"/>, <see cref="MachineLearningManagedIdentity"/> and <see cref="MachineLearningUserIdentity"/>.
-        /// </param>
-        /// <param name="componentId"> ARM resource ID of the component resource. </param>
-        /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <returns> A new <see cref="Models.MachineLearningJobProperties"/> instance for mocking. </returns>
-        public static MachineLearningJobProperties MachineLearningJobProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string jobType = null, string displayName = null, MachineLearningJobStatus? status = null, string experimentName = null, IDictionary<string, MachineLearningJobService> services = null, ResourceIdentifier computeId = null, bool? isArchived = null, MachineLearningIdentityConfiguration identity = null, ResourceIdentifier componentId = null, NotificationSetting notificationSetting = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            services ??= new Dictionary<string, MachineLearningJobService>();
-
-            return new MachineLearningJobProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                jobType == null ? default : new JobType(jobType),
-                displayName,
-                status,
-                experimentName,
-                services,
-                computeId,
-                isArchived,
-                identity,
-                componentId,
-                notificationSetting);
+            return new GetBlobReferenceForConsumptionDto(blobUri, credential, storageAccountArmId, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.MachineLearningJobService"/>. </summary>
@@ -1727,360 +4760,24 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="properties"> Additional properties to set on the endpoint. </param>
         /// <param name="nodes">
         /// Nodes that user would like to start the service on.
-        /// If Nodes is not set or set to null, the service will only be started on leader node.
-        /// Please note <see cref="JobNodes"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="JobAllNodes"/>.
+        ///             If Nodes is not set or set to null, the service will only be started on leader node.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include .
         /// </param>
         /// <returns> A new <see cref="Models.MachineLearningJobService"/> instance for mocking. </returns>
-        public static MachineLearningJobService MachineLearningJobService(string jobServiceType = null, int? port = null, string endpoint = null, string status = null, string errorMessage = null, IDictionary<string, string> properties = null, JobNodes nodes = null)
+        public static MachineLearningJobService MachineLearningJobService(string jobServiceType = default, int? port = default, string endpoint = default, string status = default, string errorMessage = default, IDictionary<string, string> properties = default, JobNodes nodes = default)
         {
-            properties ??= new Dictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
 
             return new MachineLearningJobService(
-                jobServiceType,
-                port,
                 endpoint,
-                status,
                 errorMessage,
-                properties,
+                jobServiceType,
                 nodes,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningMarketplaceSubscriptionData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningMarketplaceSubscriptionData"/> instance for mocking. </returns>
-        public static MachineLearningMarketplaceSubscriptionData MachineLearningMarketplaceSubscriptionData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningMarketplaceSubscriptionProperties properties = null)
-        {
-            return new MachineLearningMarketplaceSubscriptionData(
-                id,
-                name,
-                resourceType,
-                systemData,
+                port,
                 properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningMarketplaceSubscriptionProperties"/>. </summary>
-        /// <param name="modelId"> [Required] Target Marketplace Model ID to create a Marketplace Subscription for. </param>
-        /// <param name="marketplacePlan"> Marketplace Plan associated with the Marketplace Subscription. </param>
-        /// <param name="marketplaceSubscriptionStatus"> Current status of the Marketplace Subscription. </param>
-        /// <param name="provisioningState"> Provisioning State of the Marketplace Subscription. </param>
-        /// <returns> A new <see cref="Models.MachineLearningMarketplaceSubscriptionProperties"/> instance for mocking. </returns>
-        public static MachineLearningMarketplaceSubscriptionProperties MachineLearningMarketplaceSubscriptionProperties(string modelId = null, MachineLearningMarketplacePlan marketplacePlan = null, MarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = null, MarketplaceSubscriptionProvisioningState? provisioningState = null)
-        {
-            return new MachineLearningMarketplaceSubscriptionProperties(modelId, marketplacePlan, marketplaceSubscriptionStatus, provisioningState, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningMarketplacePlan"/>. </summary>
-        /// <param name="publisherId"> The identifying name of the Publisher of the Marketplace Plan. </param>
-        /// <param name="offerId"> The identifying name of the Offer of the Marketplace Plan. </param>
-        /// <param name="planId"> The identifying name of the Plan of the Marketplace Plan. </param>
-        /// <returns> A new <see cref="Models.MachineLearningMarketplacePlan"/> instance for mocking. </returns>
-        public static MachineLearningMarketplacePlan MachineLearningMarketplacePlan(string publisherId = null, string offerId = null, string planId = null)
-        {
-            return new MachineLearningMarketplacePlan(publisherId, offerId, planId, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningOnlineEndpointData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningOnlineEndpointData"/> instance for mocking. </returns>
-        public static MachineLearningOnlineEndpointData MachineLearningOnlineEndpointData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, MachineLearningOnlineEndpointProperties properties = null, string kind = null, ManagedServiceIdentity identity = null, MachineLearningSku sku = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new MachineLearningOnlineEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                properties,
-                kind,
-                identity,
-                sku,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningOnlineEndpointProperties"/>. </summary>
-        /// <param name="description"> Description of the inference endpoint. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="scoringUri"> Endpoint URI. </param>
-        /// <param name="swaggerUri"> Endpoint Swagger URI. </param>
-        /// <param name="authMode"> [Required] Use 'Key' for key based authentication and 'AMLToken' for Azure Machine Learning token-based authentication. 'Key' doesn't expire but 'AMLToken' does. </param>
-        /// <param name="keys">
-        /// EndpointAuthKeys to set initially on an Endpoint.
-        /// This property will always be returned as null. AuthKey values must be retrieved using the ListKeys API.
-        /// </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint. </param>
-        /// <param name="compute">
-        /// ARM resource ID of the compute if it exists.
-        /// optional
-        /// </param>
-        /// <param name="publicNetworkAccess"> Set to "Enabled" for endpoints that should allow public access when Private Link is enabled. </param>
-        /// <param name="traffic"> Percentage of traffic from endpoint to divert to each deployment. Traffic values need to sum to 100. </param>
-        /// <param name="mirrorTraffic"> Percentage of traffic to be mirrored to each deployment without using returned scoring. Traffic values need to sum to utmost 50. </param>
-        /// <returns> A new <see cref="Models.MachineLearningOnlineEndpointProperties"/> instance for mocking. </returns>
-        public static MachineLearningOnlineEndpointProperties MachineLearningOnlineEndpointProperties(string description = null, IDictionary<string, string> properties = null, Uri scoringUri = null, Uri swaggerUri = null, MachineLearningEndpointAuthMode authMode = default, MachineLearningEndpointAuthKeys keys = null, MachineLearningEndpointProvisioningState? provisioningState = null, string compute = null, MachineLearningPublicNetworkAccessType? publicNetworkAccess = null, IDictionary<string, int> traffic = null, IDictionary<string, int> mirrorTraffic = null)
-        {
-            properties ??= new Dictionary<string, string>();
-            traffic ??= new Dictionary<string, int>();
-            mirrorTraffic ??= new Dictionary<string, int>();
-
-            return new MachineLearningOnlineEndpointProperties(
-                description,
-                properties,
-                scoringUri,
-                swaggerUri,
-                authMode,
-                keys,
-                serializedAdditionalRawData: null,
-                provisioningState,
-                compute,
-                publicNetworkAccess,
-                traffic,
-                mirrorTraffic);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningOnlineDeploymentData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="properties">
-        /// [Required] Additional attributes of the entity.
-        /// Please note <see cref="Models.MachineLearningOnlineDeploymentProperties"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="Models.MachineLearningKubernetesOnlineDeployment"/> and <see cref="Models.MachineLearningManagedOnlineDeployment"/>.
-        /// </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningOnlineDeploymentData"/> instance for mocking. </returns>
-        public static MachineLearningOnlineDeploymentData MachineLearningOnlineDeploymentData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, MachineLearningOnlineDeploymentProperties properties = null, string kind = null, ManagedServiceIdentity identity = null, MachineLearningSku sku = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new MachineLearningOnlineDeploymentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                properties,
-                kind,
-                identity,
-                sku,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningOnlineDeploymentProperties"/>. </summary>
-        /// <param name="description"> Description of the endpoint deployment. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
-        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
-        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
-        /// <param name="endpointComputeType"> [Required] The compute type of the endpoint. </param>
-        /// <param name="scaleSettings">
-        /// Scale settings for the deployment.
-        /// If it is null or not provided,
-        /// it defaults to TargetUtilizationScaleSettings for KubernetesOnlineDeployment
-        /// and to DefaultScaleSettings for ManagedOnlineDeployment.
-        /// Please note <see cref="MachineLearningOnlineScaleSettings"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningDefaultScaleSettings"/> and <see cref="MachineLearningTargetUtilizationScaleSettings"/>.
-        /// </param>
-        /// <param name="requestSettings"> Request settings for the deployment. </param>
-        /// <param name="modelMountPath"> The path to mount the model in custom container. </param>
-        /// <param name="appInsightsEnabled"> If true, enables Application Insights logging. </param>
-        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
-        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
-        /// <param name="instanceType"> Compute instance type. </param>
-        /// <param name="model"> The URI path to the model. </param>
-        /// <param name="egressPublicNetworkAccess"> If Enabled, allow egress public network access. If Disabled, this will create secure egress. Default: Enabled. </param>
-        /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
-        /// <returns> A new <see cref="Models.MachineLearningOnlineDeploymentProperties"/> instance for mocking. </returns>
-        public static MachineLearningOnlineDeploymentProperties MachineLearningOnlineDeploymentProperties(string description = null, IDictionary<string, string> properties = null, MachineLearningCodeConfiguration codeConfiguration = null, string environmentId = null, IDictionary<string, string> environmentVariables = null, string endpointComputeType = null, MachineLearningOnlineScaleSettings scaleSettings = null, MachineLearningOnlineRequestSettings requestSettings = null, string modelMountPath = null, bool? appInsightsEnabled = null, MachineLearningProbeSettings livenessProbe = null, MachineLearningProbeSettings readinessProbe = null, MachineLearningDeploymentProvisioningState? provisioningState = null, string instanceType = null, string model = null, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess = null, DataCollector dataCollector = null)
-        {
-            properties ??= new Dictionary<string, string>();
-            environmentVariables ??= new Dictionary<string, string>();
-
-            return new MachineLearningOnlineDeploymentProperties(
-                description,
-                properties,
-                codeConfiguration,
-                environmentId,
-                environmentVariables,
-                serializedAdditionalRawData: null,
-                endpointComputeType == null ? default : new MachineLearningEndpointComputeType(endpointComputeType),
-                scaleSettings,
-                requestSettings,
-                modelMountPath,
-                appInsightsEnabled,
-                livenessProbe,
-                readinessProbe,
-                provisioningState,
-                instanceType,
-                model,
-                egressPublicNetworkAccess,
-                dataCollector);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDeploymentLogs"/>. </summary>
-        /// <param name="content"> The retrieved online deployment logs. </param>
-        /// <returns> A new <see cref="Models.MachineLearningDeploymentLogs"/> instance for mocking. </returns>
-        public static MachineLearningDeploymentLogs MachineLearningDeploymentLogs(string content = null)
-        {
-            return new MachineLearningDeploymentLogs(content, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningSkuDetail"/>. </summary>
-        /// <param name="resourceType"> The resource type name. </param>
-        /// <param name="sku"> Gets or sets the Sku. </param>
-        /// <param name="capacity"> Gets or sets the Sku Capacity. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSkuDetail"/> instance for mocking. </returns>
-        public static MachineLearningSkuDetail MachineLearningSkuDetail(string resourceType = null, MachineLearningSkuSetting sku = null, MachineLearningSkuCapacity capacity = null)
-        {
-            return new MachineLearningSkuDetail(resourceType, sku, capacity, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningSkuSetting"/>. </summary>
-        /// <param name="name"> [Required] The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
-        /// <param name="tier"> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSkuSetting"/> instance for mocking. </returns>
-        public static MachineLearningSkuSetting MachineLearningSkuSetting(string name = null, MachineLearningSkuTier? tier = null)
-        {
-            return new MachineLearningSkuSetting(name, tier, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningSkuCapacity"/>. </summary>
-        /// <param name="minimum"> Gets or sets the minimum. </param>
-        /// <param name="maximum"> Gets or sets the maximum. </param>
-        /// <param name="default"> Gets or sets the default capacity. </param>
-        /// <param name="scaleType"> Gets or sets the type of the scale. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSkuCapacity"/> instance for mocking. </returns>
-        public static MachineLearningSkuCapacity MachineLearningSkuCapacity(int? minimum = null, int? maximum = null, int? @default = null, MachineLearningSkuScaleType? scaleType = null)
-        {
-            return new MachineLearningSkuCapacity(minimum, maximum, @default, scaleType, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEndpointKeyRegenerateContent"/>. </summary>
-        /// <param name="keyType"> [Required] Specification for which type of key to generate. Primary or Secondary. </param>
-        /// <param name="keyValue"> The value the key is set to. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEndpointKeyRegenerateContent"/> instance for mocking. </returns>
-        public static MachineLearningEndpointKeyRegenerateContent MachineLearningEndpointKeyRegenerateContent(MachineLearningKeyType keyType = default, string keyValue = null)
-        {
-            return new MachineLearningEndpointKeyRegenerateContent(keyType, keyValue, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningEndpointAuthToken"/>. </summary>
-        /// <param name="accessToken"> Access token for endpoint authentication. </param>
-        /// <param name="tokenType"> Access token type. </param>
-        /// <param name="expireOn"> Access token expiry time (UTC). </param>
-        /// <param name="refreshOn"> Refresh access token after time (UTC). </param>
-        /// <returns> A new <see cref="Models.MachineLearningEndpointAuthToken"/> instance for mocking. </returns>
-        public static MachineLearningEndpointAuthToken MachineLearningEndpointAuthToken(string accessToken = null, string tokenType = null, DateTimeOffset? expireOn = null, DateTimeOffset? refreshOn = null)
-        {
-            return new MachineLearningEndpointAuthToken(accessToken, tokenType, expireOn, refreshOn, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningScheduleData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningScheduleData"/> instance for mocking. </returns>
-        public static MachineLearningScheduleData MachineLearningScheduleData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, MachineLearningScheduleProperties properties = null)
-        {
-            return new MachineLearningScheduleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningScheduleProperties"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="displayName"> Display name of schedule. </param>
-        /// <param name="isEnabled"> Is the schedule enabled?. </param>
-        /// <param name="trigger">
-        /// [Required] Specifies the trigger details
-        /// Please note <see cref="MachineLearningTriggerBase"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="CronTrigger"/> and <see cref="MachineLearningRecurrenceTrigger"/>.
-        /// </param>
-        /// <param name="action">
-        /// [Required] Specifies the action of the schedule
-        /// Please note <see cref="MachineLearningScheduleAction"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningJobScheduleAction"/>, <see cref="CreateMonitorAction"/> and <see cref="MachineLearningEndpointScheduleAction"/>.
-        /// </param>
-        /// <param name="provisioningState"> Provisioning state for the schedule. </param>
-        /// <returns> A new <see cref="Models.MachineLearningScheduleProperties"/> instance for mocking. </returns>
-        public static MachineLearningScheduleProperties MachineLearningScheduleProperties(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string displayName = null, bool? isEnabled = null, MachineLearningTriggerBase trigger = null, MachineLearningScheduleAction action = null, MachineLearningScheduleProvisioningStatus? provisioningState = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningScheduleProperties(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                displayName,
-                isEnabled,
-                trigger,
-                action,
-                provisioningState);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningServerlessEndpointData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningServerlessEndpointData"/> instance for mocking. </returns>
-        public static MachineLearningServerlessEndpointData MachineLearningServerlessEndpointData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ServerlessEndpointProperties properties = null, string kind = null, ManagedServiceIdentity identity = null, MachineLearningSku sku = null)
-        {
-            tags ??= new Dictionary<string, string>();
-
-            return new MachineLearningServerlessEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                properties,
-                kind,
-                identity,
-                sku,
-                serializedAdditionalRawData: null);
+                status,
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ServerlessEndpointProperties"/>. </summary>
@@ -2092,194 +4789,28 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="marketplaceSubscriptionId"> The MarketplaceSubscription Azure ID associated to this ServerlessEndpoint. </param>
         /// <param name="contentSafetyStatus"> Specifies the content safety options. If omitted, the default content safety settings will be configured. </param>
         /// <returns> A new <see cref="Models.ServerlessEndpointProperties"/> instance for mocking. </returns>
-        public static ServerlessEndpointProperties ServerlessEndpointProperties(string modelId = null, ServerlessInferenceEndpointAuthMode authMode = default, ServerlessInferenceEndpoint inferenceEndpoint = null, MachineLearningEndpointProvisioningState? provisioningState = null, ServerlessEndpointState? endpointState = null, string marketplaceSubscriptionId = null, ContentSafetyStatus? contentSafetyStatus = null)
+        public static ServerlessEndpointProperties ServerlessEndpointProperties(string modelId = default, ServerlessInferenceEndpointAuthMode authMode = default, ServerlessInferenceEndpoint inferenceEndpoint = default, MachineLearningEndpointProvisioningState? provisioningState = default, ServerlessEndpointState? endpointState = default, string marketplaceSubscriptionId = default, ContentSafetyStatus? contentSafetyStatus = default)
         {
             return new ServerlessEndpointProperties(
-                modelId != null ? new ModelSettings(modelId, serializedAdditionalRawData: null) : null,
                 authMode,
-                inferenceEndpoint,
-                provisioningState,
+                default,
                 endpointState,
+                inferenceEndpoint,
                 marketplaceSubscriptionId,
-                contentSafetyStatus.HasValue ? new ContentSafety(contentSafetyStatus.Value, serializedAdditionalRawData: null) : null,
-                serializedAdditionalRawData: null);
+                default,
+                provisioningState,
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ServerlessInferenceEndpoint"/>. </summary>
         /// <param name="uri"> [Required] The inference uri to target when making requests against the Serverless Endpoint. </param>
         /// <param name="headers"> Specifies any required headers to target this serverless endpoint. </param>
         /// <returns> A new <see cref="Models.ServerlessInferenceEndpoint"/> instance for mocking. </returns>
-        public static ServerlessInferenceEndpoint ServerlessInferenceEndpoint(Uri uri = null, IReadOnlyDictionary<string, string> headers = null)
+        public static ServerlessInferenceEndpoint ServerlessInferenceEndpoint(Uri uri = default, IReadOnlyDictionary<string, string> headers = default)
         {
-            headers ??= new Dictionary<string, string>();
+            headers ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ServerlessInferenceEndpoint(uri, headers, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="MachineLearning.MachineLearningRegistryData"/>. </summary>
-        /// <param name="id"> The id. </param>
-        /// <param name="name"> The name. </param>
-        /// <param name="resourceType"> The resourceType. </param>
-        /// <param name="systemData"> The systemData. </param>
-        /// <param name="tags"> The tags. </param>
-        /// <param name="location"> The location. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <param name="discoveryUri"> Discovery URL for the Registry. </param>
-        /// <param name="intellectualPropertyPublisher"> IntellectualPropertyPublisher for the registry. </param>
-        /// <param name="managedResourceId"> ResourceId of the managed RG if the registry has system created resources. </param>
-        /// <param name="mlFlowRegistryUri"> MLFlow Registry URI for the Registry. </param>
-        /// <param name="registryPrivateEndpointConnections"> Private endpoint connections info used for pending connections in private link portal. </param>
-        /// <param name="publicNetworkAccess">
-        /// Is the Registry accessible from the internet?
-        /// Possible values: "Enabled" or "Disabled"
-        /// </param>
-        /// <param name="regionDetails"> Details of each region the registry is in. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningRegistryData"/> instance for mocking. </returns>
-        public static MachineLearningRegistryData MachineLearningRegistryData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ManagedServiceIdentity identity = null, string kind = null, MachineLearningSku sku = null, Uri discoveryUri = null, string intellectualPropertyPublisher = null, ResourceIdentifier managedResourceId = null, Uri mlFlowRegistryUri = null, IEnumerable<RegistryPrivateEndpointConnection> registryPrivateEndpointConnections = null, string publicNetworkAccess = null, IEnumerable<RegistryRegionArmDetails> regionDetails = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            registryPrivateEndpointConnections ??= new List<RegistryPrivateEndpointConnection>();
-            regionDetails ??= new List<RegistryRegionArmDetails>();
-
-            return new MachineLearningRegistryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags,
-                location,
-                identity,
-                kind,
-                sku,
-                discoveryUri,
-                intellectualPropertyPublisher,
-                managedResourceId != null ? new ArmResourceId(managedResourceId, serializedAdditionalRawData: null) : null,
-                mlFlowRegistryUri,
-                registryPrivateEndpointConnections?.ToList(),
-                publicNetworkAccess,
-                regionDetails?.ToList(),
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.RegistryPrivateEndpoint"/>. </summary>
-        /// <param name="id"> The ARM identifier for Private Endpoint. </param>
-        /// <param name="subnetArmId"> The subnetId that the private endpoint is connected to. </param>
-        /// <returns> A new <see cref="Models.RegistryPrivateEndpoint"/> instance for mocking. </returns>
-        public static RegistryPrivateEndpoint RegistryPrivateEndpoint(ResourceIdentifier id = null, ResourceIdentifier subnetArmId = null)
-        {
-            return new RegistryPrivateEndpoint(id, serializedAdditionalRawData: null, subnetArmId);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningUserFeature"/>. </summary>
-        /// <param name="id"> Specifies the feature ID. </param>
-        /// <param name="displayName"> Specifies the feature name. </param>
-        /// <param name="description"> Describes the feature for user experience. </param>
-        /// <returns> A new <see cref="Models.MachineLearningUserFeature"/> instance for mocking. </returns>
-        public static MachineLearningUserFeature MachineLearningUserFeature(string id = null, string displayName = null, string description = null)
-        {
-            return new MachineLearningUserFeature(id, displayName, description, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAksCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"> AKS properties. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAksCompute"/> instance for mocking. </returns>
-        public static MachineLearningAksCompute MachineLearningAksCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningAksComputeProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningAksCompute(
-                ComputeType.Aks,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAksComputeProperties"/>. </summary>
-        /// <param name="clusterFqdn"> Cluster full qualified domain name. </param>
-        /// <param name="systemServices"> System services. </param>
-        /// <param name="agentCount"> Number of agents. </param>
-        /// <param name="agentVmSize"> Agent virtual machine size. </param>
-        /// <param name="clusterPurpose"> Intended usage of the cluster. </param>
-        /// <param name="sslConfiguration"> SSL configuration. </param>
-        /// <param name="aksNetworkingConfiguration"> AKS networking configuration for vnet. </param>
-        /// <param name="loadBalancerType"> Load Balancer Type. </param>
-        /// <param name="loadBalancerSubnet"> Load Balancer Subnet. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAksComputeProperties"/> instance for mocking. </returns>
-        public static MachineLearningAksComputeProperties MachineLearningAksComputeProperties(string clusterFqdn = null, IEnumerable<MachineLearningComputeSystemService> systemServices = null, int? agentCount = null, string agentVmSize = null, MachineLearningClusterPurpose? clusterPurpose = null, MachineLearningSslConfiguration sslConfiguration = null, MachineLearningAksNetworkingConfiguration aksNetworkingConfiguration = null, MachineLearningLoadBalancerType? loadBalancerType = null, string loadBalancerSubnet = null)
-        {
-            systemServices ??= new List<MachineLearningComputeSystemService>();
-
-            return new MachineLearningAksComputeProperties(
-                clusterFqdn,
-                systemServices?.ToList(),
-                agentCount,
-                agentVmSize,
-                clusterPurpose,
-                sslConfiguration,
-                aksNetworkingConfiguration,
-                loadBalancerType,
-                loadBalancerSubnet,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeSystemService"/>. </summary>
-        /// <param name="systemServiceType"> The type of this system service. </param>
-        /// <param name="publicIPAddress"> Public IP address. </param>
-        /// <param name="version"> The version for this type. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeSystemService"/> instance for mocking. </returns>
-        public static MachineLearningComputeSystemService MachineLearningComputeSystemService(string systemServiceType = null, string publicIPAddress = null, string version = null)
-        {
-            return new MachineLearningComputeSystemService(systemServiceType, publicIPAddress, version, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningKubernetesCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"> Properties of Kubernetes. </param>
-        /// <returns> A new <see cref="Models.MachineLearningKubernetesCompute"/> instance for mocking. </returns>
-        public static MachineLearningKubernetesCompute MachineLearningKubernetesCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningKubernetesProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningKubernetesCompute(
-                ComputeType.Kubernetes,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
+            return new ServerlessInferenceEndpoint(headers, uri, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.AmlComputeProperties"/>. </summary>
@@ -2301,91 +4832,30 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="enableNodePublicIP"> Enable or disable node public IP address provisioning. Possible values are: Possible values are: true - Indicates that the compute nodes will have public IPs provisioned. false - Indicates that the compute nodes will have a private endpoint and no public IPs. </param>
         /// <param name="propertyBag"> A property bag containing additional properties. </param>
         /// <returns> A new <see cref="Models.AmlComputeProperties"/> instance for mocking. </returns>
-        public static AmlComputeProperties AmlComputeProperties(MachineLearningOSType? osType = null, string vmSize = null, MachineLearningVmPriority? vmPriority = null, string virtualMachineImageId = null, bool? isolatedNetwork = null, AmlComputeScaleSettings scaleSettings = null, MachineLearningUserAccountCredentials userAccountCredentials = null, ResourceIdentifier subnetId = null, MachineLearningRemoteLoginPortPublicAccess? remoteLoginPortPublicAccess = null, MachineLearningAllocationState? allocationState = null, DateTimeOffset? allocationStateTransitionOn = null, IEnumerable<MachineLearningError> errors = null, int? currentNodeCount = null, int? targetNodeCount = null, MachineLearningNodeStateCounts nodeStateCounts = null, bool? enableNodePublicIP = null, BinaryData propertyBag = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AmlComputeProperties AmlComputeProperties(MachineLearningOSType? osType, string vmSize, MachineLearningVmPriority? vmPriority, string virtualMachineImageId, bool? isolatedNetwork, AmlComputeScaleSettings scaleSettings, MachineLearningUserAccountCredentials userAccountCredentials, ResourceIdentifier subnetId, MachineLearningRemoteLoginPortPublicAccess? remoteLoginPortPublicAccess, MachineLearningAllocationState? allocationState, DateTimeOffset? allocationStateTransitionOn, IEnumerable<MachineLearningError> errors, int? currentNodeCount, int? targetNodeCount, MachineLearningNodeStateCounts nodeStateCounts, bool? enableNodePublicIP, BinaryData propertyBag)
         {
-            errors ??= new List<MachineLearningError>();
+            errors ??= new ChangeTrackingList<MachineLearningError>();
 
             return new AmlComputeProperties(
                 osType,
                 vmSize,
                 vmPriority,
-                virtualMachineImageId != null ? new VirtualMachineImage(virtualMachineImageId, serializedAdditionalRawData: null) : null,
+                default,
                 isolatedNetwork,
                 scaleSettings,
                 userAccountCredentials,
-                subnetId != null ? new ResourceId(subnetId, serializedAdditionalRawData: null) : null,
+                default,
                 remoteLoginPortPublicAccess,
                 allocationState,
                 allocationStateTransitionOn,
-                errors?.ToList(),
+                errors.ToList(),
                 currentNodeCount,
                 targetNodeCount,
                 nodeStateCounts,
-                enableNodePublicIP,
+                default,
                 propertyBag,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningNodeStateCounts"/>. </summary>
-        /// <param name="idleNodeCount"> Number of compute nodes in idle state. </param>
-        /// <param name="runningNodeCount"> Number of compute nodes which are running jobs. </param>
-        /// <param name="preparingNodeCount"> Number of compute nodes which are being prepared. </param>
-        /// <param name="unusableNodeCount"> Number of compute nodes which are in unusable state. </param>
-        /// <param name="leavingNodeCount"> Number of compute nodes which are leaving the amlCompute. </param>
-        /// <param name="preemptedNodeCount"> Number of compute nodes which are in preempted state. </param>
-        /// <returns> A new <see cref="Models.MachineLearningNodeStateCounts"/> instance for mocking. </returns>
-        public static MachineLearningNodeStateCounts MachineLearningNodeStateCounts(int? idleNodeCount = null, int? runningNodeCount = null, int? preparingNodeCount = null, int? unusableNodeCount = null, int? leavingNodeCount = null, int? preemptedNodeCount = null)
-        {
-            return new MachineLearningNodeStateCounts(
-                idleNodeCount,
-                runningNodeCount,
-                preparingNodeCount,
-                unusableNodeCount,
-                leavingNodeCount,
-                preemptedNodeCount,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.AmlCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"> Properties of AmlCompute. </param>
-        /// <returns> A new <see cref="Models.AmlCompute"/> instance for mocking. </returns>
-        public static AmlCompute AmlCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, AmlComputeProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new AmlCompute(
-                ComputeType.AmlCompute,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceSshSettings"/>. </summary>
-        /// <param name="sshPublicAccess"> State of the public SSH port. Possible values are: Disabled - Indicates that the public ssh port is closed on this instance. Enabled - Indicates that the public ssh port is open and accessible according to the VNet/subnet policy if applicable. </param>
-        /// <param name="adminUserName"> Describes the admin user name. </param>
-        /// <param name="sshPort"> Describes the port for connecting through SSH. </param>
-        /// <param name="adminPublicKey"> Specifies the SSH rsa public key file as a string. Use "ssh-keygen -t rsa -b 2048" to generate your SSH key pairs. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceSshSettings"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceSshSettings MachineLearningComputeInstanceSshSettings(MachineLearningSshPublicAccess? sshPublicAccess = null, string adminUserName = null, int? sshPort = null, string adminPublicKey = null)
-        {
-            return new MachineLearningComputeInstanceSshSettings(sshPublicAccess, adminUserName, sshPort, adminPublicKey, serializedAdditionalRawData: null);
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ImageMetadata"/>. </summary>
@@ -2393,601 +4863,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="latestImageVersion"> Specifies the latest available operating system image version. </param>
         /// <param name="isLatestOSImageVersion"> Specifies whether this compute instance is running on the latest operating system image. </param>
         /// <returns> A new <see cref="Models.ImageMetadata"/> instance for mocking. </returns>
-        public static ImageMetadata ImageMetadata(string currentImageVersion = null, string latestImageVersion = null, bool? isLatestOSImageVersion = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ImageMetadata ImageMetadata(string currentImageVersion, string latestImageVersion, bool? isLatestOSImageVersion)
         {
-            return new ImageMetadata(currentImageVersion, latestImageVersion, isLatestOSImageVersion, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceConnectivityEndpoints"/>. </summary>
-        /// <param name="publicIPAddress"> Public IP Address of this ComputeInstance. </param>
-        /// <param name="privateIPAddress"> Private IP Address of this ComputeInstance (local to the VNET in which the compute instance is deployed). </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceConnectivityEndpoints"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceConnectivityEndpoints MachineLearningComputeInstanceConnectivityEndpoints(string publicIPAddress = null, string privateIPAddress = null)
-        {
-            return new MachineLearningComputeInstanceConnectivityEndpoints(publicIPAddress, privateIPAddress, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceApplication"/>. </summary>
-        /// <param name="displayName"> Name of the ComputeInstance application. </param>
-        /// <param name="endpointUri"> Application' endpoint URI. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceApplication"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceApplication MachineLearningComputeInstanceApplication(string displayName = null, Uri endpointUri = null)
-        {
-            return new MachineLearningComputeInstanceApplication(displayName, endpointUri, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceCreatedBy"/>. </summary>
-        /// <param name="userName"> Name of the user. </param>
-        /// <param name="userOrgId"> Uniquely identifies user' Azure Active Directory organization. </param>
-        /// <param name="userId"> Uniquely identifies the user within his/her organization. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceCreatedBy"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceCreatedBy MachineLearningComputeInstanceCreatedBy(string userName = null, string userOrgId = null, string userId = null)
-        {
-            return new MachineLearningComputeInstanceCreatedBy(userName, userOrgId, userId, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceLastOperation"/>. </summary>
-        /// <param name="operationName"> Name of the last operation. </param>
-        /// <param name="operationOn"> Time of the last operation. </param>
-        /// <param name="operationStatus"> Operation status. </param>
-        /// <param name="operationTrigger"> Trigger of operation. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceLastOperation"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceLastOperation MachineLearningComputeInstanceLastOperation(MachineLearningOperationName? operationName = null, DateTimeOffset? operationOn = null, MachineLearningOperationStatus? operationStatus = null, MachineLearningOperationTrigger? operationTrigger = null)
-        {
-            return new MachineLearningComputeInstanceLastOperation(operationName, operationOn, operationStatus, operationTrigger, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeStartStopSchedule"/>. </summary>
-        /// <param name="id"> A system assigned id for the schedule. </param>
-        /// <param name="provisioningStatus"> The current deployment state of schedule. </param>
-        /// <param name="status"> Is the schedule enabled or disabled?. </param>
-        /// <param name="action"> [Required] The compute power action. </param>
-        /// <param name="triggerType"> [Required] The schedule trigger type. </param>
-        /// <param name="recurrenceSchedule"> Required if triggerType is Recurrence. </param>
-        /// <param name="cronSchedule"> Required if triggerType is Cron. </param>
-        /// <param name="schedule"> [Deprecated] Not used any more. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeStartStopSchedule"/> instance for mocking. </returns>
-        public static MachineLearningComputeStartStopSchedule MachineLearningComputeStartStopSchedule(string id = null, MachineLearningComputeProvisioningStatus? provisioningStatus = null, MachineLearningScheduleStatus? status = null, MachineLearningComputePowerAction? action = null, MachineLearningTriggerType? triggerType = null, ComputeStartStopRecurrenceSchedule recurrenceSchedule = null, ComputeStartStopCronSchedule cronSchedule = null, MachineLearningScheduleBase schedule = null)
-        {
-            return new MachineLearningComputeStartStopSchedule(
-                id,
-                provisioningStatus,
-                status,
-                action,
-                triggerType,
-                recurrenceSchedule,
-                cronSchedule,
-                schedule,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceContainer"/>. </summary>
-        /// <param name="name"> Name of the ComputeInstance container. </param>
-        /// <param name="autosave"> Auto save settings. </param>
-        /// <param name="gpu"> Information of GPU. </param>
-        /// <param name="network"> network of this container. </param>
-        /// <param name="environment"> Environment information of this container. </param>
-        /// <param name="services"> services of this containers. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceContainer"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceContainer MachineLearningComputeInstanceContainer(string name = null, MachineLearningComputeInstanceAutosave? autosave = null, string gpu = null, MachineLearningNetwork? network = null, MachineLearningComputeInstanceEnvironmentInfo environment = null, IEnumerable<BinaryData> services = null)
-        {
-            services ??= new List<BinaryData>();
-
-            return new MachineLearningComputeInstanceContainer(
-                name,
-                autosave,
-                gpu,
-                network,
-                environment,
-                services?.ToList(),
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceEnvironmentInfo"/>. </summary>
-        /// <param name="name"> name of environment. </param>
-        /// <param name="version"> version of environment. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceEnvironmentInfo"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceEnvironmentInfo MachineLearningComputeInstanceEnvironmentInfo(string name = null, string version = null)
-        {
-            return new MachineLearningComputeInstanceEnvironmentInfo(name, version, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceDataDisk"/>. </summary>
-        /// <param name="caching"> Caching type of Data Disk. </param>
-        /// <param name="diskSizeGB"> The initial disk size in gigabytes. </param>
-        /// <param name="lun"> The lun is used to uniquely identify each data disk. If attaching multiple disks, each should have a distinct lun. </param>
-        /// <param name="storageAccountType"> type of this storage account. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceDataDisk"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceDataDisk MachineLearningComputeInstanceDataDisk(MachineLearningCachingType? caching = null, int? diskSizeGB = null, int? lun = null, MachineLearningStorageAccountType? storageAccountType = null)
-        {
-            return new MachineLearningComputeInstanceDataDisk(caching, diskSizeGB, lun, storageAccountType, serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstanceDataMount"/>. </summary>
-        /// <param name="source"> Source of the ComputeInstance data mount. </param>
-        /// <param name="sourceType"> Data source type. </param>
-        /// <param name="mountName"> name of the ComputeInstance data mount. </param>
-        /// <param name="mountAction"> Mount Action. </param>
-        /// <param name="createdBy"> who this data mount created by. </param>
-        /// <param name="mountPath"> Path of this data mount. </param>
-        /// <param name="mountState"> Mount state. </param>
-        /// <param name="mountedOn"> The time when the disk mounted. </param>
-        /// <param name="error"> Error of this data mount. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstanceDataMount"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstanceDataMount MachineLearningComputeInstanceDataMount(string source = null, MachineLearningSourceType? sourceType = null, string mountName = null, MachineLearningMountAction? mountAction = null, string createdBy = null, string mountPath = null, MachineLearningMountState? mountState = null, DateTimeOffset? mountedOn = null, string error = null)
-        {
-            return new MachineLearningComputeInstanceDataMount(
-                source,
-                sourceType,
-                mountName,
-                mountAction,
-                createdBy,
-                mountPath,
-                mountState,
-                mountedOn,
-                error,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningComputeInstance"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"> Properties of ComputeInstance. </param>
-        /// <returns> A new <see cref="Models.MachineLearningComputeInstance"/> instance for mocking. </returns>
-        public static MachineLearningComputeInstance MachineLearningComputeInstance(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningComputeInstanceProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningComputeInstance(
-                ComputeType.ComputeInstance,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningVirtualMachineCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"></param>
-        /// <returns> A new <see cref="Models.MachineLearningVirtualMachineCompute"/> instance for mocking. </returns>
-        public static MachineLearningVirtualMachineCompute MachineLearningVirtualMachineCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningVirtualMachineProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningVirtualMachineCompute(
-                ComputeType.VirtualMachine,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningHDInsightCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"> HDInsight compute properties. </param>
-        /// <returns> A new <see cref="Models.MachineLearningHDInsightCompute"/> instance for mocking. </returns>
-        public static MachineLearningHDInsightCompute MachineLearningHDInsightCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningHDInsightProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningHDInsightCompute(
-                ComputeType.HDInsight,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDataFactoryCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <returns> A new <see cref="Models.MachineLearningDataFactoryCompute"/> instance for mocking. </returns>
-        public static MachineLearningDataFactoryCompute MachineLearningDataFactoryCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningDataFactoryCompute(
-                ComputeType.DataFactory,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDatabricksCompute"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"> Properties of Databricks. </param>
-        /// <returns> A new <see cref="Models.MachineLearningDatabricksCompute"/> instance for mocking. </returns>
-        public static MachineLearningDatabricksCompute MachineLearningDatabricksCompute(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningDatabricksProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningDatabricksCompute(
-                ComputeType.Databricks,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDataLakeAnalytics"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="dataLakeStoreAccountName"></param>
-        /// <returns> A new <see cref="Models.MachineLearningDataLakeAnalytics"/> instance for mocking. </returns>
-        public static MachineLearningDataLakeAnalytics MachineLearningDataLakeAnalytics(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, string dataLakeStoreAccountName = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningDataLakeAnalytics(
-                ComputeType.DataLakeAnalytics,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                dataLakeStoreAccountName != null ? new MachineLearningDataLakeAnalyticsProperties(dataLakeStoreAccountName, serializedAdditionalRawData: null) : null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningSynapseSpark"/>. </summary>
-        /// <param name="computeLocation"> Location for the underlying compute. </param>
-        /// <param name="provisioningState"> The provision state of the cluster. Valid values are Unknown, Updating, Provisioning, Succeeded, and Failed. </param>
-        /// <param name="description"> The description of the Machine Learning compute. </param>
-        /// <param name="createdOn"> The time at which the compute was created. </param>
-        /// <param name="modifiedOn"> The time at which the compute was last modified. </param>
-        /// <param name="resourceId"> ARM resource id of the underlying compute. </param>
-        /// <param name="provisioningErrors"> Errors during provisioning. </param>
-        /// <param name="isAttachedCompute"> Indicating whether the compute was provisioned by user and brought from outside if true, or machine learning service provisioned it if false. </param>
-        /// <param name="disableLocalAuth"> Opt-out of local authentication and ensure customers can use only MSI and AAD exclusively for authentication. </param>
-        /// <param name="properties"></param>
-        /// <returns> A new <see cref="Models.MachineLearningSynapseSpark"/> instance for mocking. </returns>
-        public static MachineLearningSynapseSpark MachineLearningSynapseSpark(string computeLocation = null, MachineLearningProvisioningState? provisioningState = null, string description = null, DateTimeOffset? createdOn = null, DateTimeOffset? modifiedOn = null, ResourceIdentifier resourceId = null, IEnumerable<MachineLearningError> provisioningErrors = null, bool? isAttachedCompute = null, bool? disableLocalAuth = null, MachineLearningSynapseSparkProperties properties = null)
-        {
-            provisioningErrors ??= new List<MachineLearningError>();
-
-            return new MachineLearningSynapseSpark(
-                ComputeType.SynapseSpark,
-                computeLocation,
-                provisioningState,
-                description,
-                createdOn,
-                modifiedOn,
-                resourceId,
-                provisioningErrors?.ToList(),
-                isAttachedCompute,
-                disableLocalAuth,
-                serializedAdditionalRawData: null,
-                properties);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAksComputeSecrets"/>. </summary>
-        /// <param name="userKubeConfig"> Content of kubeconfig file that can be used to connect to the Kubernetes cluster. </param>
-        /// <param name="adminKubeConfig"> Content of kubeconfig file that can be used to connect to the Kubernetes cluster. </param>
-        /// <param name="imagePullSecretName"> Image registry pull secret. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAksComputeSecrets"/> instance for mocking. </returns>
-        public static MachineLearningAksComputeSecrets MachineLearningAksComputeSecrets(string userKubeConfig = null, string adminKubeConfig = null, string imagePullSecretName = null)
-        {
-            return new MachineLearningAksComputeSecrets(ComputeType.Aks, serializedAdditionalRawData: null, userKubeConfig, adminKubeConfig, imagePullSecretName);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningVirtualMachineSecrets"/>. </summary>
-        /// <param name="administratorAccount"> Admin credentials for virtual machine. </param>
-        /// <returns> A new <see cref="Models.MachineLearningVirtualMachineSecrets"/> instance for mocking. </returns>
-        public static MachineLearningVirtualMachineSecrets MachineLearningVirtualMachineSecrets(MachineLearningVmSshCredentials administratorAccount = null)
-        {
-            return new MachineLearningVirtualMachineSecrets(ComputeType.VirtualMachine, serializedAdditionalRawData: null, administratorAccount);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningDatabricksComputeSecrets"/>. </summary>
-        /// <param name="databricksAccessToken"> access token for databricks account. </param>
-        /// <returns> A new <see cref="Models.MachineLearningDatabricksComputeSecrets"/> instance for mocking. </returns>
-        public static MachineLearningDatabricksComputeSecrets MachineLearningDatabricksComputeSecrets(string databricksAccessToken = null)
-        {
-            return new MachineLearningDatabricksComputeSecrets(ComputeType.Databricks, serializedAdditionalRawData: null, databricksAccessToken);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.ServiceTagDestination"/>. </summary>
-        /// <param name="action"> The action enum for networking rule. </param>
-        /// <param name="addressPrefixes"> Optional, if provided, the ServiceTag property will be ignored. </param>
-        /// <param name="portRanges"></param>
-        /// <param name="protocol"></param>
-        /// <param name="serviceTag"></param>
-        /// <returns> A new <see cref="Models.ServiceTagDestination"/> instance for mocking. </returns>
-        public static ServiceTagDestination ServiceTagDestination(NetworkingRuleAction? action = null, IEnumerable<string> addressPrefixes = null, string portRanges = null, string protocol = null, string serviceTag = null)
-        {
-            addressPrefixes ??= new List<string>();
-
-            return new ServiceTagDestination(
-                action,
-                addressPrefixes?.ToList(),
-                portRanges,
-                protocol,
-                serviceTag,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningPatAuthTypeWorkspaceConnection"/>. </summary>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <param name="credentialsPat"></param>
-        /// <returns> A new <see cref="Models.MachineLearningPatAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
-        public static MachineLearningPatAuthTypeWorkspaceConnection MachineLearningPatAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, string credentialsPat = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new MachineLearningPatAuthTypeWorkspaceConnection(
-                MachineLearningConnectionAuthType.Pat,
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentialsPat != null ? new WorkspaceConnectionPersonalAccessToken(credentialsPat, serializedAdditionalRawData: null) : null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningSasAuthTypeWorkspaceConnection"/>. </summary>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <param name="credentialsSas"></param>
-        /// <returns> A new <see cref="Models.MachineLearningSasAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
-        public static MachineLearningSasAuthTypeWorkspaceConnection MachineLearningSasAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, string credentialsSas = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new MachineLearningSasAuthTypeWorkspaceConnection(
-                MachineLearningConnectionAuthType.Sas,
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentialsSas != null ? new WorkspaceConnectionSharedAccessSignature(credentialsSas, serializedAdditionalRawData: null) : null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/>. </summary>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <param name="credentials"></param>
-        /// <returns> A new <see cref="Models.MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
-        public static MachineLearningUsernamePasswordAuthTypeWorkspaceConnection MachineLearningUsernamePasswordAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, MachineLearningWorkspaceConnectionUsernamePassword credentials = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new MachineLearningUsernamePasswordAuthTypeWorkspaceConnection(
-                MachineLearningConnectionAuthType.UsernamePassword,
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentials);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningNoneAuthTypeWorkspaceConnection"/>. </summary>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <returns> A new <see cref="Models.MachineLearningNoneAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
-        public static MachineLearningNoneAuthTypeWorkspaceConnection MachineLearningNoneAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new MachineLearningNoneAuthTypeWorkspaceConnection(
-                MachineLearningConnectionAuthType.None,
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/>. </summary>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <param name="credentials"></param>
-        /// <returns> A new <see cref="Models.MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
-        public static MachineLearningManagedIdentityAuthTypeWorkspaceConnection MachineLearningManagedIdentityAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, MachineLearningWorkspaceConnectionManagedIdentity credentials = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new MachineLearningManagedIdentityAuthTypeWorkspaceConnection(
-                MachineLearningConnectionAuthType.ManagedIdentity,
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentials);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.AadAuthTypeWorkspaceConnectionProperties"/>. </summary>
-        /// <param name="category"> Category of the connection. </param>
-        /// <param name="createdByWorkspaceArmId"></param>
-        /// <param name="expiryOn"></param>
-        /// <param name="group"> Group based on connection category. </param>
-        /// <param name="isSharedToAll"></param>
-        /// <param name="target"></param>
-        /// <param name="metadata"> Store user metadata for this connection. </param>
-        /// <param name="sharedUserList"></param>
-        /// <param name="value"> Value details of the workspace connection. </param>
-        /// <param name="valueFormat"> format for the workspace connection value. </param>
-        /// <returns> A new <see cref="Models.AadAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static AadAuthTypeWorkspaceConnectionProperties AadAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null)
-        {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-
-            return new AadAuthTypeWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.Aad,
-                category,
-                createdByWorkspaceArmId,
-                expiryOn,
-                group,
-                isSharedToAll,
-                target,
-                metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null);
+            return new ImageMetadata(currentImageVersion, latestImageVersion, default, default, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/>. </summary>
@@ -3003,24 +4882,27 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"> format for the workspace connection value. </param>
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static AccessKeyAuthTypeWorkspaceConnectionProperties AccessKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, WorkspaceConnectionAccessKey credentials = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AccessKeyAuthTypeWorkspaceConnectionProperties AccessKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, WorkspaceConnectionAccessKey credentials)
         {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
 
             return new AccessKeyAuthTypeWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.AccessKey,
+                ConnectionAuthType.AccessKey,
                 category,
                 createdByWorkspaceArmId,
+                default,
                 expiryOn,
-                group,
+                @group,
                 isSharedToAll,
-                target,
                 metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
+                default,
+                default,
+                sharedUserList.ToList(),
+                target,
+                default,
+                additionalBinaryDataProperties: null,
                 credentials);
         }
 
@@ -3037,25 +4919,28 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"> format for the workspace connection value. </param>
         /// <param name="credentialsKey"></param>
         /// <returns> A new <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static AccountKeyAuthTypeWorkspaceConnectionProperties AccountKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, string credentialsKey = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AccountKeyAuthTypeWorkspaceConnectionProperties AccountKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsKey)
         {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
 
             return new AccountKeyAuthTypeWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.AccountKey,
+                ConnectionAuthType.AccountKey,
                 category,
                 createdByWorkspaceArmId,
+                default,
                 expiryOn,
-                group,
+                @group,
                 isSharedToAll,
-                target,
                 metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentialsKey != null ? new WorkspaceConnectionAccountKey(credentialsKey, serializedAdditionalRawData: null) : null);
+                default,
+                default,
+                sharedUserList.ToList(),
+                target,
+                default,
+                additionalBinaryDataProperties: null,
+                default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/>. </summary>
@@ -3071,25 +4956,28 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"> format for the workspace connection value. </param>
         /// <param name="credentialsKey"> Api key object for workspace connection credential. </param>
         /// <returns> A new <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static ApiKeyAuthWorkspaceConnectionProperties ApiKeyAuthWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, string credentialsKey = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApiKeyAuthWorkspaceConnectionProperties ApiKeyAuthWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsKey)
         {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
 
             return new ApiKeyAuthWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.ApiKey,
+                ConnectionAuthType.ApiKey,
                 category,
                 createdByWorkspaceArmId,
+                default,
                 expiryOn,
-                group,
+                @group,
                 isSharedToAll,
-                target,
                 metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentialsKey != null ? new WorkspaceConnectionApiKey(credentialsKey, serializedAdditionalRawData: null) : null);
+                default,
+                default,
+                sharedUserList.ToList(),
+                target,
+                default,
+                additionalBinaryDataProperties: null,
+                default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.CustomKeysWorkspaceConnectionProperties"/>. </summary>
@@ -3105,26 +4993,29 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"> format for the workspace connection value. </param>
         /// <param name="credentialsKeys"> Custom Keys credential object. </param>
         /// <returns> A new <see cref="Models.CustomKeysWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static CustomKeysWorkspaceConnectionProperties CustomKeysWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, IDictionary<string, string> credentialsKeys = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CustomKeysWorkspaceConnectionProperties CustomKeysWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, IDictionary<string, string> credentialsKeys)
         {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
-            credentialsKeys ??= new Dictionary<string, string>();
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
+            credentialsKeys ??= new ChangeTrackingDictionary<string, string>();
 
             return new CustomKeysWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.CustomKeys,
+                ConnectionAuthType.CustomKeys,
                 category,
                 createdByWorkspaceArmId,
+                default,
                 expiryOn,
-                group,
+                @group,
                 isSharedToAll,
-                target,
                 metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
-                credentialsKeys != null ? new CustomKeys(credentialsKeys, serializedAdditionalRawData: null) : null);
+                default,
+                default,
+                sharedUserList.ToList(),
+                target,
+                default,
+                additionalBinaryDataProperties: null,
+                default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/>. </summary>
@@ -3140,27 +5031,30 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"> format for the workspace connection value. </param>
         /// <param name="credentials">
         /// ClientId and ClientSecret are required. Other properties are optional
-        /// depending on each OAuth2 provider's implementation.
+        ///             depending on each OAuth2 provider's implementation.
         /// </param>
         /// <returns> A new <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static OAuth2AuthTypeWorkspaceConnectionProperties OAuth2AuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, WorkspaceConnectionOAuth2 credentials = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OAuth2AuthTypeWorkspaceConnectionProperties OAuth2AuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, WorkspaceConnectionOAuth2 credentials)
         {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
 
             return new OAuth2AuthTypeWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.OAuth2,
+                ConnectionAuthType.OAuth2,
                 category,
                 createdByWorkspaceArmId,
+                default,
                 expiryOn,
-                group,
+                @group,
                 isSharedToAll,
-                target,
                 metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
+                default,
+                default,
+                sharedUserList.ToList(),
+                target,
+                default,
+                additionalBinaryDataProperties: null,
                 credentials);
         }
 
@@ -3177,24 +5071,27 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"> format for the workspace connection value. </param>
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
-        public static ServicePrincipalAuthTypeWorkspaceConnectionProperties ServicePrincipalAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = null, ResourceIdentifier createdByWorkspaceArmId = null, DateTimeOffset? expiryOn = null, WorkspaceConnectionGroup? group = null, bool? isSharedToAll = null, string target = null, IDictionary<string, string> metadata = null, IEnumerable<string> sharedUserList = null, string value = null, MachineLearningValueFormat? valueFormat = null, WorkspaceConnectionServicePrincipal credentials = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ServicePrincipalAuthTypeWorkspaceConnectionProperties ServicePrincipalAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, WorkspaceConnectionServicePrincipal credentials)
         {
-            metadata ??= new Dictionary<string, string>();
-            sharedUserList ??= new List<string>();
+            metadata ??= new ChangeTrackingDictionary<string, string>();
+            sharedUserList ??= new ChangeTrackingList<string>();
 
             return new ServicePrincipalAuthTypeWorkspaceConnectionProperties(
-                MachineLearningConnectionAuthType.ServicePrincipal,
+                ConnectionAuthType.ServicePrincipal,
                 category,
                 createdByWorkspaceArmId,
+                default,
                 expiryOn,
-                group,
+                @group,
                 isSharedToAll,
-                target,
                 metadata,
-                sharedUserList?.ToList(),
-                value,
-                valueFormat,
-                serializedAdditionalRawData: null,
+                default,
+                default,
+                sharedUserList.ToList(),
+                target,
+                default,
+                additionalBinaryDataProperties: null,
                 credentials);
         }
 
@@ -3207,433 +5104,66 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
         /// <param name="services">
         /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        ///             For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
         /// </param>
         /// <param name="computeId"> ARM resource ID of the compute resource. </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="identity">
         /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// Please note <see cref="MachineLearningIdentityConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="AmlToken"/>, <see cref="MachineLearningManagedIdentity"/> and <see cref="MachineLearningUserIdentity"/>.
+        ///             Defaults to AmlToken if null.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include ,  and .
         /// </param>
         /// <param name="componentId"> ARM resource ID of the component resource. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
         /// <param name="resources"> Compute Resource configuration for the job. </param>
         /// <param name="environmentId">
         /// The ARM resource ID of the Environment specification for the job.
-        /// This is optional value to provide, if not provided, AutoML will default this to Production AutoML curated environment version when running the job.
+        ///             This is optional value to provide, if not provided, AutoML will default this to Production AutoML curated environment version when running the job.
         /// </param>
         /// <param name="environmentVariables"> Environment variables included in the job. </param>
         /// <param name="taskDetails">
         /// [Required] This represents scenario which can be one of Tables/NLP/Image
-        /// Please note <see cref="AutoMLVertical"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="ClassificationTask"/>, <see cref="MachineLearningForecasting"/>, <see cref="ImageClassification"/>, <see cref="ImageClassificationMultilabel"/>, <see cref="ImageInstanceSegmentation"/>, <see cref="ImageObjectDetection"/>, <see cref="AutoMLVerticalRegression"/>, <see cref="TextClassification"/>, <see cref="Models.TextClassificationMultilabel"/> and <see cref="Models.TextNer"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include , , , , , , , ,  and .
         /// </param>
         /// <param name="outputs">
         /// Mapping of output data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobOutput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobOutput"/>, <see cref="MachineLearningFlowModelJobOutput"/>, <see cref="MachineLearningTableJobOutput"/>, <see cref="MachineLearningTritonModelJobOutput"/>, <see cref="MachineLearningUriFileJobOutput"/> and <see cref="MachineLearningUriFolderJobOutput"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include , , , ,  and .
         /// </param>
         /// <param name="queueJobTier"> Queue settings for the job. </param>
         /// <returns> A new <see cref="Models.AutoMLJob"/> instance for mocking. </returns>
-        public static AutoMLJob AutoMLJob(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string displayName = null, MachineLearningJobStatus? status = null, string experimentName = null, IDictionary<string, MachineLearningJobService> services = null, ResourceIdentifier computeId = null, bool? isArchived = null, MachineLearningIdentityConfiguration identity = null, ResourceIdentifier componentId = null, NotificationSetting notificationSetting = null, MachineLearningJobResourceConfiguration resources = null, string environmentId = null, IDictionary<string, string> environmentVariables = null, AutoMLVertical taskDetails = null, IDictionary<string, MachineLearningJobOutput> outputs = null, JobTier? queueJobTier = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AutoMLJob AutoMLJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, MachineLearningJobResourceConfiguration resources, string environmentId, IDictionary<string, string> environmentVariables, AutoMLVertical taskDetails, IDictionary<string, MachineLearningJobOutput> outputs, JobTier? queueJobTier)
         {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            services ??= new Dictionary<string, MachineLearningJobService>();
-            environmentVariables ??= new Dictionary<string, string>();
-            outputs ??= new Dictionary<string, MachineLearningJobOutput>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
 
             return new AutoMLJob(
                 description,
-                tags,
                 properties,
-                serializedAdditionalRawData: null,
+                tags,
+                additionalBinaryDataProperties: null,
+                componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
                 JobType.AutoML,
-                displayName,
-                status,
-                experimentName,
-                services,
-                computeId,
-                isArchived,
-                identity,
-                componentId,
                 notificationSetting,
-                resources,
-                environmentId,
-                environmentVariables,
-                taskDetails,
-                outputs,
-                queueJobTier != null ? new JobQueueSettings(queueJobTier, serializedAdditionalRawData: null) : null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAzureBlobDatastore"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
-        /// <param name="credentials">
-        /// [Required] Account credentials.
-        /// Please note <see cref="MachineLearningDatastoreCredentials"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningAccountKeyDatastoreCredentials"/>, <see cref="MachineLearningCertificateDatastoreCredentials"/>, <see cref="MachineLearningNoneDatastoreCredentials"/>, <see cref="MachineLearningSasDatastoreCredentials"/> and <see cref="MachineLearningServicePrincipalDatastoreCredentials"/>.
-        /// </param>
-        /// <param name="accountName"> Storage account name. </param>
-        /// <param name="containerName"> Storage account container name. </param>
-        /// <param name="endpoint"> Azure cloud endpoint for the storage account. </param>
-        /// <param name="protocol"> Protocol used to communicate with the storage account. </param>
-        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
-        /// <param name="subscriptionId"> Azure Subscription Id. </param>
-        /// <param name="resourceGroup"> Azure Resource Group name. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAzureBlobDatastore"/> instance for mocking. </returns>
-        public static MachineLearningAzureBlobDatastore MachineLearningAzureBlobDatastore(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isDefault = null, MachineLearningDatastoreCredentials credentials = null, string accountName = null, string containerName = null, string endpoint = null, string protocol = null, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = null, string subscriptionId = null, string resourceGroup = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningAzureBlobDatastore(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                DatastoreType.AzureBlob,
-                isDefault,
-                credentials,
-                accountName,
-                containerName,
-                endpoint,
-                protocol,
-                serviceDataAccessAuthIdentity,
-                subscriptionId,
-                resourceGroup);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAzureDataLakeGen1Datastore"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
-        /// <param name="credentials">
-        /// [Required] Account credentials.
-        /// Please note <see cref="MachineLearningDatastoreCredentials"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningAccountKeyDatastoreCredentials"/>, <see cref="MachineLearningCertificateDatastoreCredentials"/>, <see cref="MachineLearningNoneDatastoreCredentials"/>, <see cref="MachineLearningSasDatastoreCredentials"/> and <see cref="MachineLearningServicePrincipalDatastoreCredentials"/>.
-        /// </param>
-        /// <param name="storeName"> [Required] Azure Data Lake store name. </param>
-        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
-        /// <param name="subscriptionId"> Azure Subscription Id. </param>
-        /// <param name="resourceGroup"> Azure Resource Group name. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAzureDataLakeGen1Datastore"/> instance for mocking. </returns>
-        public static MachineLearningAzureDataLakeGen1Datastore MachineLearningAzureDataLakeGen1Datastore(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isDefault = null, MachineLearningDatastoreCredentials credentials = null, string storeName = null, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = null, string subscriptionId = null, string resourceGroup = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningAzureDataLakeGen1Datastore(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                DatastoreType.AzureDataLakeGen1,
-                isDefault,
-                credentials,
-                storeName,
-                serviceDataAccessAuthIdentity,
-                subscriptionId,
-                resourceGroup);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAzureDataLakeGen2Datastore"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
-        /// <param name="credentials">
-        /// [Required] Account credentials.
-        /// Please note <see cref="MachineLearningDatastoreCredentials"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningAccountKeyDatastoreCredentials"/>, <see cref="MachineLearningCertificateDatastoreCredentials"/>, <see cref="MachineLearningNoneDatastoreCredentials"/>, <see cref="MachineLearningSasDatastoreCredentials"/> and <see cref="MachineLearningServicePrincipalDatastoreCredentials"/>.
-        /// </param>
-        /// <param name="filesystem"> [Required] The name of the Data Lake Gen2 filesystem. </param>
-        /// <param name="accountName"> [Required] Storage account name. </param>
-        /// <param name="endpoint"> Azure cloud endpoint for the storage account. </param>
-        /// <param name="protocol"> Protocol used to communicate with the storage account. </param>
-        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
-        /// <param name="subscriptionId"> Azure Subscription Id. </param>
-        /// <param name="resourceGroup"> Azure Resource Group name. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAzureDataLakeGen2Datastore"/> instance for mocking. </returns>
-        public static MachineLearningAzureDataLakeGen2Datastore MachineLearningAzureDataLakeGen2Datastore(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isDefault = null, MachineLearningDatastoreCredentials credentials = null, string filesystem = null, string accountName = null, string endpoint = null, string protocol = null, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = null, string subscriptionId = null, string resourceGroup = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningAzureDataLakeGen2Datastore(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                DatastoreType.AzureDataLakeGen2,
-                isDefault,
-                credentials,
-                filesystem,
-                accountName,
-                endpoint,
-                protocol,
-                serviceDataAccessAuthIdentity,
-                subscriptionId,
-                resourceGroup);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningAzureFileDatastore"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
-        /// <param name="credentials">
-        /// [Required] Account credentials.
-        /// Please note <see cref="MachineLearningDatastoreCredentials"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningAccountKeyDatastoreCredentials"/>, <see cref="MachineLearningCertificateDatastoreCredentials"/>, <see cref="MachineLearningNoneDatastoreCredentials"/>, <see cref="MachineLearningSasDatastoreCredentials"/> and <see cref="MachineLearningServicePrincipalDatastoreCredentials"/>.
-        /// </param>
-        /// <param name="accountName"> [Required] Storage account name. </param>
-        /// <param name="fileShareName"> [Required] The name of the Azure file share that the datastore points to. </param>
-        /// <param name="endpoint"> Azure cloud endpoint for the storage account. </param>
-        /// <param name="protocol"> Protocol used to communicate with the storage account. </param>
-        /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
-        /// <param name="subscriptionId"> Azure Subscription Id. </param>
-        /// <param name="resourceGroup"> Azure Resource Group name. </param>
-        /// <returns> A new <see cref="Models.MachineLearningAzureFileDatastore"/> instance for mocking. </returns>
-        public static MachineLearningAzureFileDatastore MachineLearningAzureFileDatastore(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isDefault = null, MachineLearningDatastoreCredentials credentials = null, string accountName = null, string fileShareName = null, string endpoint = null, string protocol = null, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = null, string subscriptionId = null, string resourceGroup = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-
-            return new MachineLearningAzureFileDatastore(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                DatastoreType.AzureFile,
-                isDefault,
-                credentials,
-                accountName,
-                fileShareName,
-                endpoint,
-                protocol,
-                serviceDataAccessAuthIdentity,
-                subscriptionId,
-                resourceGroup);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningCommandJob"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="displayName"> Display name of job. </param>
-        /// <param name="status"> Status of the job. </param>
-        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
-        /// <param name="services">
-        /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
-        /// </param>
-        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="identity">
-        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// Please note <see cref="MachineLearningIdentityConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="AmlToken"/>, <see cref="MachineLearningManagedIdentity"/> and <see cref="MachineLearningUserIdentity"/>.
-        /// </param>
-        /// <param name="componentId"> ARM resource ID of the component resource. </param>
-        /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="resources"> Compute Resource configuration for the job. </param>
-        /// <param name="codeId"> ARM resource ID of the code asset. </param>
-        /// <param name="command"> [Required] The command to execute on startup of the job. eg. "python train.py". </param>
-        /// <param name="environmentId"> [Required] The ARM resource ID of the Environment specification for the job. </param>
-        /// <param name="inputs">
-        /// Mapping of input data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobInput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobInput"/>, <see cref="MachineLearningLiteralJobInput"/>, <see cref="MachineLearningFlowModelJobInput"/>, <see cref="MachineLearningTableJobInput"/>, <see cref="MachineLearningTritonModelJobInput"/>, <see cref="MachineLearningUriFileJobInput"/> and <see cref="MachineLearningUriFolderJobInput"/>.
-        /// </param>
-        /// <param name="outputs">
-        /// Mapping of output data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobOutput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobOutput"/>, <see cref="MachineLearningFlowModelJobOutput"/>, <see cref="MachineLearningTableJobOutput"/>, <see cref="MachineLearningTritonModelJobOutput"/>, <see cref="MachineLearningUriFileJobOutput"/> and <see cref="MachineLearningUriFolderJobOutput"/>.
-        /// </param>
-        /// <param name="distribution">
-        /// Distribution configuration of the job. If set, this should be one of Mpi, Tensorflow, PyTorch, or null.
-        /// Please note <see cref="MachineLearningDistributionConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MpiDistributionConfiguration"/>, <see cref="PyTorchDistributionConfiguration"/> and <see cref="TensorFlowDistributionConfiguration"/>.
-        /// </param>
-        /// <param name="limits"> Command Job limit. </param>
-        /// <param name="environmentVariables"> Environment variables included in the job. </param>
-        /// <param name="parameters"> Input parameters. </param>
-        /// <param name="queueJobTier"> Queue settings for the job. </param>
-        /// <returns> A new <see cref="Models.MachineLearningCommandJob"/> instance for mocking. </returns>
-        public static MachineLearningCommandJob MachineLearningCommandJob(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string displayName = null, MachineLearningJobStatus? status = null, string experimentName = null, IDictionary<string, MachineLearningJobService> services = null, ResourceIdentifier computeId = null, bool? isArchived = null, MachineLearningIdentityConfiguration identity = null, ResourceIdentifier componentId = null, NotificationSetting notificationSetting = null, MachineLearningJobResourceConfiguration resources = null, ResourceIdentifier codeId = null, string command = null, ResourceIdentifier environmentId = null, IDictionary<string, MachineLearningJobInput> inputs = null, IDictionary<string, MachineLearningJobOutput> outputs = null, MachineLearningDistributionConfiguration distribution = null, MachineLearningCommandJobLimits limits = null, IDictionary<string, string> environmentVariables = null, BinaryData parameters = null, JobTier? queueJobTier = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            services ??= new Dictionary<string, MachineLearningJobService>();
-            inputs ??= new Dictionary<string, MachineLearningJobInput>();
-            outputs ??= new Dictionary<string, MachineLearningJobOutput>();
-            environmentVariables ??= new Dictionary<string, string>();
-
-            return new MachineLearningCommandJob(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                JobType.Command,
-                displayName,
-                status,
-                experimentName,
                 services,
-                computeId,
-                isArchived,
-                identity,
-                componentId,
-                notificationSetting,
-                resources,
-                codeId,
-                command,
+                status,
                 environmentId,
-                inputs,
+                environmentVariables,
                 outputs,
-                distribution,
-                limits,
-                environmentVariables,
-                parameters,
-                queueJobTier != null ? new JobQueueSettings(queueJobTier, serializedAdditionalRawData: null) : null);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.DockerCredential"/>. </summary>
-        /// <param name="userName"> DockerCredential user name. </param>
-        /// <param name="password"> DockerCredential user password. </param>
-        /// <returns> A new <see cref="Models.DockerCredential"/> instance for mocking. </returns>
-        public static DockerCredential DockerCredential(string userName = null, string password = null)
-        {
-            return new DockerCredential(DataReferenceCredentialType.DockerCredentials, serializedAdditionalRawData: null, userName, password);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningKubernetesOnlineDeployment"/>. </summary>
-        /// <param name="description"> Description of the endpoint deployment. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
-        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
-        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
-        /// <param name="scaleSettings">
-        /// Scale settings for the deployment.
-        /// If it is null or not provided,
-        /// it defaults to TargetUtilizationScaleSettings for KubernetesOnlineDeployment
-        /// and to DefaultScaleSettings for ManagedOnlineDeployment.
-        /// Please note <see cref="MachineLearningOnlineScaleSettings"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningDefaultScaleSettings"/> and <see cref="MachineLearningTargetUtilizationScaleSettings"/>.
-        /// </param>
-        /// <param name="requestSettings"> Request settings for the deployment. </param>
-        /// <param name="modelMountPath"> The path to mount the model in custom container. </param>
-        /// <param name="appInsightsEnabled"> If true, enables Application Insights logging. </param>
-        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
-        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
-        /// <param name="instanceType"> Compute instance type. </param>
-        /// <param name="model"> The URI path to the model. </param>
-        /// <param name="egressPublicNetworkAccess"> If Enabled, allow egress public network access. If Disabled, this will create secure egress. Default: Enabled. </param>
-        /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
-        /// <param name="containerResourceRequirements"> The resource requirements for the container (cpu and memory). </param>
-        /// <returns> A new <see cref="Models.MachineLearningKubernetesOnlineDeployment"/> instance for mocking. </returns>
-        public static MachineLearningKubernetesOnlineDeployment MachineLearningKubernetesOnlineDeployment(string description = null, IDictionary<string, string> properties = null, MachineLearningCodeConfiguration codeConfiguration = null, string environmentId = null, IDictionary<string, string> environmentVariables = null, MachineLearningOnlineScaleSettings scaleSettings = null, MachineLearningOnlineRequestSettings requestSettings = null, string modelMountPath = null, bool? appInsightsEnabled = null, MachineLearningProbeSettings livenessProbe = null, MachineLearningProbeSettings readinessProbe = null, MachineLearningDeploymentProvisioningState? provisioningState = null, string instanceType = null, string model = null, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess = null, DataCollector dataCollector = null, MachineLearningContainerResourceRequirements containerResourceRequirements = null)
-        {
-            properties ??= new Dictionary<string, string>();
-            environmentVariables ??= new Dictionary<string, string>();
-
-            return new MachineLearningKubernetesOnlineDeployment(
-                description,
-                properties,
-                codeConfiguration,
-                environmentId,
-                environmentVariables,
-                serializedAdditionalRawData: null,
-                MachineLearningEndpointComputeType.Kubernetes,
-                scaleSettings,
-                requestSettings,
-                modelMountPath,
-                appInsightsEnabled,
-                livenessProbe,
-                readinessProbe,
-                provisioningState,
-                instanceType,
-                model,
-                egressPublicNetworkAccess,
-                dataCollector,
-                containerResourceRequirements);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.ManagedIdentityCredential"/>. </summary>
-        /// <param name="managedIdentityType"> ManagedIdentityCredential identity type. </param>
-        /// <param name="userManagedIdentityResourceId"> Full arm scope for the Id. For ManagedIdentityType = SystemManaged, this field is null. </param>
-        /// <param name="userManagedIdentityClientId"> ClientId for the UAMI. For ManagedIdentityType = SystemManaged, this field is null. </param>
-        /// <param name="userManagedIdentityPrincipalId"> PrincipalId for the UAMI. For ManagedIdentityType = SystemManaged, this field is null. </param>
-        /// <param name="userManagedIdentityTenantId"> TenantId for the UAMI. For ManagedIdentityType = SystemManaged, this field is null. </param>
-        /// <returns> A new <see cref="Models.ManagedIdentityCredential"/> instance for mocking. </returns>
-        public static ManagedIdentityCredential ManagedIdentityCredential(string managedIdentityType = null, string userManagedIdentityResourceId = null, string userManagedIdentityClientId = null, string userManagedIdentityPrincipalId = null, string userManagedIdentityTenantId = null)
-        {
-            return new ManagedIdentityCredential(
-                DataReferenceCredentialType.ManagedIdentity,
-                serializedAdditionalRawData: null,
-                managedIdentityType,
-                userManagedIdentityResourceId,
-                userManagedIdentityClientId,
-                userManagedIdentityPrincipalId,
-                userManagedIdentityTenantId);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningManagedOnlineDeployment"/>. </summary>
-        /// <param name="description"> Description of the endpoint deployment. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="codeConfiguration"> Code configuration for the endpoint deployment. </param>
-        /// <param name="environmentId"> ARM resource ID or AssetId of the environment specification for the endpoint deployment. </param>
-        /// <param name="environmentVariables"> Environment variables configuration for the deployment. </param>
-        /// <param name="scaleSettings">
-        /// Scale settings for the deployment.
-        /// If it is null or not provided,
-        /// it defaults to TargetUtilizationScaleSettings for KubernetesOnlineDeployment
-        /// and to DefaultScaleSettings for ManagedOnlineDeployment.
-        /// Please note <see cref="MachineLearningOnlineScaleSettings"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningDefaultScaleSettings"/> and <see cref="MachineLearningTargetUtilizationScaleSettings"/>.
-        /// </param>
-        /// <param name="requestSettings"> Request settings for the deployment. </param>
-        /// <param name="modelMountPath"> The path to mount the model in custom container. </param>
-        /// <param name="appInsightsEnabled"> If true, enables Application Insights logging. </param>
-        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
-        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
-        /// <param name="instanceType"> Compute instance type. </param>
-        /// <param name="model"> The URI path to the model. </param>
-        /// <param name="egressPublicNetworkAccess"> If Enabled, allow egress public network access. If Disabled, this will create secure egress. Default: Enabled. </param>
-        /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
-        /// <returns> A new <see cref="Models.MachineLearningManagedOnlineDeployment"/> instance for mocking. </returns>
-        public static MachineLearningManagedOnlineDeployment MachineLearningManagedOnlineDeployment(string description = null, IDictionary<string, string> properties = null, MachineLearningCodeConfiguration codeConfiguration = null, string environmentId = null, IDictionary<string, string> environmentVariables = null, MachineLearningOnlineScaleSettings scaleSettings = null, MachineLearningOnlineRequestSettings requestSettings = null, string modelMountPath = null, bool? appInsightsEnabled = null, MachineLearningProbeSettings livenessProbe = null, MachineLearningProbeSettings readinessProbe = null, MachineLearningDeploymentProvisioningState? provisioningState = null, string instanceType = null, string model = null, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess = null, DataCollector dataCollector = null)
-        {
-            properties ??= new Dictionary<string, string>();
-            environmentVariables ??= new Dictionary<string, string>();
-
-            return new MachineLearningManagedOnlineDeployment(
-                description,
-                properties,
-                codeConfiguration,
-                environmentId,
-                environmentVariables,
-                serializedAdditionalRawData: null,
-                MachineLearningEndpointComputeType.Managed,
-                scaleSettings,
-                requestSettings,
-                modelMountPath,
-                appInsightsEnabled,
-                livenessProbe,
-                readinessProbe,
-                provisioningState,
-                instanceType,
-                model,
-                egressPublicNetworkAccess,
-                dataCollector);
+                default,
+                resources,
+                taskDetails);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.OneLakeDatastore"/>. </summary>
@@ -3643,117 +5173,35 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="isDefault"> Readonly property to indicate if datastore is the workspace default datastore. </param>
         /// <param name="credentials">
         /// [Required] Account credentials.
-        /// Please note <see cref="MachineLearningDatastoreCredentials"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningAccountKeyDatastoreCredentials"/>, <see cref="MachineLearningCertificateDatastoreCredentials"/>, <see cref="MachineLearningNoneDatastoreCredentials"/>, <see cref="MachineLearningSasDatastoreCredentials"/> and <see cref="MachineLearningServicePrincipalDatastoreCredentials"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include , , ,  and .
         /// </param>
         /// <param name="artifact">
         /// [Required] OneLake artifact backing the datastore.
-        /// Please note <see cref="OneLakeArtifact"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="LakeHouseArtifact"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include .
         /// </param>
         /// <param name="oneLakeWorkspaceName"> [Required] OneLake workspace name. </param>
         /// <param name="endpoint"> OneLake endpoint to use for the datastore. </param>
         /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
         /// <returns> A new <see cref="Models.OneLakeDatastore"/> instance for mocking. </returns>
-        public static OneLakeDatastore OneLakeDatastore(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, bool? isDefault = null, MachineLearningDatastoreCredentials credentials = null, OneLakeArtifact artifact = null, string oneLakeWorkspaceName = null, string endpoint = null, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = null)
+        public static OneLakeDatastore OneLakeDatastore(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default, OneLakeArtifact artifact = default, string oneLakeWorkspaceName = default, string endpoint = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default)
         {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
 
             return new OneLakeDatastore(
                 description,
-                tags,
                 properties,
-                serializedAdditionalRawData: null,
+                tags,
+                additionalBinaryDataProperties: null,
+                credentials,
                 DatastoreType.OneLake,
                 isDefault,
-                credentials,
                 artifact,
-                oneLakeWorkspaceName,
                 endpoint,
+                oneLakeWorkspaceName,
                 serviceDataAccessAuthIdentity);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningPipelineJob"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="displayName"> Display name of job. </param>
-        /// <param name="status"> Status of the job. </param>
-        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
-        /// <param name="services">
-        /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
-        /// </param>
-        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="identity">
-        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// Please note <see cref="MachineLearningIdentityConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="AmlToken"/>, <see cref="MachineLearningManagedIdentity"/> and <see cref="MachineLearningUserIdentity"/>.
-        /// </param>
-        /// <param name="componentId"> ARM resource ID of the component resource. </param>
-        /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="settings"> Pipeline settings, for things like ContinueRunOnStepFailure etc. </param>
-        /// <param name="jobs"> Jobs construct the Pipeline Job. </param>
-        /// <param name="inputs">
-        /// Inputs for the pipeline job.
-        /// Please note <see cref="MachineLearningJobInput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobInput"/>, <see cref="MachineLearningLiteralJobInput"/>, <see cref="MachineLearningFlowModelJobInput"/>, <see cref="MachineLearningTableJobInput"/>, <see cref="MachineLearningTritonModelJobInput"/>, <see cref="MachineLearningUriFileJobInput"/> and <see cref="MachineLearningUriFolderJobInput"/>.
-        /// </param>
-        /// <param name="outputs">
-        /// Outputs for the pipeline job
-        /// Please note <see cref="MachineLearningJobOutput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobOutput"/>, <see cref="MachineLearningFlowModelJobOutput"/>, <see cref="MachineLearningTableJobOutput"/>, <see cref="MachineLearningTritonModelJobOutput"/>, <see cref="MachineLearningUriFileJobOutput"/> and <see cref="MachineLearningUriFolderJobOutput"/>.
-        /// </param>
-        /// <param name="sourceJobId"> ARM resource ID of source job. </param>
-        /// <returns> A new <see cref="Models.MachineLearningPipelineJob"/> instance for mocking. </returns>
-        public static MachineLearningPipelineJob MachineLearningPipelineJob(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string displayName = null, MachineLearningJobStatus? status = null, string experimentName = null, IDictionary<string, MachineLearningJobService> services = null, ResourceIdentifier computeId = null, bool? isArchived = null, MachineLearningIdentityConfiguration identity = null, ResourceIdentifier componentId = null, NotificationSetting notificationSetting = null, BinaryData settings = null, IDictionary<string, BinaryData> jobs = null, IDictionary<string, MachineLearningJobInput> inputs = null, IDictionary<string, MachineLearningJobOutput> outputs = null, ResourceIdentifier sourceJobId = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            services ??= new Dictionary<string, MachineLearningJobService>();
-            jobs ??= new Dictionary<string, BinaryData>();
-            inputs ??= new Dictionary<string, MachineLearningJobInput>();
-            outputs ??= new Dictionary<string, MachineLearningJobOutput>();
-
-            return new MachineLearningPipelineJob(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                JobType.Pipeline,
-                displayName,
-                status,
-                experimentName,
-                services,
-                computeId,
-                isArchived,
-                identity,
-                componentId,
-                notificationSetting,
-                settings,
-                jobs,
-                inputs,
-                outputs,
-                sourceJobId);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.SasCredential"/>. </summary>
-        /// <param name="sasUri"> Full SAS Uri, including the storage, container/blob path and SAS token. </param>
-        /// <returns> A new <see cref="Models.SasCredential"/> instance for mocking. </returns>
-        public static SasCredential SasCredential(Uri sasUri = null)
-        {
-            return new SasCredential(DataReferenceCredentialType.Sas, serializedAdditionalRawData: null, sasUri);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.SasCredentialDto"/>. </summary>
-        /// <param name="sasUri"> Full SAS Uri, including the storage, container/blob path and SAS token. </param>
-        /// <returns> A new <see cref="Models.SasCredentialDto"/> instance for mocking. </returns>
-        public static SasCredentialDto SasCredentialDto(Uri sasUri = null)
-        {
-            return new SasCredentialDto(PendingUploadCredentialType.Sas, serializedAdditionalRawData: null, sasUri);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.SparkJob"/>. </summary>
@@ -3765,15 +5213,15 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
         /// <param name="services">
         /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
+        ///             For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
         /// </param>
         /// <param name="computeId"> ARM resource ID of the compute resource. </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="identity">
         /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// Please note <see cref="MachineLearningIdentityConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="AmlToken"/>, <see cref="MachineLearningManagedIdentity"/> and <see cref="MachineLearningUserIdentity"/>.
+        ///             Defaults to AmlToken if null.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include ,  and .
         /// </param>
         /// <param name="componentId"> ARM resource ID of the component resource. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
@@ -3782,19 +5230,19 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="codeId"> [Required] arm-id of the code asset. </param>
         /// <param name="entry">
         /// [Required] The entry to execute on startup of the job.
-        /// Please note <see cref="SparkJobEntry"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="SparkJobPythonEntry"/> and <see cref="SparkJobScalaEntry"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include  and .
         /// </param>
         /// <param name="environmentId"> The ARM resource ID of the Environment specification for the job. </param>
         /// <param name="inputs">
         /// Mapping of input data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobInput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobInput"/>, <see cref="MachineLearningLiteralJobInput"/>, <see cref="MachineLearningFlowModelJobInput"/>, <see cref="MachineLearningTableJobInput"/>, <see cref="MachineLearningTritonModelJobInput"/>, <see cref="MachineLearningUriFileJobInput"/> and <see cref="MachineLearningUriFolderJobInput"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include , , , , ,  and .
         /// </param>
         /// <param name="outputs">
         /// Mapping of output data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobOutput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobOutput"/>, <see cref="MachineLearningFlowModelJobOutput"/>, <see cref="MachineLearningTableJobOutput"/>, <see cref="MachineLearningTritonModelJobOutput"/>, <see cref="MachineLearningUriFileJobOutput"/> and <see cref="MachineLearningUriFolderJobOutput"/>.
+        ///             Please note  is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        ///             The available derived classes include , , , ,  and .
         /// </param>
         /// <param name="pyFiles"> Python files used in the job. </param>
         /// <param name="jars"> Jar files used in the job. </param>
@@ -3804,130 +5252,50 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="queueJobTier"> Queue settings for the job. </param>
         /// <param name="environmentVariables"> Environment variables included in the job. </param>
         /// <returns> A new <see cref="Models.SparkJob"/> instance for mocking. </returns>
-        public static SparkJob SparkJob(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string displayName = null, MachineLearningJobStatus? status = null, string experimentName = null, IDictionary<string, MachineLearningJobService> services = null, ResourceIdentifier computeId = null, bool? isArchived = null, MachineLearningIdentityConfiguration identity = null, ResourceIdentifier componentId = null, NotificationSetting notificationSetting = null, SparkResourceConfiguration resources = null, string args = null, ResourceIdentifier codeId = null, SparkJobEntry entry = null, ResourceIdentifier environmentId = null, IDictionary<string, MachineLearningJobInput> inputs = null, IDictionary<string, MachineLearningJobOutput> outputs = null, IEnumerable<string> pyFiles = null, IEnumerable<string> jars = null, IEnumerable<string> files = null, IEnumerable<string> archives = null, IDictionary<string, string> conf = null, JobTier? queueJobTier = null, IDictionary<string, string> environmentVariables = null)
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SparkJob SparkJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, SparkResourceConfiguration resources, string args, ResourceIdentifier codeId, SparkJobEntry entry, ResourceIdentifier environmentId, IDictionary<string, MachineLearningJobInput> inputs, IDictionary<string, MachineLearningJobOutput> outputs, IEnumerable<string> pyFiles, IEnumerable<string> jars, IEnumerable<string> files, IEnumerable<string> archives, IDictionary<string, string> conf, JobTier? queueJobTier, IDictionary<string, string> environmentVariables)
         {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            services ??= new Dictionary<string, MachineLearningJobService>();
-            inputs ??= new Dictionary<string, MachineLearningJobInput>();
-            outputs ??= new Dictionary<string, MachineLearningJobOutput>();
-            pyFiles ??= new List<string>();
-            jars ??= new List<string>();
-            files ??= new List<string>();
-            archives ??= new List<string>();
-            conf ??= new Dictionary<string, string>();
-            environmentVariables ??= new Dictionary<string, string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, string>();
+            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
+            inputs ??= new ChangeTrackingDictionary<string, MachineLearningJobInput>();
+            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
+            pyFiles ??= new ChangeTrackingList<string>();
+            jars ??= new ChangeTrackingList<string>();
+            files ??= new ChangeTrackingList<string>();
+            archives ??= new ChangeTrackingList<string>();
+            conf ??= new ChangeTrackingDictionary<string, string>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
 
             return new SparkJob(
                 description,
-                tags,
                 properties,
-                serializedAdditionalRawData: null,
-                JobType.Spark,
-                displayName,
-                status,
-                experimentName,
-                services,
-                computeId,
-                isArchived,
-                identity,
+                tags,
+                additionalBinaryDataProperties: null,
                 componentId,
+                computeId,
+                displayName,
+                experimentName,
+                identity,
+                isArchived,
+                JobType.Spark,
                 notificationSetting,
-                resources,
+                services,
+                status,
+                archives.ToList(),
                 args,
                 codeId,
+                conf,
                 entry,
                 environmentId,
+                environmentVariables,
+                files.ToList(),
                 inputs,
+                jars.ToList(),
                 outputs,
-                pyFiles?.ToList(),
-                jars?.ToList(),
-                files?.ToList(),
-                archives?.ToList(),
-                conf,
-                queueJobTier != null ? new JobQueueSettings(queueJobTier, serializedAdditionalRawData: null) : null,
-                environmentVariables);
-        }
-
-        /// <summary> Initializes a new instance of <see cref="Models.MachineLearningSweepJob"/>. </summary>
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="displayName"> Display name of job. </param>
-        /// <param name="status"> Status of the job. </param>
-        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
-        /// <param name="services">
-        /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
-        /// </param>
-        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="identity">
-        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// Please note <see cref="MachineLearningIdentityConfiguration"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="AmlToken"/>, <see cref="MachineLearningManagedIdentity"/> and <see cref="MachineLearningUserIdentity"/>.
-        /// </param>
-        /// <param name="componentId"> ARM resource ID of the component resource. </param>
-        /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="searchSpace"> [Required] A dictionary containing each parameter and its distribution. The dictionary key is the name of the parameter. </param>
-        /// <param name="samplingAlgorithm">
-        /// [Required] The hyperparameter sampling algorithm
-        /// Please note <see cref="SamplingAlgorithm"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="BayesianSamplingAlgorithm"/>, <see cref="GridSamplingAlgorithm"/> and <see cref="RandomSamplingAlgorithm"/>.
-        /// </param>
-        /// <param name="limits"> Sweep Job limit. </param>
-        /// <param name="earlyTermination">
-        /// Early termination policies enable canceling poor-performing runs before they complete
-        /// Please note <see cref="MachineLearningEarlyTerminationPolicy"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="BanditPolicy"/>, <see cref="MedianStoppingPolicy"/> and <see cref="TruncationSelectionPolicy"/>.
-        /// </param>
-        /// <param name="objective"> [Required] Optimization objective. </param>
-        /// <param name="trial"> [Required] Trial component definition. </param>
-        /// <param name="inputs">
-        /// Mapping of input data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobInput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobInput"/>, <see cref="MachineLearningLiteralJobInput"/>, <see cref="MachineLearningFlowModelJobInput"/>, <see cref="MachineLearningTableJobInput"/>, <see cref="MachineLearningTritonModelJobInput"/>, <see cref="MachineLearningUriFileJobInput"/> and <see cref="MachineLearningUriFolderJobInput"/>.
-        /// </param>
-        /// <param name="outputs">
-        /// Mapping of output data bindings used in the job.
-        /// Please note <see cref="MachineLearningJobOutput"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
-        /// The available derived classes include <see cref="MachineLearningCustomModelJobOutput"/>, <see cref="MachineLearningFlowModelJobOutput"/>, <see cref="MachineLearningTableJobOutput"/>, <see cref="MachineLearningTritonModelJobOutput"/>, <see cref="MachineLearningUriFileJobOutput"/> and <see cref="MachineLearningUriFolderJobOutput"/>.
-        /// </param>
-        /// <param name="queueJobTier"> Queue settings for the job. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSweepJob"/> instance for mocking. </returns>
-        public static MachineLearningSweepJob MachineLearningSweepJob(string description = null, IDictionary<string, string> tags = null, IDictionary<string, string> properties = null, string displayName = null, MachineLearningJobStatus? status = null, string experimentName = null, IDictionary<string, MachineLearningJobService> services = null, ResourceIdentifier computeId = null, bool? isArchived = null, MachineLearningIdentityConfiguration identity = null, ResourceIdentifier componentId = null, NotificationSetting notificationSetting = null, BinaryData searchSpace = null, SamplingAlgorithm samplingAlgorithm = null, MachineLearningSweepJobLimits limits = null, MachineLearningEarlyTerminationPolicy earlyTermination = null, MachineLearningObjective objective = null, MachineLearningTrialComponent trial = null, IDictionary<string, MachineLearningJobInput> inputs = null, IDictionary<string, MachineLearningJobOutput> outputs = null, JobTier? queueJobTier = null)
-        {
-            tags ??= new Dictionary<string, string>();
-            properties ??= new Dictionary<string, string>();
-            services ??= new Dictionary<string, MachineLearningJobService>();
-            inputs ??= new Dictionary<string, MachineLearningJobInput>();
-            outputs ??= new Dictionary<string, MachineLearningJobOutput>();
-
-            return new MachineLearningSweepJob(
-                description,
-                tags,
-                properties,
-                serializedAdditionalRawData: null,
-                JobType.Sweep,
-                displayName,
-                status,
-                experimentName,
-                services,
-                computeId,
-                isArchived,
-                identity,
-                componentId,
-                notificationSetting,
-                searchSpace,
-                samplingAlgorithm,
-                limits,
-                earlyTermination,
-                objective,
-                trial,
-                inputs,
-                outputs,
-                queueJobTier != null ? new JobQueueSettings(queueJobTier, serializedAdditionalRawData: null) : null);
+                pyFiles.ToList(),
+                default,
+                resources);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.TextClassificationMultilabel"/>. </summary>
@@ -3935,28 +5303,28 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="trainingData"> [Required] Training data input. </param>
         /// <param name="targetColumnName">
         /// Target column name: This is prediction values column.
-        /// Also known as label column name in context of classification tasks.
+        ///             Also known as label column name in context of classification tasks.
         /// </param>
         /// <param name="primaryMetric">
         /// Primary metric for Text-Classification-Multilabel task.
-        /// Currently only Accuracy is supported as primary metric, hence user need not set it explicitly.
+        ///             Currently only Accuracy is supported as primary metric, hence user need not set it explicitly.
         /// </param>
         /// <param name="limitSettings"> Execution constraints for AutoMLJob. </param>
         /// <param name="featurizationDatasetLanguage"> Featurization inputs needed for AutoML job. </param>
         /// <param name="validationData"> Validation data inputs. </param>
         /// <returns> A new <see cref="Models.TextClassificationMultilabel"/> instance for mocking. </returns>
-        public static TextClassificationMultilabel TextClassificationMultilabel(MachineLearningLogVerbosity? logVerbosity = null, MachineLearningTableJobInput trainingData = null, string targetColumnName = null, ClassificationMultilabelPrimaryMetric? primaryMetric = null, NlpVerticalLimitSettings limitSettings = null, string featurizationDatasetLanguage = null, MachineLearningTableJobInput validationData = null)
+        public static TextClassificationMultilabel TextClassificationMultilabel(MachineLearningLogVerbosity? logVerbosity = default, MachineLearningTableJobInput trainingData = default, string targetColumnName = default, ClassificationMultilabelPrimaryMetric? primaryMetric = default, NlpVerticalLimitSettings limitSettings = default, string featurizationDatasetLanguage = default, MachineLearningTableJobInput validationData = default)
         {
             return new TextClassificationMultilabel(
-                TaskType.TextClassificationMultilabel,
                 logVerbosity,
-                trainingData,
                 targetColumnName,
-                serializedAdditionalRawData: null,
-                primaryMetric,
+                TaskType.TextClassificationMultilabel,
+                trainingData,
+                additionalBinaryDataProperties: null,
+                default,
                 limitSettings,
-                featurizationDatasetLanguage != null ? new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, serializedAdditionalRawData: null) : null,
-                validationData);
+                validationData,
+                primaryMetric);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.TextNer"/>. </summary>
@@ -3964,28 +5332,28 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="trainingData"> [Required] Training data input. </param>
         /// <param name="targetColumnName">
         /// Target column name: This is prediction values column.
-        /// Also known as label column name in context of classification tasks.
+        ///             Also known as label column name in context of classification tasks.
         /// </param>
         /// <param name="primaryMetric">
         /// Primary metric for Text-NER task.
-        /// Only 'Accuracy' is supported for Text-NER, so user need not set this explicitly.
+        ///             Only 'Accuracy' is supported for Text-NER, so user need not set this explicitly.
         /// </param>
         /// <param name="limitSettings"> Execution constraints for AutoMLJob. </param>
         /// <param name="featurizationDatasetLanguage"> Featurization inputs needed for AutoML job. </param>
         /// <param name="validationData"> Validation data inputs. </param>
         /// <returns> A new <see cref="Models.TextNer"/> instance for mocking. </returns>
-        public static TextNer TextNer(MachineLearningLogVerbosity? logVerbosity = null, MachineLearningTableJobInput trainingData = null, string targetColumnName = null, ClassificationPrimaryMetric? primaryMetric = null, NlpVerticalLimitSettings limitSettings = null, string featurizationDatasetLanguage = null, MachineLearningTableJobInput validationData = null)
+        public static TextNer TextNer(MachineLearningLogVerbosity? logVerbosity = default, MachineLearningTableJobInput trainingData = default, string targetColumnName = default, ClassificationPrimaryMetric? primaryMetric = default, NlpVerticalLimitSettings limitSettings = default, string featurizationDatasetLanguage = default, MachineLearningTableJobInput validationData = default)
         {
             return new TextNer(
-                TaskType.TextNER,
                 logVerbosity,
-                trainingData,
                 targetColumnName,
-                serializedAdditionalRawData: null,
-                primaryMetric,
+                TaskType.TextNER,
+                trainingData,
+                additionalBinaryDataProperties: null,
+                default,
                 limitSettings,
-                featurizationDatasetLanguage != null ? new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, serializedAdditionalRawData: null) : null,
-                validationData);
+                validationData,
+                primaryMetric);
         }
     }
 }
