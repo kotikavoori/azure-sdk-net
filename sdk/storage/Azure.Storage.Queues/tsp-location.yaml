@@ -1,0 +1,4 @@
+repo: Azure/azure-rest-api-specs
+directory: "specification/storage/Microsoft.QueueStorage"
+commit: 5856e8737c605795f79aae0ea14badf32b08850c
+emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-emitter-package.json"
