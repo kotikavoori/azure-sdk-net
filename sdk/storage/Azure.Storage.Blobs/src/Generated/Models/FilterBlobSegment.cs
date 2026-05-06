@@ -5,10 +5,8 @@
 
 #nullable disable
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Storage.Common;
 
 namespace Azure.Storage.Blobs.Models
 {
@@ -16,27 +14,22 @@ namespace Azure.Storage.Blobs.Models
     internal partial class FilterBlobSegment
     {
         /// <summary> Initializes a new instance of <see cref="FilterBlobSegment"/>. </summary>
-        /// <param name="serviceEndpoint"></param>
-        /// <param name="where"></param>
-        /// <param name="blobs"></param>
-        /// <exception cref="ArgumentNullException"> <paramref name="serviceEndpoint"/>, <paramref name="where"/> or <paramref name="blobs"/> is null. </exception>
+        /// <param name="serviceEndpoint"> The service endpoint. </param>
+        /// <param name="where"> The filter for the blobs. </param>
+        /// <param name="blobs"> The blob segment. </param>
         internal FilterBlobSegment(string serviceEndpoint, string @where, IEnumerable<FilterBlobItem> blobs)
         {
-            Argument.AssertNotNull(serviceEndpoint, nameof(serviceEndpoint));
-            Argument.AssertNotNull(@where, nameof(@where));
-            Argument.AssertNotNull(blobs, nameof(blobs));
-
             ServiceEndpoint = serviceEndpoint;
             Where = @where;
             Blobs = blobs.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="FilterBlobSegment"/>. </summary>
-        /// <param name="serviceEndpoint"></param>
-        /// <param name="where"></param>
-        /// <param name="blobs"></param>
-        /// <param name="nextMarker"></param>
-        internal FilterBlobSegment(string serviceEndpoint, string @where, IReadOnlyList<FilterBlobItem> blobs, string nextMarker)
+        /// <param name="serviceEndpoint"> The service endpoint. </param>
+        /// <param name="where"> The filter for the blobs. </param>
+        /// <param name="blobs"> The blob segment. </param>
+        /// <param name="nextMarker"> The next marker of the blobs. </param>
+        internal FilterBlobSegment(string serviceEndpoint, string @where, IList<FilterBlobItem> blobs, string nextMarker)
         {
             ServiceEndpoint = serviceEndpoint;
             Where = @where;
@@ -44,13 +37,16 @@ namespace Azure.Storage.Blobs.Models
             NextMarker = nextMarker;
         }
 
-        /// <summary> Gets the service endpoint. </summary>
+        /// <summary> The service endpoint. </summary>
         public string ServiceEndpoint { get; }
-        /// <summary> Gets the where. </summary>
+
+        /// <summary> The filter for the blobs. </summary>
         public string Where { get; }
-        /// <summary> Gets the blobs. </summary>
-        public IReadOnlyList<FilterBlobItem> Blobs { get; }
-        /// <summary> Gets the next marker. </summary>
+
+        /// <summary> The blob segment. </summary>
+        public IList<FilterBlobItem> Blobs { get; }
+
+        /// <summary> The next marker of the blobs. </summary>
         public string NextMarker { get; }
     }
 }

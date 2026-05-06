@@ -8,15 +8,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.Storage.Common;
+using Azure.Storage.Blobs;
 
 namespace Azure.Storage.Blobs.Models
 {
-    /// <summary> Blob tags. </summary>
+    /// <summary> Represents blob tags. </summary>
     internal partial class BlobTags
     {
         /// <summary> Initializes a new instance of <see cref="BlobTags"/>. </summary>
-        /// <param name="blobTagSet"></param>
+        /// <param name="blobTagSet"> Represents the blob tags. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="blobTagSet"/> is null. </exception>
         public BlobTags(IEnumerable<BlobTag> blobTagSet)
         {
@@ -26,13 +26,13 @@ namespace Azure.Storage.Blobs.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="BlobTags"/>. </summary>
-        /// <param name="blobTagSet"></param>
+        /// <param name="blobTagSet"> Represents the blob tags. </param>
         internal BlobTags(IList<BlobTag> blobTagSet)
         {
             BlobTagSet = blobTagSet;
         }
 
-        /// <summary> Gets the blob tag set. </summary>
+        /// <summary> Represents the blob tags. </summary>
         public IList<BlobTag> BlobTagSet { get; }
     }
 }
