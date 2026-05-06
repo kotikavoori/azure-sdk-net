@@ -1161,6 +1161,7 @@ namespace Azure.AI.ContentUnderstanding
     }
     public partial class LabeledDataKnowledgeSource : Azure.AI.ContentUnderstanding.KnowledgeSource, System.ClientModel.Primitives.IJsonModel<Azure.AI.ContentUnderstanding.LabeledDataKnowledgeSource>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.ContentUnderstanding.LabeledDataKnowledgeSource>
     {
+        public LabeledDataKnowledgeSource(System.Uri containerUri) { }
         public LabeledDataKnowledgeSource(System.Uri containerUri, string fileListPath) { }
         public System.Uri ContainerUri { get { throw null; } set { } }
         public string FileListPath { get { throw null; } set { } }
