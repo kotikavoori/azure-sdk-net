@@ -9,6 +9,12 @@ parameters:
   - name: ExcludePaths
     type: object
     default: []
+  - name: EnableWeightedBatching
+    type: boolean
+    default: false
+  - name: EnableBuildWeighting
+    type: boolean
+    default: false
 
 steps:
   - template: /eng/pipelines/templates/steps/install-dotnet.yml
@@ -61,4 +67,40 @@ steps:
         }
     displayName: Only target direct packages for build and test
     condition: and(succeededOrFailed(), eq(${{ parameters.ForceDirect }}, true))
+
+  - ${{ if eq(parameters.EnableWeightedBatching, true) }}:
+    - pwsh: |
+        eng/scripts/Get-TestAssemblyWeights.ps1 `
+          -RepoRoot "$(Build.SourcesDirectory)" `
+          -PackageInfoFolder "$(Build.ArtifactStagingDirectory)/PackageInfo" `
+          -OutputFile "$(Build.ArtifactStagingDirectory)/test-weights.json"
+      displayName: Query test assembly weights for balanced batching
+      condition: and(succeededOrFailed(), eq(variables['Build.Reason'], 'PullRequest'))
+      env:
+        SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+
+    - pwsh: |
+        eng/scripts/Apply-WeightedBatching.ps1 `
+          -PackageInfoFolder "$(Build.ArtifactStagingDirectory)/PackageInfo" `
+          -WeightsFile "$(Build.ArtifactStagingDirectory)/test-weights.json" `
+          -TargetSeconds 240
+      displayName: Apply weighted batching to PackageInfo
+      condition: and(succeededOrFailed(), eq(variables['Build.Reason'], 'PullRequest'))
+
+  - ${{ if eq(parameters.EnableBuildWeighting, true) }}:
+    - pwsh: |
+        eng/scripts/Get-PackageLocWeights.ps1 `
+          -PackageInfoFolder "$(Build.ArtifactStagingDirectory)/PackageInfo" `
+          -RepoRoot "$(Build.SourcesDirectory)" `
+          -OutputFile "$(Build.ArtifactStagingDirectory)/loc-weights.json"
+      displayName: Count LOC per package for build/analyze weighting
+      condition: and(succeededOrFailed(), eq(variables['Build.Reason'], 'PullRequest'))
+
+    - pwsh: |
+        eng/scripts/Apply-WeightedBatching.ps1 `
+          -PackageInfoFolder "$(Build.ArtifactStagingDirectory)/PackageInfo" `
+          -WeightsFile "$(Build.ArtifactStagingDirectory)/loc-weights.json" `
+          -TargetSeconds 474000
+      displayName: Apply LOC-weighted batching for build/analyze
+      condition: and(succeededOrFailed(), eq(variables['Build.Reason'], 'PullRequest'))
 
