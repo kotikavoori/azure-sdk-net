@@ -293,7 +293,9 @@ namespace Azure.Core.Pipeline
             {
                 Action continuation = ContinuationImplementation;
                 _originalContinuation = originalContinuation;
-                _registration = cancellationToken.Register(continuation);
+                // Schedule the cancellation continuation on the thread pool to avoid StackOverflowException
+                // when CancellationTokenSource.Cancel() synchronously invokes callbacks.
+                _registration = cancellationToken.Register(() => Task.Run(continuation));
                 Continuation = continuation;
             }
 
