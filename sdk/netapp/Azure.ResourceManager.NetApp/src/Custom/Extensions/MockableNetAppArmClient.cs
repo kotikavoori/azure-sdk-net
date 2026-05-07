@@ -3,25 +3,11 @@
 
 #nullable disable
 
-using System;
 using System.ComponentModel;
 using Azure.Core;
 
 namespace Azure.ResourceManager.NetApp.Mocking
 {
-    // Per PR review (deferred to a follow-up regen pass):
-    //
-    // 1. GetNetAppVolumeResource: the spec now renames Volume via
-    //    @@clientName(Volume, "NetAppVolume", "csharp"), so the generator should emit
-    //    this extension-getter automatically. The custom shim below can be deleted on
-    //    the next regen pass once the shape is verified.
-    //
-    // 2. GetNetAppSubscriptionQuotaItemResource: the mgmt emitter does not auto-generate
-    //    ArmClient resource-getters for resources routed via @@clientLocation. Reviewer
-    //    suggested excluding csharp scope from that @@clientLocation in spec so the
-    //    generator emits the standard pattern. TODO: try `@@clientLocation(...; "!csharp")`
-    //    or move the routing to a csharp-only client.tsp with the location dropped, and
-    //    verify the generator then emits this getter.
     /// <summary> A class to add extension methods to ArmClient. </summary>
     public partial class MockableNetAppArmClient : ArmResource
     {
@@ -51,8 +37,9 @@ namespace Azure.ResourceManager.NetApp.Mocking
             return new NetAppVolumeBackupResource(Client, id);
         }
 
-        // Volume keeps its unprefixed generated name (NetAppVolumeResource is the GA name);
-        // this resource-getter exposes the GA name. See NetAppVolumeResource.cs for context.
+        // The spec renames Volume to NetAppVolume for C#, and the generator emits
+        // NetAppVolumeResource, but it still does not emit this ArmClient id-based getter.
+        // Keep the manual getter to preserve the GA ArmClient extension surface.
         /// <summary>
         /// Gets an object representing a <see cref="NetAppVolumeResource" /> along with the instance operations that can be performed on it but with no data.
         /// </summary>
@@ -62,9 +49,10 @@ namespace Azure.ResourceManager.NetApp.Mocking
             return new NetAppVolumeResource(Client, id);
         }
 
-        // The mgmt emitter does not auto-generate the ArmClient resource-getter for resources
-        // routed via @@clientLocation, so this overload is provided manually to mirror the
-        // generated pattern for other resources above.
+        // back-compatible.tsp excludes the legacy quota @@clientLocation from C# and applies a
+        // C#-only location, which restores the generated SubscriptionResource collection/get
+        // methods. The generator still does not emit this ArmClient id-based getter, so keep
+        // the manual getter to preserve the GA extension surface.
         /// <summary>
         /// Gets an object representing a <see cref="NetAppSubscriptionQuotaItemResource" /> along with the instance operations that can be performed on it but with no data.
         /// </summary>
