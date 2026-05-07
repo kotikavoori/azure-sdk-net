@@ -7,15 +7,25 @@
 .DESCRIPTION
     Builds the mgmt generator locally and regenerates SDK folders using TypeSpec.
     Does NOT modify package.json files or create versioned packages.
-    By default, regenerates ALL mgmt SDKs. Use -Services to limit scope.
-    
-    Pattern matching: The -Services parameter uses substring matching.
-    For example, "Key" matches both "KeyVault" and "MyKeyService".
-    Use wildcards for more precise matching (e.g., "KeyVault*").
+    By default (when -Services is omitted), regenerates ALL mgmt SDKs.
+    Use -Services to regenerate one or more specific libraries by exact name.
 
 .PARAMETER Services
-    One or more service name patterns to regenerate (e.g., "KeyVault", "Compute").
-    Supports wildcards. Case-insensitive. Uses substring matching.
+    One or more library names to regenerate, matched against the SDK folder
+    name (case-insensitive). Omit -Services to regenerate ALL mgmt SDKs.
+
+    Each value is normalized before matching: if it does not already start
+    with "Azure.ResourceManager." (case-insensitive), the prefix is added
+    automatically. So "Compute" is treated as "Azure.ResourceManager.Compute".
+
+    Wildcards ('*' and '?') are supported and matched verbatim with -like
+    against the library name. Patterns without wildcards must match exactly.
+
+    This avoids the common pitfall where a substring like "Compute" also
+    picks up ComputeFleet, ComputeLimit, ComputeSchedule, etc.: bare
+    "Compute" now means exactly Azure.ResourceManager.Compute, while users
+    who explicitly want the family can pass "Compute*" (or
+    "Azure.ResourceManager.Compute*").
 
 .PARAMETER Parallel
     Number of parallel jobs (default: 4, min: 1). Set to 1 for sequential execution.
@@ -36,16 +46,23 @@
     The powershell-yaml module will be auto-installed if not present.
 
 .EXAMPLE
+    .\RegenSdkLocal.ps1
+    # Regenerates ALL mgmt SDKs.
+
+.EXAMPLE
     .\RegenSdkLocal.ps1 -Services "KeyVault"
+    # Treated as "Azure.ResourceManager.KeyVault" (exact match).
 
 .EXAMPLE
-    .\RegenSdkLocal.ps1 -Services "KeyVault","Compute","Network"
+    .\RegenSdkLocal.ps1 -Services "KeyVault","Compute"
 
 .EXAMPLE
-    .\RegenSdkLocal.ps1 -Services "Key*" -Parallel 8
+    .\RegenSdkLocal.ps1 -Services "Compute*"
+    # Wildcard: matches Azure.ResourceManager.Compute and all sibling
+    # libraries (ComputeFleet, ComputeSchedule, etc.).
 
 .EXAMPLE
-    .\RegenSdkLocal.ps1 -Services "KeyVault" -LocalSpecRepoPath "C:\src\azure-rest-api-specs"
+    .\RegenSdkLocal.ps1 -Services "Azure.ResourceManager.KeyVault" -LocalSpecRepoPath "C:\src\azure-rest-api-specs"
 #>
 
 param(
@@ -145,12 +162,44 @@ foreach ($tspFile in $tspFiles) {
 Write-Host "Found $($mgmtSdkFolders.Count) mgmt SDK folders"
 
 # Apply services filter
+#   * Each pattern is normalized: if it doesn't already start with
+#     "Azure.ResourceManager." (case-insensitive), the prefix is added.
+#   * Wildcards ('*' / '?') are matched verbatim with -like.
+#   * Patterns without wildcards must match the library name exactly.
 if ($Services -and $Services.Count -gt 0) {
-    $mgmtSdkFolders = @($mgmtSdkFolders | Where-Object { 
-        $folder = $_
-        $Services | Where-Object { $folder.Library -like "*$_*" -or $folder.Service -like "*$_*" }
+    $normalizedPatterns = @($Services | ForEach-Object {
+        $p = $_
+        if ($p -like 'Azure.ResourceManager.*') { $p } else { "Azure.ResourceManager.$p" }
     })
-    Write-Host "Filtered to $($mgmtSdkFolders.Count) matching: $($Services -join ', ')"
+
+    $unmatched = @()
+    $mgmtSdkFolders = @($mgmtSdkFolders | Where-Object {
+        $folder = $_
+        foreach ($pattern in $normalizedPatterns) {
+            if ($pattern -match '[\*\?]') {
+                if ($folder.Library -like $pattern) { return $true }
+            }
+            elseif ($folder.Library -ieq $pattern) {
+                return $true
+            }
+        }
+        return $false
+    })
+
+    foreach ($pattern in $normalizedPatterns) {
+        $hit = $false
+        foreach ($folder in $mgmtSdkFolders) {
+            if ($pattern -match '[\*\?]') {
+                if ($folder.Library -like $pattern) { $hit = $true; break }
+            }
+            elseif ($folder.Library -ieq $pattern) { $hit = $true; break }
+        }
+        if (-not $hit) { $unmatched += $pattern }
+    }
+    if ($unmatched.Count -gt 0) {
+        throw "No mgmt SDK folder matched: $($unmatched -join ', '). Pass an exact library name (with or without the 'Azure.ResourceManager.' prefix) or a wildcard such as 'Compute*'."
+    }
+    Write-Host "Filtered to $($mgmtSdkFolders.Count) matching: $($normalizedPatterns -join ', ')"
 }
 
 if ($mgmtSdkFolders.Count -eq 0) {
