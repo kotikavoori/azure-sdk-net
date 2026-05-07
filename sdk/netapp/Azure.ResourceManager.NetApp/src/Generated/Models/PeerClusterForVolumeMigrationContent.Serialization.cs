@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             writer.WritePropertyName("peerIpAddresses"u8);
             writer.WriteStartArray();
-            foreach (string item in PeerIpAddresses)
+            foreach (string item in PeerIPAddresses)
             {
                 if (item == null)
                 {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.NetApp.Models
             {
                 return null;
             }
-            IList<string> peerIpAddresses = default;
+            IList<string> peerIPAddresses = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.NetApp.Models
                             array.Add(item.GetString());
                         }
                     }
-                    peerIpAddresses = array;
+                    peerIPAddresses = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
                 }
             }
-            return new PeerClusterForVolumeMigrationContent(peerIpAddresses, additionalBinaryDataProperties);
+            return new PeerClusterForVolumeMigrationContent(peerIPAddresses, additionalBinaryDataProperties);
         }
     }
 }

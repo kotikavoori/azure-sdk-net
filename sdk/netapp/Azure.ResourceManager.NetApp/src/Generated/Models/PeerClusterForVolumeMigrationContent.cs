@@ -19,25 +19,22 @@ namespace Azure.ResourceManager.NetApp.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeerClusterForVolumeMigrationContent"/>. </summary>
-        /// <param name="peerIpAddresses"> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="peerIpAddresses"/> is null. </exception>
-        public PeerClusterForVolumeMigrationContent(IEnumerable<string> peerIpAddresses)
+        /// <param name="peerIPAddresses"> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="peerIPAddresses"/> is null. </exception>
+        public PeerClusterForVolumeMigrationContent(IEnumerable<string> peerIPAddresses)
         {
-            Argument.AssertNotNull(peerIpAddresses, nameof(peerIpAddresses));
+            Argument.AssertNotNull(peerIPAddresses, nameof(peerIPAddresses));
 
-            PeerIpAddresses = peerIpAddresses.ToList();
+            PeerIPAddresses = peerIPAddresses.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="PeerClusterForVolumeMigrationContent"/>. </summary>
-        /// <param name="peerIpAddresses"> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </param>
+        /// <param name="peerIPAddresses"> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PeerClusterForVolumeMigrationContent(IList<string> peerIpAddresses, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PeerClusterForVolumeMigrationContent(IList<string> peerIPAddresses, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PeerIpAddresses = peerIpAddresses;
+            PeerIPAddresses = peerIPAddresses;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </summary>
-        public IList<string> PeerIpAddresses { get; }
     }
 }

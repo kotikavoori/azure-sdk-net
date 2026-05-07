@@ -6,7 +6,8 @@
 // endpoints. These per-volume backup operations were superseded by `BackupVaults/{vault}/backups`
 // in the current TypeSpec spec, so the generator no longer emits a client for them. We retain
 // this hand-rolled client to satisfy the `NetAppVolumeBackupCollection`/`NetAppVolumeBackupResource`
-// backward-compat types.
+// backward-compat types. The class remains internal because only those compatibility shims
+// call it; no new public REST surface is intended.
 //
 // TODO: Drop this file once the NetApp service retires the legacy per-volume backup endpoints
 // and the backward-compat surface can be removed.

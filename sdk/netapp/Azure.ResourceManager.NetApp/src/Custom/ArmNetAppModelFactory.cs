@@ -23,6 +23,16 @@ namespace Azure.ResourceManager.NetApp.Models
     [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress("CapacityPoolData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(ETag?), typeof(Guid?), typeof(long), typeof(NetAppFileServiceLevel), typeof(string), typeof(float?), typeof(float?), typeof(CapacityPoolQosType?), typeof(bool?), typeof(CapacityPoolEncryptionType?))]
     public static partial class ArmNetAppModelFactory
     {
+        /// <summary> Source Cluster properties for a cluster peer request. </summary>
+        /// <param name="peerIPAddresses"> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </param>
+        /// <returns> A new <see cref="Models.PeerClusterForVolumeMigrationContent"/> instance for mocking. </returns>
+        public static PeerClusterForVolumeMigrationContent PeerClusterForVolumeMigrationContent(IEnumerable<string> peerIPAddresses = default)
+        {
+            peerIPAddresses ??= new ChangeTrackingList<string>();
+
+            return new PeerClusterForVolumeMigrationContent(peerIPAddresses.ToList());
+        }
+
         /// <summary> Initializes a new instance of NetAppBackupData. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>

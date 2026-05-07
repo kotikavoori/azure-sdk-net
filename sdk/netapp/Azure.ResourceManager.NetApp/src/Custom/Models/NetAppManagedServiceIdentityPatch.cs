@@ -12,21 +12,17 @@ using Azure.Core;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    // Backward compatibility: the v1.15.0 SDK exposed this type as `NetAppManagedServiceIdentityPatch`.
-    // The TypeSpec generator emits it as `AzureResourceManagerCommonTypesManagedServiceIdentityUpdate` (synthesized by the
-    // `Azure.ResourceManager.Foundations.ResourceUpdateModel<>` template, which produces an
-    // anonymous templated model that is not directly addressable by name in TypeSpec — so
-    // `@@clientName(... , "csharp")` cannot target it). [CodeGenType] is used to alias the
-    // generated type back to the old public name on the C# side.
+    // Backward compatibility: the v1.15.0 SDK exposed this account patch identity type as
+    // `NetAppManagedServiceIdentityPatch`. The TypeSpec SDK now uses the shared
+    // Azure.ResourceManager.Models.ManagedServiceIdentity model directly for NetAppAccountPatch.Identity.
+    // Unlike NetAppElasticVolumePatchProperties, there is no generated NetApp-owned model
+    // to rename with @@clientName or [CodeGenType], so this small shell preserves the old
+    // public type name without participating in request serialization.
     //
     // The IJsonModel/IPersistableModel stubs satisfy the `ValidateModelReaderWriterPattern`
     // test (every public Models class must implement those interfaces). They throw because
-    // these alias types have no functional body of their own — production code uses the
-    // generated `AzureResourceManagerCommonTypesManagedServiceIdentityUpdate` directly, and the test compatibility layer
-    // (tests/Compatibility/NetAppSampleCompatibility.cs) bridges the v1.15.0 names via
-    // `global using` aliases pointing at the generated type. The shim's serialization is
-    // therefore never exercised at runtime. This matches the existing precedent in
-    // src/Custom/Models/NetAppVolumePatch.cs.
+    // this compatibility type has no functional body of its own. Production code uses the
+    // generated NetAppAccountPatch.Identity property, whose type is ManagedServiceIdentity.
     public partial class NetAppManagedServiceIdentityPatch : IJsonModel<NetAppManagedServiceIdentityPatch>, IPersistableModel<NetAppManagedServiceIdentityPatch>
     {
         NetAppManagedServiceIdentityPatch IJsonModel<NetAppManagedServiceIdentityPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => throw new NotSupportedException("Deprecated type.");

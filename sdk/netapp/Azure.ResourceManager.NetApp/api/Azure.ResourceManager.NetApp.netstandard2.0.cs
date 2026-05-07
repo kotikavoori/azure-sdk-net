@@ -2182,7 +2182,7 @@ namespace Azure.ResourceManager.NetApp.Models
         public static Azure.ResourceManager.NetApp.Models.NetworkSiblingSet NetworkSiblingSet(string networkSiblingSetId = null, Azure.Core.ResourceIdentifier subnetId = null, string networkSiblingSetStateId = null, Azure.ResourceManager.NetApp.Models.NetAppNetworkFeature? networkFeatures = default(Azure.ResourceManager.NetApp.Models.NetAppNetworkFeature?), Azure.ResourceManager.NetApp.Models.NetworkSiblingSetProvisioningState? provisioningState = default(Azure.ResourceManager.NetApp.Models.NetworkSiblingSetProvisioningState?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.NetApp.Models.NicInfo> nicInfoList = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.NicInfo NicInfo(string ipAddress = null, System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> volumeResourceIds = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.OriginClusterInformation OriginClusterInformation(string peerClusterName = null, System.Collections.Generic.IEnumerable<string> peerAddresses = null, string peerVserverName = null, string peerVolumeName = null) { throw null; }
-        public static Azure.ResourceManager.NetApp.Models.PeerClusterForVolumeMigrationContent PeerClusterForVolumeMigrationContent(System.Collections.Generic.IEnumerable<string> peerIpAddresses = null) { throw null; }
+        public static Azure.ResourceManager.NetApp.Models.PeerClusterForVolumeMigrationContent PeerClusterForVolumeMigrationContent(System.Collections.Generic.IEnumerable<string> peerIPAddresses = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.PeeringPassphrases PeeringPassphrases(string clusterPeeringCommand = null, string clusterPeeringPassphrase = null, string vserverPeeringCommand = null, string criticalWarning = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.QueryNetworkSiblingSetContent QueryNetworkSiblingSetContent(string networkSiblingSetId = null, Azure.Core.ResourceIdentifier subnetId = null) { throw null; }
         public static Azure.ResourceManager.NetApp.Models.RansomwareProtectionSettings RansomwareProtectionSettings(Azure.ResourceManager.NetApp.Models.DesiredRansomwareProtectionState? desiredRansomwareProtectionState = default(Azure.ResourceManager.NetApp.Models.DesiredRansomwareProtectionState?), Azure.ResourceManager.NetApp.Models.ActualRansomwareProtectionState? actualRansomwareProtectionState = default(Azure.ResourceManager.NetApp.Models.ActualRansomwareProtectionState?)) { throw null; }
@@ -5486,7 +5486,6 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         internal NicInfo() { }
         public string IPAddress { get { throw null; } }
-        public string IpAddress { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.Core.ResourceIdentifier> VolumeResourceIds { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.NicInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -5534,9 +5533,8 @@ namespace Azure.ResourceManager.NetApp.Models
     }
     public partial class PeerClusterForVolumeMigrationContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.NetApp.Models.PeerClusterForVolumeMigrationContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.NetApp.Models.PeerClusterForVolumeMigrationContent>
     {
-        public PeerClusterForVolumeMigrationContent(System.Collections.Generic.IEnumerable<string> peerIpAddresses) { }
+        public PeerClusterForVolumeMigrationContent(System.Collections.Generic.IEnumerable<string> peerIPAddresses) { }
         public System.Collections.Generic.IList<string> PeerIPAddresses { get { throw null; } }
-        public System.Collections.Generic.IList<string> PeerIpAddresses { get { throw null; } }
         protected virtual Azure.ResourceManager.NetApp.Models.PeerClusterForVolumeMigrationContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.NetApp.Models.PeerClusterForVolumeMigrationContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -6120,6 +6118,7 @@ namespace Azure.ResourceManager.NetApp.Models
         public override int GetHashCode() { throw null; }
         public static bool operator ==(Azure.ResourceManager.NetApp.Models.VolumeBackupRelationshipStatus left, Azure.ResourceManager.NetApp.Models.VolumeBackupRelationshipStatus right) { throw null; }
         public static implicit operator Azure.ResourceManager.NetApp.Models.VolumeBackupRelationshipStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.NetApp.Models.VolumeBackupRelationshipStatus? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.NetApp.Models.VolumeBackupRelationshipStatus left, Azure.ResourceManager.NetApp.Models.VolumeBackupRelationshipStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
@@ -6226,6 +6225,7 @@ namespace Azure.ResourceManager.NetApp.Models
         public override int GetHashCode() { throw null; }
         public static bool operator ==(Azure.ResourceManager.NetApp.Models.VolumeReplicationRelationshipStatus left, Azure.ResourceManager.NetApp.Models.VolumeReplicationRelationshipStatus right) { throw null; }
         public static implicit operator Azure.ResourceManager.NetApp.Models.VolumeReplicationRelationshipStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.NetApp.Models.VolumeReplicationRelationshipStatus? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.NetApp.Models.VolumeReplicationRelationshipStatus left, Azure.ResourceManager.NetApp.Models.VolumeReplicationRelationshipStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
@@ -6244,6 +6244,7 @@ namespace Azure.ResourceManager.NetApp.Models
         public override int GetHashCode() { throw null; }
         public static bool operator ==(Azure.ResourceManager.NetApp.Models.VolumeRestoreRelationshipStatus left, Azure.ResourceManager.NetApp.Models.VolumeRestoreRelationshipStatus right) { throw null; }
         public static implicit operator Azure.ResourceManager.NetApp.Models.VolumeRestoreRelationshipStatus (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.NetApp.Models.VolumeRestoreRelationshipStatus? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.NetApp.Models.VolumeRestoreRelationshipStatus left, Azure.ResourceManager.NetApp.Models.VolumeRestoreRelationshipStatus right) { throw null; }
         public override string ToString() { throw null; }
     }

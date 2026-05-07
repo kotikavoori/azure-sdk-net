@@ -7,12 +7,12 @@ using System.ComponentModel;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    // Compatibility shim for the former backup properties model name. Deserialization is
-    // handled by the base type NetAppVolumeBackupConfiguration; this shim is excluded from
-    // the IJsonModel/IPersistableModel pattern check via the ExceptionList in
-    // tests/ResourceTests/ModelReaderWriterImplementationValidation.Exception.cs because
-    // adding IJsonModel<VolumeBackupProperties> would recurse infinitely through the base
-    // type's ModelReaderWriter.Write(this, ...) dispatch (runtime type is the shim).
+    // client.tsp renames the TypeSpec VolumeBackupProperties model to
+    // NetAppVolumeBackupConfiguration so the generated model has the NetApp prefix. Keep the
+    // old v1.15 name as a hidden subclass for source compatibility. Deserialization is handled
+    // by the generated base type; this shim is excluded from the IJsonModel/IPersistableModel
+    // pattern check because delegating serialization to the base would recurse through
+    // ModelReaderWriter.Write(this) using the shim's runtime type.
     /// <summary> Volume Backup Properties (legacy alias of <see cref="NetAppVolumeBackupConfiguration"/>). </summary>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public partial class VolumeBackupProperties : NetAppVolumeBackupConfiguration

@@ -30,13 +30,10 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal NicInfo(string ipAddress, IReadOnlyList<ResourceIdentifier> volumeResourceIds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IpAddress = ipAddress;
+            IPAddress = ipAddress;
             VolumeResourceIds = volumeResourceIds;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> IP Address. </summary>
-        public string IpAddress { get; }
 
         /// <summary> Volume resource Ids. </summary>
         public IReadOnlyList<ResourceIdentifier> VolumeResourceIds { get; }

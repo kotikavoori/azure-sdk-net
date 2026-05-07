@@ -12,7 +12,10 @@ using Azure.ResourceManager.NetApp.Models;
 
 namespace Azure.ResourceManager.NetApp
 {
-    // Restore GA-shipped operation method names that the new spec renamed or moved.
+    // Restore GA-shipped operation method names that the new spec renamed or moved. The
+    // current spec can only choose one generated name for each operation; several old SDK
+    // methods below are aliases for the same generated operation or target legacy routes, so
+    // they remain SDK-side compatibility methods instead of @@clientName customizations.
     // - GetBackupStatus / GetLatestStatusBackup     -> delegate to generated GetLatestStatus
     // - GetRestoreStatus / GetVolumeLatestRestoreStatusBackup -> delegate to GetVolumeLatestRestoreStatus
     // - GetReplicationStatus                        -> delegate to generated ReplicationStatus

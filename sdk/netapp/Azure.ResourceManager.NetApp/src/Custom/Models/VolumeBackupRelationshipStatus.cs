@@ -1,8 +1,9 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-// Backward-compat: VolumeBackupRelationshipStatus was previously a separate generated type.
-// With unified NetAppRelationshipStatus, this is now a custom shim type.
+// Backward-compat: VolumeBackupRelationshipStatus was previously part of the GA API.
+// TypeSpec now generates the public union shell; this partial supplies the legacy values
+// and equality implementation because all usages were retargeted to NetAppRelationshipStatus.
 
 #nullable disable
 
@@ -32,18 +33,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public static VolumeBackupRelationshipStatus Failed { get; } = new VolumeBackupRelationshipStatus(FailedValue);
         /// <summary> Unknown. </summary>
         public static VolumeBackupRelationshipStatus Unknown { get; } = new VolumeBackupRelationshipStatus(UnknownValue);
-
-        /// <summary> Determines if two <see cref="VolumeBackupRelationshipStatus"/> values are the same. </summary>
-        /// <param name="left"> The left value to compare. </param>
-        /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(VolumeBackupRelationshipStatus left, VolumeBackupRelationshipStatus right) => left.Equals(right);
-        /// <summary> Determines if two <see cref="VolumeBackupRelationshipStatus"/> values are not the same. </summary>
-        /// <param name="left"> The left value to compare. </param>
-        /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(VolumeBackupRelationshipStatus left, VolumeBackupRelationshipStatus right) => !left.Equals(right);
-        /// <summary> Converts a string to a <see cref="VolumeBackupRelationshipStatus"/>. </summary>
-        /// <param name="value"> The value. </param>
-        public static implicit operator VolumeBackupRelationshipStatus(string value) => new VolumeBackupRelationshipStatus(value);
 
         /// <inheritdoc />
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -1,7 +1,9 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-// Backward-compat: VolumeRestoreRelationshipStatus was previously a separate generated type.
+// Backward-compat: VolumeRestoreRelationshipStatus was previously part of the GA API.
+// TypeSpec now generates the public union shell; this partial supplies the legacy values
+// and equality implementation because all usages were retargeted to NetAppRelationshipStatus.
 
 #nullable disable
 
@@ -31,18 +33,6 @@ namespace Azure.ResourceManager.NetApp.Models
         public static VolumeRestoreRelationshipStatus Failed { get; } = new VolumeRestoreRelationshipStatus(FailedValue);
         /// <summary> Unknown. </summary>
         public static VolumeRestoreRelationshipStatus Unknown { get; } = new VolumeRestoreRelationshipStatus(UnknownValue);
-
-        /// <summary> Determines if two <see cref="VolumeRestoreRelationshipStatus"/> values are the same. </summary>
-        /// <param name="left"> The left value to compare. </param>
-        /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(VolumeRestoreRelationshipStatus left, VolumeRestoreRelationshipStatus right) => left.Equals(right);
-        /// <summary> Determines if two <see cref="VolumeRestoreRelationshipStatus"/> values are not the same. </summary>
-        /// <param name="left"> The left value to compare. </param>
-        /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(VolumeRestoreRelationshipStatus left, VolumeRestoreRelationshipStatus right) => !left.Equals(right);
-        /// <summary> Converts a string to a <see cref="VolumeRestoreRelationshipStatus"/>. </summary>
-        /// <param name="value"> The value. </param>
-        public static implicit operator VolumeRestoreRelationshipStatus(string value) => new VolumeRestoreRelationshipStatus(value);
 
         /// <inheritdoc />
         [EditorBrowsable(EditorBrowsableState.Never)]

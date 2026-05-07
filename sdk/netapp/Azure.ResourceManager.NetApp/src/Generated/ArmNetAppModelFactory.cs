@@ -565,16 +565,6 @@ namespace Azure.ResourceManager.NetApp.Models
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Source Cluster properties for a cluster peer request. </summary>
-        /// <param name="peerIpAddresses"> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </param>
-        /// <returns> A new <see cref="Models.PeerClusterForVolumeMigrationContent"/> instance for mocking. </returns>
-        public static PeerClusterForVolumeMigrationContent PeerClusterForVolumeMigrationContent(IEnumerable<string> peerIpAddresses = default)
-        {
-            peerIpAddresses ??= new ChangeTrackingList<string>();
-
-            return new PeerClusterForVolumeMigrationContent(peerIpAddresses.ToList(), additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Information about cluster peering process. </summary>
         /// <param name="properties"> Represents the properties of the cluster peer command response. </param>
         /// <returns> A new <see cref="Models.ClusterPeerCommandResult"/> instance for mocking. </returns>
