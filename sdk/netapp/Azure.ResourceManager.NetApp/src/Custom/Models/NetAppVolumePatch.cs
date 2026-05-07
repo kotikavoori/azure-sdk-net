@@ -41,7 +41,6 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Initializes a new instance of <see cref="NetAppVolumePatch"/>. </summary>
         /// <param name="location"> The location. </param>
-        [EditorBrowsable(EditorBrowsableState.Never)]
         public NetAppVolumePatch(AzureLocation location) : base(location) { }
 
         /// <summary> DataProtection type volumes include an object containing details of the replication. </summary>

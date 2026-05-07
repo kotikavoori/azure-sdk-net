@@ -23,49 +23,41 @@ namespace Azure.ResourceManager.NetApp
     {
         /// <summary> Get the status of the backup for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetLatestStatus instead.", false)]
         public virtual Response<NetAppVolumeBackupStatus> GetBackupStatus(CancellationToken cancellationToken = default)
             => GetLatestStatus(cancellationToken);
 
         /// <summary> Get the status of the backup for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetLatestStatusAsync instead.", false)]
         public virtual Task<Response<NetAppVolumeBackupStatus>> GetBackupStatusAsync(CancellationToken cancellationToken = default)
             => GetLatestStatusAsync(cancellationToken);
 
         /// <summary> Get the status of the latest backup for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetLatestStatus instead.", false)]
         public virtual Response<NetAppVolumeBackupStatus> GetLatestStatusBackup(CancellationToken cancellationToken = default)
             => GetLatestStatus(cancellationToken);
 
         /// <summary> Get the status of the latest backup for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetLatestStatusAsync instead.", false)]
         public virtual Task<Response<NetAppVolumeBackupStatus>> GetLatestStatusBackupAsync(CancellationToken cancellationToken = default)
             => GetLatestStatusAsync(cancellationToken);
 
         /// <summary> Get the status of the restore for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetVolumeLatestRestoreStatus instead.", false)]
         public virtual Response<NetAppRestoreStatus> GetRestoreStatus(CancellationToken cancellationToken = default)
             => GetVolumeLatestRestoreStatus(cancellationToken);
 
         /// <summary> Get the status of the restore for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetVolumeLatestRestoreStatusAsync instead.", false)]
         public virtual Task<Response<NetAppRestoreStatus>> GetRestoreStatusAsync(CancellationToken cancellationToken = default)
             => GetVolumeLatestRestoreStatusAsync(cancellationToken);
 
         /// <summary> Get the status of the latest restore for a volume's backup. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetVolumeLatestRestoreStatus instead.", false)]
         public virtual Response<NetAppRestoreStatus> GetVolumeLatestRestoreStatusBackup(CancellationToken cancellationToken = default)
             => GetVolumeLatestRestoreStatus(cancellationToken);
 
         /// <summary> Get the status of the latest restore for a volume's backup. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use GetVolumeLatestRestoreStatusAsync instead.", false)]
         public virtual Task<Response<NetAppRestoreStatus>> GetVolumeLatestRestoreStatusBackupAsync(CancellationToken cancellationToken = default)
             => GetVolumeLatestRestoreStatusAsync(cancellationToken);
 
@@ -81,13 +73,11 @@ namespace Azure.ResourceManager.NetApp
         // correctly, these `[Obsolete]` shims are the only way to expose the GA name.
         /// <summary> Get the replication status for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use ReplicationStatus instead.", false)]
         public virtual Response<NetAppVolumeReplicationStatus> GetReplicationStatus(CancellationToken cancellationToken = default)
             => ReplicationStatus(cancellationToken);
 
         /// <summary> Get the replication status for a volume. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use ReplicationStatusAsync instead.", false)]
         public virtual Task<Response<NetAppVolumeReplicationStatus>> GetReplicationStatusAsync(CancellationToken cancellationToken = default)
             => ReplicationStatusAsync(cancellationToken);
 
@@ -103,13 +93,11 @@ namespace Azure.ResourceManager.NetApp
 
         /// <summary> Migrate backups under a volume to a backup vault. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use MigrateBackups instead.", false)]
         public virtual ArmOperation MigrateBackupsBackupsUnderVolume(WaitUntil waitUntil, BackupsMigrationContent content, CancellationToken cancellationToken = default)
             => MigrateBackups(waitUntil, content, cancellationToken);
 
         /// <summary> Migrate backups under a volume to a backup vault. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        [Obsolete("This method is obsolete and will be removed in a future release. Use MigrateBackupsAsync instead.", false)]
         public virtual Task<ArmOperation> MigrateBackupsBackupsUnderVolumeAsync(WaitUntil waitUntil, BackupsMigrationContent content, CancellationToken cancellationToken = default)
             => MigrateBackupsAsync(waitUntil, content, cancellationToken);
 
