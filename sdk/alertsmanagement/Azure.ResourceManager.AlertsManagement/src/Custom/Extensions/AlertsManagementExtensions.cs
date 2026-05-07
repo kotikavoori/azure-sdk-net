@@ -1,15 +1,48 @@
-﻿// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Core;
 using Azure.ResourceManager.AlertsManagement.Models;
 using Azure.ResourceManager.Resources;
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.AlertsManagement
 {
+    // Backward compatibility:
+    // 1. The old SDK (AutoRest-based, v1.1.1) exposed GetServiceAlertSummary/GetServiceAlertSummaryAsync
+    //    (with both individual-parameter and Options overloads) and GetServiceAlerts on
+    //    SubscriptionResource. The new TypeSpec generator places GetSummary/GetServiceAlerts on ArmClient
+    //    (scope-based). These extension methods re-introduce the old SubscriptionResource extension method
+    //    signatures to keep binary/source compatibility, delegating through MockableAlertsManagementSubscriptionResource.
+    // 2. The TypeSpec spec defines two @armResourceOperations interfaces (Alerts and AlertGetAllTenantOperation)
+    //    that both bind to the Alert resource model, so the MPG generator emits an identical
+    //    GetServiceAlertResource(ArmClient, ResourceIdentifier) factory twice (CS0111 duplicate member).
+    //    The CodeGenSuppress below removes both generator-emitted overloads and we add a single
+    //    canonical GetServiceAlertResource manually to match the v1.1.1 API surface.
+    [CodeGenSuppress("GetServiceAlertResource", typeof(ArmClient), typeof(ResourceIdentifier))]
     public static partial class AlertsManagementExtensions
     {
+        /// <summary>
+        /// Gets an object representing a <see cref="ServiceAlertResource" /> along with the instance operations that can be performed on it but with no data.
+        /// You can use <see cref="ServiceAlertResource.CreateResourceIdentifier" /> to create a <see cref="ServiceAlertResource" /> <see cref="ResourceIdentifier" /> from its components.
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient" /> instance the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ServiceAlertResource" /> object. </returns>
+        public static ServiceAlertResource GetServiceAlertResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return client.GetCachedClient(client0 => new Mocking.MockableAlertsManagementArmClient(client0, ResourceIdentifier.Root)).GetServiceAlertResource(id);
+        }
+
+        private static Mocking.MockableAlertsManagementSubscriptionResource GetMockableAlertsManagementSubscriptionResource(SubscriptionResource subscriptionResource)
+        {
+            return subscriptionResource.GetCachedClient(client => new Mocking.MockableAlertsManagementSubscriptionResource(client, subscriptionResource.Id));
+        }
+
         /// <summary>
         /// Get a summarized count of your alerts grouped by various parameters (e.g. grouping by &apos;Severity&apos; returns the count of alerts for each severity).
         /// <list type="bullet">
@@ -72,6 +105,23 @@ namespace Azure.ResourceManager.AlertsManagement
         public static Response<ServiceAlertSummary> GetServiceAlertSummary(this SubscriptionResource subscriptionResource, AlertsSummaryGroupByField groupby, bool? includeSmartGroupsCount = null, string targetResource = null, string targetResourceType = null, string targetResourceGroup = null, MonitorServiceSourceForAlert? monitorService = null, MonitorCondition? monitorCondition = null, ServiceAlertSeverity? severity = null, ServiceAlertState? alertState = null, string alertRule = null, TimeRangeFilter? timeRange = null, string customTimeRange = null, CancellationToken cancellationToken = default)
         {
             return GetMockableAlertsManagementSubscriptionResource(subscriptionResource).GetServiceAlertSummary(groupby, includeSmartGroupsCount, targetResource, targetResourceType, targetResourceGroup, monitorService, monitorCondition, severity, alertState, alertRule, timeRange, customTimeRange, cancellationToken);
+        }
+
+        public static Task<Response<ServiceAlertSummary>> GetServiceAlertSummaryAsync(this SubscriptionResource subscriptionResource, SubscriptionResourceGetServiceAlertSummaryOptions options, CancellationToken cancellationToken = default)
+        {
+            return GetMockableAlertsManagementSubscriptionResource(subscriptionResource).GetServiceAlertSummaryAsync(options, cancellationToken);
+        }
+
+        public static Response<ServiceAlertSummary> GetServiceAlertSummary(this SubscriptionResource subscriptionResource, SubscriptionResourceGetServiceAlertSummaryOptions options, CancellationToken cancellationToken = default)
+        {
+            return GetMockableAlertsManagementSubscriptionResource(subscriptionResource).GetServiceAlertSummary(options, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of ServiceAlertCollection in the SubscriptionResource. </summary>
+        public static ServiceAlertCollection GetServiceAlerts(this SubscriptionResource subscriptionResource)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+            return GetMockableAlertsManagementSubscriptionResource(subscriptionResource).GetServiceAlerts();
         }
     }
 }

@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.AlertsManagement.Tests.Scenario
             SubscriptionResource subscription = await Client.GetDefaultSubscriptionAsync();
 
             ServiceAlertResource alertWithStateNew = null;
-            AsyncPageable<ServiceAlertResource> alertsWithStateNew = subscription.GetServiceAlerts().GetAllAsync(alertState: new ServiceAlertState("New"));
+            AsyncPageable<ServiceAlertResource> alertsWithStateNew = Client.GetServiceAlerts(subscription.Id).GetAllAsync(alertState: new ServiceAlertState("New"));
             await foreach (ServiceAlertResource alert in alertsWithStateNew)
             {
                 Console.WriteLine(alert.Data.Name);
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.AlertsManagement.Tests.Scenario
             // Get alerts filtered
             ServiceAlertSeverity severityFilter = ServiceAlertSeverity.Sev3;
             MonitorServiceSourceForAlert monitorServiceFilter = MonitorServiceSourceForAlert.LogAnalytics;
-            AsyncPageable<ServiceAlertResource> alerts = subscription.GetServiceAlerts().GetAllAsync(alertState: new ServiceAlertState("New"), monitorService: monitorServiceFilter, severity: severityFilter);
+            AsyncPageable<ServiceAlertResource> alerts = Client.GetServiceAlerts(subscription.Id).GetAllAsync(alertState: new ServiceAlertState("New"), monitorService: monitorServiceFilter, severity: severityFilter);
             await foreach (ServiceAlertResource alert in alerts)
             {
                 // Verify the state change operation was successful
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.AlertsManagement.Tests.Scenario
             SubscriptionResource subscription = await Client.GetDefaultSubscriptionAsync();
             // Get alerts summary grouped by severity and state
             string groupBy = "severity,alertState";
-            var summary = await subscription.GetServiceAlertSummaryAsync(groupBy);
+            var summary = await Client.GetSummaryAsync(subscription.Id, new AlertsSummaryGroupByField(groupBy));
             //summary.GetRawResponse().Content
             Assert.NotNull(summary.Value.Properties.Total);
             Assert.AreEqual("severity", summary.Value.Properties.GroupedBy);

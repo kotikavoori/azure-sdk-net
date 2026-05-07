@@ -5,12 +5,42 @@
 
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.Core;
 using Azure.ResourceManager.AlertsManagement.Models;
 
 namespace Azure.ResourceManager.AlertsManagement.Mocking
 {
+    // Backward compatibility: the old SDK (AutoRest-based, v1.1.1) exposed
+    // GetServiceAlertSummary/GetServiceAlertSummaryAsync on SubscriptionResource with both
+    // individual-parameter and SubscriptionResourceGetServiceAlertSummaryOptions overloads.
+    // The new TypeSpec generator places GetSummary on MockableAlertsManagementArmClient (scope-based).
+    // This custom mockable class re-introduces the old method signatures on SubscriptionResource,
+    // delegating to the generated GetSummary method via MockableAlertsManagementArmClient.
+    //
+    // Backward compatibility: mocking support for the old SDK's
+    // GetServiceAlerts(SubscriptionResource) extension method. The old SDK placed this on
+    // SubscriptionResource; the new generator places it on ArmClient (scope-based). This
+    // delegates to the generated MockableAlertsManagementArmClient.GetServiceAlerts(Id).
     public partial class MockableAlertsManagementSubscriptionResource : ArmResource
     {
+        /// <summary> Initializes a new instance for mocking. </summary>
+        protected MockableAlertsManagementSubscriptionResource() { }
+
+        internal MockableAlertsManagementSubscriptionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        {
+        }
+
+        private MockableAlertsManagementArmClient GetMockableAlertsManagementArmClient()
+        {
+            return Client.GetCachedClient(client => new MockableAlertsManagementArmClient(client, ResourceIdentifier.Root));
+        }
+
+        /// <summary> Gets a collection of ServiceAlertCollection in the SubscriptionResource. </summary>
+        public virtual ServiceAlertCollection GetServiceAlerts()
+        {
+            return GetMockableAlertsManagementArmClient().GetServiceAlerts(Id);
+        }
+
         /// <summary>
         /// Get a summarized count of your alerts grouped by various parameters (e.g. grouping by &apos;Severity&apos; returns the count of alerts for each severity).
         /// <list type="bullet">
@@ -95,6 +125,18 @@ namespace Azure.ResourceManager.AlertsManagement.Mocking
             options.TimeRange = timeRange;
             options.CustomTimeRange = customTimeRange;
             return GetServiceAlertSummary(options, cancellationToken);
+        }
+
+        public virtual async Task<Response<ServiceAlertSummary>> GetServiceAlertSummaryAsync(SubscriptionResourceGetServiceAlertSummaryOptions options, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(options, nameof(options));
+            return await GetMockableAlertsManagementArmClient().GetSummaryAsync(Id, options.Groupby, options.IncludeSmartGroupsCount, options.TargetResource, options.TargetResourceType, options.TargetResourceGroup, options.MonitorService, options.MonitorCondition, options.Severity, options.AlertState, options.AlertRule, options.TimeRange, options.CustomTimeRange, cancellationToken).ConfigureAwait(false);
+        }
+
+        public virtual Response<ServiceAlertSummary> GetServiceAlertSummary(SubscriptionResourceGetServiceAlertSummaryOptions options, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(options, nameof(options));
+            return GetMockableAlertsManagementArmClient().GetSummary(Id, options.Groupby, options.IncludeSmartGroupsCount, options.TargetResource, options.TargetResourceType, options.TargetResourceGroup, options.MonitorService, options.MonitorCondition, options.Severity, options.AlertState, options.AlertRule, options.TimeRange, options.CustomTimeRange, cancellationToken);
         }
     }
 }

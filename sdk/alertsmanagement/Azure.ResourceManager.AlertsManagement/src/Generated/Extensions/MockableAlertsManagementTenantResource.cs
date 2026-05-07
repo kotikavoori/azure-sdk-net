@@ -8,57 +8,59 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.ResourceManager;
+using Azure.ResourceManager.AlertsManagement;
 using Azure.ResourceManager.AlertsManagement.Models;
+using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.AlertsManagement.Mocking
 {
-    /// <summary> A class to add extension methods to TenantResource. </summary>
+    /// <summary> A class to add extension methods to <see cref="TenantResource"/>. </summary>
     public partial class MockableAlertsManagementTenantResource : ArmResource
     {
-        private ClientDiagnostics _serviceAlertAlertsClientDiagnostics;
-        private AlertsRestOperations _serviceAlertAlertsRestClient;
+        private ClientDiagnostics _serviceAlertClientDiagnostics;
+        private ServiceAlert _serviceAlertRestClient;
 
-        /// <summary> Initializes a new instance of the <see cref="MockableAlertsManagementTenantResource"/> class for mocking. </summary>
+        /// <summary> Initializes a new instance of MockableAlertsManagementTenantResource for mocking. </summary>
         protected MockableAlertsManagementTenantResource()
         {
         }
 
-        /// <summary> Initializes a new instance of the <see cref="MockableAlertsManagementTenantResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="MockableAlertsManagementTenantResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MockableAlertsManagementTenantResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
 
-        private ClientDiagnostics ServiceAlertAlertsClientDiagnostics => _serviceAlertAlertsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AlertsManagement", ServiceAlertResource.ResourceType.Namespace, Diagnostics);
-        private AlertsRestOperations ServiceAlertAlertsRestClient => _serviceAlertAlertsRestClient ??= new AlertsRestOperations(Pipeline, Diagnostics.ApplicationId, Endpoint, GetApiVersionOrNull(ServiceAlertResource.ResourceType));
+        private ClientDiagnostics ServiceAlertClientDiagnostics => _serviceAlertClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AlertsManagement.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private string GetApiVersionOrNull(ResourceType resourceType)
+        private ServiceAlert ServiceAlertRestClient => _serviceAlertRestClient ??= new ServiceAlert(ServiceAlertClientDiagnostics, Pipeline, Endpoint, "2025-05-25-preview");
+
+        /// <summary> Gets a collection of ServiceAlerts in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of ServiceAlerts and their operations over a ServiceAlertResource. </returns>
+        public virtual ServiceAlertCollection GetServiceAlerts()
         {
-            TryGetApiVersion(resourceType, out string apiVersion);
-            return apiVersion;
+            return this.GetCachedClient(client => new ServiceAlertCollection(client, Id));
         }
 
         /// <summary>
         /// List alerts meta data information based on value of identifier parameter.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/providers/Microsoft.AlertsManagement/alertsMetaData</description>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.AlertsManagement/alertsMetaData. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>Alerts_MetaData</description>
+        /// <term> Operation Id. </term>
+        /// <description> AlertsOperationGroup_MetaData. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2019-05-05-preview</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="ServiceAlertResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-05-25-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -66,11 +68,21 @@ namespace Azure.ResourceManager.AlertsManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<ServiceAlertMetadata>> GetServiceAlertMetadataAsync(RetrievedInformationIdentifier identifier, CancellationToken cancellationToken = default)
         {
-            using var scope = ServiceAlertAlertsClientDiagnostics.CreateScope("MockableAlertsManagementTenantResource.GetServiceAlertMetadata");
+            using DiagnosticScope scope = ServiceAlertClientDiagnostics.CreateScope("MockableAlertsManagementTenantResource.GetServiceAlertMetadata");
             scope.Start();
             try
             {
-                var response = await ServiceAlertAlertsRestClient.MetaDataAsync(identifier, cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = ServiceAlertRestClient.CreateGetServiceAlertMetadataRequest(identifier.ToString(), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<ServiceAlertMetadata> response = Response.FromValue(ServiceAlertMetadata.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
                 return response;
             }
             catch (Exception e)
@@ -84,20 +96,16 @@ namespace Azure.ResourceManager.AlertsManagement.Mocking
         /// List alerts meta data information based on value of identifier parameter.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/providers/Microsoft.AlertsManagement/alertsMetaData</description>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.AlertsManagement/alertsMetaData. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>Alerts_MetaData</description>
+        /// <term> Operation Id. </term>
+        /// <description> AlertsOperationGroup_MetaData. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2019-05-05-preview</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="ServiceAlertResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-05-25-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -105,11 +113,21 @@ namespace Azure.ResourceManager.AlertsManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ServiceAlertMetadata> GetServiceAlertMetadata(RetrievedInformationIdentifier identifier, CancellationToken cancellationToken = default)
         {
-            using var scope = ServiceAlertAlertsClientDiagnostics.CreateScope("MockableAlertsManagementTenantResource.GetServiceAlertMetadata");
+            using DiagnosticScope scope = ServiceAlertClientDiagnostics.CreateScope("MockableAlertsManagementTenantResource.GetServiceAlertMetadata");
             scope.Start();
             try
             {
-                var response = ServiceAlertAlertsRestClient.MetaData(identifier, cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = ServiceAlertRestClient.CreateGetServiceAlertMetadataRequest(identifier.ToString(), context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<ServiceAlertMetadata> response = Response.FromValue(ServiceAlertMetadata.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
                 return response;
             }
             catch (Exception e)
