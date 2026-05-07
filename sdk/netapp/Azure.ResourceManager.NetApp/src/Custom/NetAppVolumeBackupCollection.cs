@@ -18,10 +18,10 @@ using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.NetApp
 {
-    // NetAppVolumeBackupCollection is retained from the GA SDK. The new TypeSpec spec replaces
-    // the volume-scoped backup collection (previously at .../volumes/{name}/backups) with a
-    // vault-scoped collection (NetAppBackupVaultBackupCollection). We keep this collection as a
-    // deprecated shim; all members throw NotSupportedException with guidance to migrate.
+    // NetAppVolumeBackupCollection is retained from the GA SDK. The current TypeSpec spec
+    // also includes the volume-scoped backup operations, but the generator does not emit the
+    // legacy collection shape because backups are now primarily modeled under backup vaults.
+    // Keep this collection so the shipped volume-scoped backup APIs continue to work.
     /// <summary>
     /// A class representing a collection of <see cref="NetAppVolumeBackupResource" /> and their operations.
     /// Each <see cref="NetAppVolumeBackupResource" /> in the collection will belong to the same instance of <see cref="NetAppVolumeResource" />.

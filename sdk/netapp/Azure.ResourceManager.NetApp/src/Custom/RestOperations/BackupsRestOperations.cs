@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         NetAppVolumeBackupStatus value = default;
                         using var document = await JsonDocument.ParseAsync(message.Response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-                        value = NetAppVolumeBackupStatus.DeserializeNetAppVolumeBackupStatus(document.RootElement, new System.ClientModel.Primitives.ModelReaderWriterOptions("W"));
+                        value = NetAppVolumeBackupStatus.DeserializeNetAppVolumeBackupStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
                         return Response.FromValue(value, message.Response);
                     }
                 default:
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         NetAppVolumeBackupStatus value = default;
                         using var document = JsonDocument.Parse(message.Response.ContentStream);
-                        value = NetAppVolumeBackupStatus.DeserializeNetAppVolumeBackupStatus(document.RootElement, new System.ClientModel.Primitives.ModelReaderWriterOptions("W"));
+                        value = NetAppVolumeBackupStatus.DeserializeNetAppVolumeBackupStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
                         return Response.FromValue(value, message.Response);
                     }
                 default:
@@ -646,6 +646,9 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        // The current TypeSpec operation uses the newest API version, but the GA SDK exposed this
+        // restore-status call against the legacy volume-backup route/API version. Keep a separate
+        // request factory so the compatibility methods can preserve the shipped wire path.
         internal HttpMessage CreateGetVolumeLatestRestoreStatusRequest(string subscriptionId, string resourceGroupName, string accountName, string poolName, string volumeName)
         {
             var message = _pipeline.CreateMessage();
@@ -687,7 +690,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         NetAppRestoreStatus value = default;
                         using var document = await JsonDocument.ParseAsync(message.Response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-                        value = NetAppRestoreStatus.DeserializeNetAppRestoreStatus(document.RootElement, new System.ClientModel.Primitives.ModelReaderWriterOptions("W"));
+                        value = NetAppRestoreStatus.DeserializeNetAppRestoreStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
                         return Response.FromValue(value, message.Response);
                     }
                 default:
@@ -711,7 +714,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         NetAppRestoreStatus value = default;
                         using var document = JsonDocument.Parse(message.Response.ContentStream);
-                        value = NetAppRestoreStatus.DeserializeNetAppRestoreStatus(document.RootElement, new System.ClientModel.Primitives.ModelReaderWriterOptions("W"));
+                        value = NetAppRestoreStatus.DeserializeNetAppRestoreStatus(document.RootElement, ModelSerializationExtensions.WireOptions);
                         return Response.FromValue(value, message.Response);
                     }
                 default:

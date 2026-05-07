@@ -123,6 +123,23 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
+        /// <summary> Maximum throughput in MiB/s that can be achieved by this pool and this will be accepted as input only for manual qosType pool with Flexible service level. </summary>
+        public float? CustomThroughputMibps
+        {
+            get
+            {
+                return Properties is null ? default : Properties.CustomThroughputMibps;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new PoolProperties();
+                }
+                Properties.CustomThroughputMibps = value;
+            }
+        }
+
         /// <summary> The qos type of the pool. </summary>
         public CapacityPoolQosType? QosType
         {

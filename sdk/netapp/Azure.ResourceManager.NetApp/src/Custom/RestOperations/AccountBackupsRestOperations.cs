@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         BackupsList value = default;
                         using var document = await JsonDocument.ParseAsync(message.Response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-                        value = BackupsList.DeserializeBackupsList(document.RootElement, new System.ClientModel.Primitives.ModelReaderWriterOptions("W"));
+                        value = BackupsList.DeserializeBackupsList(document.RootElement, ModelSerializationExtensions.WireOptions);
                         return Response.FromValue(value, message.Response);
                     }
                 default:
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.NetApp
                     {
                         BackupsList value = default;
                         using var document = JsonDocument.Parse(message.Response.ContentStream);
-                        value = BackupsList.DeserializeBackupsList(document.RootElement, new System.ClientModel.Primitives.ModelReaderWriterOptions("W"));
+                        value = BackupsList.DeserializeBackupsList(document.RootElement, ModelSerializationExtensions.WireOptions);
                         return Response.FromValue(value, message.Response);
                     }
                 default:

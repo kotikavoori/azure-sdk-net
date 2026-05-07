@@ -231,23 +231,7 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             tags ??= new Dictionary<string, string>();
 
-            return CapacityPoolData(
-                id: id,
-                name: name,
-                resourceType: resourceType,
-                systemData: systemData,
-                tags: tags,
-                location: location,
-                poolId: poolId,
-                size: size,
-                serviceLevel: serviceLevel,
-                provisioningState: provisioningState,
-                totalThroughputMibps: totalThroughputMibps,
-                utilizedThroughputMibps: utilizedThroughputMibps,
-                customThroughputMibps: customThroughputMibps.HasValue ? (int?)Convert.ToInt32(customThroughputMibps.Value) : null,
-                qosType: qosType,
-                isCoolAccessEnabled: isCoolAccessEnabled,
-                encryptionType: encryptionType);
+            return CapacityPoolData(id, name, resourceType, systemData, tags, location, poolId, size, serviceLevel, provisioningState, totalThroughputMibps, utilizedThroughputMibps, customThroughputMibps, qosType, isCoolAccessEnabled, encryptionType, etag);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.CapacityPoolPatch"/>. </summary>

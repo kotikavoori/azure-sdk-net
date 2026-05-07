@@ -14,10 +14,10 @@ using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.NetApp
 {
-    // Per PR review: every member here throws — mark the type itself [Obsolete] (with
-    // error: true) so consumers see a build-time error instead of discovering it at
-    // runtime. The type is retained so existing user code compiles after a package
-    // upgrade, but using it must be flagged.
+    // RegionInfoResource is generated as a singleton child of SubscriptionLocationResource.
+    // That shape produces direct `GetRegionInfoResource` accessors instead of a collection.
+    // Keep this GA collection type only as a compatibility shim for old source references;
+    // every member throws with guidance to use the singleton resource accessors.
     /// <summary> Legacy region-info collection (replaced by <see cref="RegionInfoResource"/>). </summary>
     [EditorBrowsable(EditorBrowsableState.Never)]
     [Obsolete("The RegionInfoResourceCollection type is no longer supported because the resource scope changed in the new API. Use RegionInfoResource directly.", false)]

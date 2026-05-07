@@ -13,6 +13,6 @@ namespace Azure.ResourceManager.NetApp
         /// <summary> Gets the provisioning state of the quota rule. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public NetAppVolumeQuotaRuleProvisioningState? VolumeQuotaRuleProvisioningState =>
-            ProvisioningState.HasValue ? new NetAppVolumeQuotaRuleProvisioningState(ProvisioningState.Value.ToString()) : (NetAppVolumeQuotaRuleProvisioningState?)null;
+            ProvisioningState.HasValue ? new NetAppVolumeQuotaRuleProvisioningState(ProvisioningState.Value.ToString()) : null;
     }
 }

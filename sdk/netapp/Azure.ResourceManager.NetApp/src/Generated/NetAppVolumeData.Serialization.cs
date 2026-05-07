@@ -103,6 +103,11 @@ namespace Azure.ResourceManager.NetApp
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("properties"u8);
             writer.WriteObjectValue(Properties, options);
+            if (options.Format != "W" && Optional.IsDefined(ETag))
+            {
+                writer.WritePropertyName("etag"u8);
+                writer.WriteStringValue(ETag.Value.ToString());
+            }
             if (Optional.IsCollectionDefined(Zones))
             {
                 writer.WritePropertyName("zones"u8);
@@ -153,6 +158,7 @@ namespace Azure.ResourceManager.NetApp
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
             VolumeProperties properties = default;
+            ETag? eTag = default;
             IList<string> zones = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -219,6 +225,15 @@ namespace Azure.ResourceManager.NetApp
                     properties = VolumeProperties.DeserializeVolumeProperties(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("etag"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    eTag = new ETag(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("zones"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -254,6 +269,7 @@ namespace Azure.ResourceManager.NetApp
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 properties,
+                eTag,
                 zones ?? new ChangeTrackingList<string>());
         }
     }

@@ -13,7 +13,8 @@ using Azure.ResourceManager.NetApp.Models;
 
 namespace Azure.ResourceManager.NetApp
 {
-    // Custom additions for NetAppBackupVaultBackupResource:
+    // NetAppBackupVaultBackupResource itself is generated from the current Backup.tsp
+    // backup-vault child resource. This partial only keeps custom compatibility members:
     // - RestoreFilesBackupsUnderBackupVault* preserve the previous SDK's longer method names.
     // - The generated resource serialization partial declares IJsonModel<NetAppBackupData>
     //   but only emits the shared deserialization instance. IJsonModel inherits the

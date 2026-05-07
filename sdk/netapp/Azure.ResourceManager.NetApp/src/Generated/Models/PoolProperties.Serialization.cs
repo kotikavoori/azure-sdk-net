@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.NetApp.Models
             string provisioningState = default;
             float? totalThroughputMibps = default;
             float? utilizedThroughputMibps = default;
-            int? customThroughputMibps = default;
+            float? customThroughputMibps = default;
             CapacityPoolQosType? qosType = default;
             bool? isCoolAccessEnabled = default;
             CapacityPoolEncryptionType? encryptionType = default;
@@ -224,10 +224,9 @@ namespace Azure.ResourceManager.NetApp.Models
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        customThroughputMibps = null;
                         continue;
                     }
-                    customThroughputMibps = prop.Value.GetInt32();
+                    customThroughputMibps = prop.Value.GetSingle();
                     continue;
                 }
                 if (prop.NameEquals("qosType"u8))
