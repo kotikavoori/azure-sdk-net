@@ -35,6 +35,9 @@ namespace Azure.ResourceManager.NetApp.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> IP Address. </summary>
+        public string IPAddress { get; }
+
         /// <summary> Volume resource Ids. </summary>
         public IReadOnlyList<ResourceIdentifier> VolumeResourceIds { get; }
     }
