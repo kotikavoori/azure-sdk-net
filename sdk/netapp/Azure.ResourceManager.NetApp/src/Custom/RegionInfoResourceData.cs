@@ -17,7 +17,11 @@ namespace Azure.ResourceManager.NetApp
     /// <summary> RegionInfoResource data. </summary>
     public partial class RegionInfoResourceData
     {
-        /// <summary> Initializes a new instance of <see cref="RegionInfoResourceData"/> for deserialization. </summary>
+        // Generated RegionInfoResource.Serialization.cs creates a RegionInfoResourceData
+        // instance as its IJsonModel deserialization helper, but the generated data type only
+        // has an internal full-parameter constructor. Keep this public parameterless ctor
+        // because it also preserves the GA API surface.
+        /// <summary> Initializes a new instance of <see cref="RegionInfoResourceData"/>. </summary>
         public RegionInfoResourceData()
         {
         }
