@@ -1,0 +1,6 @@
+directory: specification/netapp/resource-manager/Microsoft.NetApp/NetApp
+commit: b25f9c3ba699c743d12a35cf97b39899016b3e1f
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

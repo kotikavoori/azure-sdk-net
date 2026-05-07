@@ -3,15 +3,16 @@
 
 #nullable disable
 
-#pragma warning disable CS1591
+using System.ComponentModel;
+using Azure.ResourceManager.NetApp.Models;
 
 namespace Azure.ResourceManager.NetApp
 {
     public partial class NetAppVolumeQuotaRuleData
     {
-        public Azure.ResourceManager.NetApp.Models.NetAppProvisioningState? ProvisioningState =>
-            VolumeQuotaRuleProvisioningState.HasValue
-                ? (Azure.ResourceManager.NetApp.Models.NetAppProvisioningState?)System.Enum.Parse(typeof(Azure.ResourceManager.NetApp.Models.NetAppProvisioningState), VolumeQuotaRuleProvisioningState.Value.ToString())
-                : null;
+        /// <summary> Gets the provisioning state of the quota rule. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public NetAppVolumeQuotaRuleProvisioningState? VolumeQuotaRuleProvisioningState =>
+            ProvisioningState.HasValue ? new NetAppVolumeQuotaRuleProvisioningState(ProvisioningState.Value.ToString()) : null;
     }
 }
