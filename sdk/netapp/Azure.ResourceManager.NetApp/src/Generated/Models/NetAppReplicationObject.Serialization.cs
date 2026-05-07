@@ -138,10 +138,10 @@ namespace Azure.ResourceManager.NetApp.Models
             RemotePath remotePath = default;
             string remoteVolumeRegion = default;
             IReadOnlyList<NetAppDestinationReplication> destinationReplications = default;
-            ExternalReplicationSetupStatus? externalReplicationSetupStatus = default;
+            NetAppExternalReplicationSetupStatus? externalReplicationSetupStatus = default;
             string externalReplicationSetupInfo = default;
             NetAppMirrorState? mirrorState = default;
-            NetAppRelationshipStatus? relationshipStatus = default;
+            VolumeReplicationRelationshipStatus? relationshipStatus = default;
             IDictionary<string, BinaryData> serializedAdditionalRawData = default;
             Dictionary<string, BinaryData> rawDataDictionary = new Dictionary<string, BinaryData>();
             foreach (var property in element.EnumerateObject())
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    externalReplicationSetupStatus = new ExternalReplicationSetupStatus(property.Value.GetString());
+                    externalReplicationSetupStatus = new NetAppExternalReplicationSetupStatus(property.Value.GetString());
                     continue;
                 }
                 if (property.NameEquals("externalReplicationSetupInfo"u8))
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     {
                         continue;
                     }
-                    relationshipStatus = new NetAppRelationshipStatus(property.Value.GetString());
+                    relationshipStatus = new VolumeReplicationRelationshipStatus(property.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

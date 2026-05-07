@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.NetApp
         {
             _pipeline = pipeline ?? throw new ArgumentNullException(nameof(pipeline));
             _endpoint = endpoint ?? new Uri("https://management.azure.com");
-            _apiVersion = apiVersion ?? "2025-07-01-preview";
+            _apiVersion = apiVersion ?? "2026-01-01";
             _userAgent = new TelemetryDetails(GetType().Assembly, applicationId);
         }
 
@@ -154,14 +154,14 @@ namespace Azure.ResourceManager.NetApp
             return message;
         }
 
-        /// <summary> Get the default and current subscription quota limit. </summary>
+        /// <summary> Get the default and current quota limit. </summary>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="quotaLimitName"> The name of the Quota Limit. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionId"/> or <paramref name="quotaLimitName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="subscriptionId"/> or <paramref name="quotaLimitName"/> is an empty string, and was expected to be non-empty. </exception>
-        public async Task<Response<NetAppSubscriptionQuotaItem>> GetAsync(string subscriptionId, AzureLocation location, string quotaLimitName, CancellationToken cancellationToken = default)
+        public async Task<Response<NetAppSubscriptionQuotaItemData>> GetAsync(string subscriptionId, AzureLocation location, string quotaLimitName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(subscriptionId, nameof(subscriptionId));
             Argument.AssertNotNullOrEmpty(quotaLimitName, nameof(quotaLimitName));
@@ -172,9 +172,9 @@ namespace Azure.ResourceManager.NetApp
             {
                 case 200:
                     {
-                        NetAppSubscriptionQuotaItem value = default;
+                        NetAppSubscriptionQuotaItemData value = default;
                         using var document = await JsonDocument.ParseAsync(message.Response.ContentStream, ModelSerializationExtensions.JsonDocumentOptions, cancellationToken).ConfigureAwait(false);
-                        value = NetAppSubscriptionQuotaItem.DeserializeNetAppSubscriptionQuotaItem(document.RootElement);
+                        value = NetAppSubscriptionQuotaItemData.DeserializeNetAppSubscriptionQuotaItemData(document.RootElement);
                         return Response.FromValue(value, message.Response);
                     }
                 default:
@@ -182,14 +182,14 @@ namespace Azure.ResourceManager.NetApp
             }
         }
 
-        /// <summary> Get the default and current subscription quota limit. </summary>
+        /// <summary> Get the default and current quota limit. </summary>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="quotaLimitName"> The name of the Quota Limit. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionId"/> or <paramref name="quotaLimitName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="subscriptionId"/> or <paramref name="quotaLimitName"/> is an empty string, and was expected to be non-empty. </exception>
-        public Response<NetAppSubscriptionQuotaItem> Get(string subscriptionId, AzureLocation location, string quotaLimitName, CancellationToken cancellationToken = default)
+        public Response<NetAppSubscriptionQuotaItemData> Get(string subscriptionId, AzureLocation location, string quotaLimitName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(subscriptionId, nameof(subscriptionId));
             Argument.AssertNotNullOrEmpty(quotaLimitName, nameof(quotaLimitName));
@@ -200,9 +200,9 @@ namespace Azure.ResourceManager.NetApp
             {
                 case 200:
                     {
-                        NetAppSubscriptionQuotaItem value = default;
+                        NetAppSubscriptionQuotaItemData value = default;
                         using var document = JsonDocument.Parse(message.Response.ContentStream, ModelSerializationExtensions.JsonDocumentOptions);
-                        value = NetAppSubscriptionQuotaItem.DeserializeNetAppSubscriptionQuotaItem(document.RootElement);
+                        value = NetAppSubscriptionQuotaItemData.DeserializeNetAppSubscriptionQuotaItemData(document.RootElement);
                         return Response.FromValue(value, message.Response);
                     }
                 default:
