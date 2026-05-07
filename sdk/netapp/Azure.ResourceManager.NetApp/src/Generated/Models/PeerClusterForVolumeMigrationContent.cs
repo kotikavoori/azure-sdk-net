@@ -36,5 +36,8 @@ namespace Azure.ResourceManager.NetApp.Models
             PeerIPAddresses = peerIPAddresses;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> A list of IC-LIF IPs that can be used to connect to the On-prem cluster. </summary>
+        public IList<string> PeerIPAddresses { get; }
     }
 }
