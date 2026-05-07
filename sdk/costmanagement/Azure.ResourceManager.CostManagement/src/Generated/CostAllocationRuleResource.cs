@@ -13,6 +13,7 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
+using Azure.ResourceManager.CostManagement.Models;
 
 namespace Azure.ResourceManager.CostManagement
 {
@@ -286,6 +287,13 @@ namespace Azure.ResourceManager.CostManagement
                 throw;
             }
         }
+
+        // NOTE: CheckNameAvailability / CheckNameAvailabilityAsync methods that previously lived here
+        // were removed because the spec applies @@scope(..., "!csharp") to
+        // CostAllocationRulesOperationGroup_CheckNameAvailability, which suppresses the underlying REST
+        // method but the generator still emits these wrappers, causing CS1061 errors.
+        // Once the generator is fixed, these will be regenerated as empty.
+
 
         /// <summary>
         /// Update a CostAllocationRule.
