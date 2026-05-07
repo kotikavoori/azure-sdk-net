@@ -39,6 +39,11 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             }
 
             base.JsonModelWriteCore(writer, options);
+            if (Optional.IsDefined(Identity))
+            {
+                writer.WritePropertyName("identity"u8);
+                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, ModelSerializationExtensions.WireV3Options);
+            }
             writer.WritePropertyName("properties"u8);
             writer.WriteStartObject();
             if (Optional.IsDefined(Annotation))
@@ -51,10 +56,12 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                 writer.WritePropertyName("hostName"u8);
                 writer.WriteStringValue(HostName);
             }
-            if (Optional.IsDefined(SerialNumber))
+            writer.WritePropertyName("serialNumber"u8);
+            writer.WriteStringValue(SerialNumber);
+            if (Optional.IsDefined(IdentitySelector))
             {
-                writer.WritePropertyName("serialNumber"u8);
-                writer.WriteStringValue(SerialNumber);
+                writer.WritePropertyName("identitySelector"u8);
+                writer.WriteObjectValue(IdentitySelector, options);
             }
             if (options.Format != "W" && Optional.IsDefined(Version))
             {
@@ -86,6 +93,16 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                 writer.WritePropertyName("managementIpv6Address"u8);
                 writer.WriteStringValue(ManagementIPv6Address);
             }
+            if (options.Format != "W" && Optional.IsDefined(RwDeviceConfig))
+            {
+                writer.WritePropertyName("rwDeviceConfig"u8);
+                writer.WriteStringValue(RwDeviceConfig);
+            }
+            if (options.Format != "W" && Optional.IsDefined(LastOperation))
+            {
+                writer.WritePropertyName("lastOperation"u8);
+                writer.WriteObjectValue(LastOperation, options);
+            }
             if (options.Format != "W" && Optional.IsDefined(ConfigurationState))
             {
                 writer.WritePropertyName("configurationState"u8);
@@ -100,6 +117,31 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 writer.WritePropertyName("administrativeState"u8);
                 writer.WriteStringValue(AdministrativeState.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsCollectionDefined(SecretRotationStatus))
+            {
+                writer.WritePropertyName("secretRotationStatus"u8);
+                writer.WriteStartArray();
+                foreach (var item in SecretRotationStatus)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
+            if (options.Format != "W" && Optional.IsCollectionDefined(CertificateRotationStatus))
+            {
+                writer.WritePropertyName("certificateRotationStatus"u8);
+                writer.WriteStartArray();
+                foreach (var item in CertificateRotationStatus)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
+            if (options.Format != "W" && Optional.IsDefined(NetworkFabricId))
+            {
+                writer.WritePropertyName("networkFabricId"u8);
+                writer.WriteStringValue(NetworkFabricId);
             }
             writer.WriteEndObject();
         }
@@ -124,6 +166,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 return null;
             }
+            ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
             ResourceIdentifier id = default;
@@ -133,19 +176,34 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             string annotation = default;
             string hostName = default;
             string serialNumber = default;
+            IdentitySelector identitySelector = default;
             string version = default;
             string networkDeviceSku = default;
             NetworkDeviceRole? networkDeviceRole = default;
             ResourceIdentifier networkRackId = default;
             IPAddress managementIPv4Address = default;
             string managementIPv6Address = default;
+            string rwDeviceConfig = default;
+            LastOperationProperties lastOperation = default;
             NetworkFabricConfigurationState? configurationState = default;
             NetworkFabricProvisioningState? provisioningState = default;
             NetworkFabricAdministrativeState? administrativeState = default;
+            IReadOnlyList<SecretRotationStatus> secretRotationStatus = default;
+            IReadOnlyList<CertificateRotationStatus> certificateRotationStatus = default;
+            ResourceIdentifier networkFabricId = default;
             IDictionary<string, BinaryData> serializedAdditionalRawData = default;
             Dictionary<string, BinaryData> rawDataDictionary = new Dictionary<string, BinaryData>();
             foreach (var property in element.EnumerateObject())
             {
+                if (property.NameEquals("identity"u8))
+                {
+                    if (property.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(property.Value.GetRawText())), ModelSerializationExtensions.WireV3Options, AzureResourceManagerManagedNetworkFabricContext.Default);
+                    continue;
+                }
                 if (property.NameEquals("tags"u8))
                 {
                     if (property.Value.ValueKind == JsonValueKind.Null)
@@ -213,6 +271,15 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                             serialNumber = property0.Value.GetString();
                             continue;
                         }
+                        if (property0.NameEquals("identitySelector"u8))
+                        {
+                            if (property0.Value.ValueKind == JsonValueKind.Null)
+                            {
+                                continue;
+                            }
+                            identitySelector = IdentitySelector.DeserializeIdentitySelector(property0.Value, options);
+                            continue;
+                        }
                         if (property0.NameEquals("version"u8))
                         {
                             version = property0.Value.GetString();
@@ -255,6 +322,20 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                             managementIPv6Address = property0.Value.GetString();
                             continue;
                         }
+                        if (property0.NameEquals("rwDeviceConfig"u8))
+                        {
+                            rwDeviceConfig = property0.Value.GetString();
+                            continue;
+                        }
+                        if (property0.NameEquals("lastOperation"u8))
+                        {
+                            if (property0.Value.ValueKind == JsonValueKind.Null)
+                            {
+                                continue;
+                            }
+                            lastOperation = LastOperationProperties.DeserializeLastOperationProperties(property0.Value, options);
+                            continue;
+                        }
                         if (property0.NameEquals("configurationState"u8))
                         {
                             if (property0.Value.ValueKind == JsonValueKind.Null)
@@ -282,6 +363,43 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                             administrativeState = new NetworkFabricAdministrativeState(property0.Value.GetString());
                             continue;
                         }
+                        if (property0.NameEquals("secretRotationStatus"u8))
+                        {
+                            if (property0.Value.ValueKind == JsonValueKind.Null)
+                            {
+                                continue;
+                            }
+                            List<SecretRotationStatus> array = new List<SecretRotationStatus>();
+                            foreach (var item in property0.Value.EnumerateArray())
+                            {
+                                array.Add(Models.SecretRotationStatus.DeserializeSecretRotationStatus(item, options));
+                            }
+                            secretRotationStatus = array;
+                            continue;
+                        }
+                        if (property0.NameEquals("certificateRotationStatus"u8))
+                        {
+                            if (property0.Value.ValueKind == JsonValueKind.Null)
+                            {
+                                continue;
+                            }
+                            List<CertificateRotationStatus> array = new List<CertificateRotationStatus>();
+                            foreach (var item in property0.Value.EnumerateArray())
+                            {
+                                array.Add(Models.CertificateRotationStatus.DeserializeCertificateRotationStatus(item, options));
+                            }
+                            certificateRotationStatus = array;
+                            continue;
+                        }
+                        if (property0.NameEquals("networkFabricId"u8))
+                        {
+                            if (property0.Value.ValueKind == JsonValueKind.Null)
+                            {
+                                continue;
+                            }
+                            networkFabricId = new ResourceIdentifier(property0.Value.GetString());
+                            continue;
+                        }
                     }
                     continue;
                 }
@@ -298,18 +416,25 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
+                identity,
                 annotation,
                 hostName,
                 serialNumber,
+                identitySelector,
                 version,
                 networkDeviceSku,
                 networkDeviceRole,
                 networkRackId,
                 managementIPv4Address,
                 managementIPv6Address,
+                rwDeviceConfig,
+                lastOperation,
                 configurationState,
                 provisioningState,
                 administrativeState,
+                secretRotationStatus ?? new ChangeTrackingList<SecretRotationStatus>(),
+                certificateRotationStatus ?? new ChangeTrackingList<CertificateRotationStatus>(),
+                networkFabricId,
                 serializedAdditionalRawData);
         }
 
