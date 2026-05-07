@@ -8,12 +8,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using Autorest.CSharp.Core;
+using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
+using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.Compute
 {
@@ -24,69 +25,75 @@ namespace Azure.ResourceManager.Compute
     /// </summary>
     public partial class VmScaleSetLifecycleHookEventCollection : ArmCollection, IEnumerable<VmScaleSetLifecycleHookEventResource>, IAsyncEnumerable<VmScaleSetLifecycleHookEventResource>
     {
-        private readonly ClientDiagnostics _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics;
-        private readonly VirtualMachineScaleSetLifeCycleHookEventsRestOperations _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient;
+        private readonly ClientDiagnostics _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics;
+        private readonly VirtualMachineScaleSetLifeCycleHookEvents _virtualMachineScaleSetLifeCycleHookEventsRestClient;
 
-        /// <summary> Initializes a new instance of the <see cref="VmScaleSetLifecycleHookEventCollection"/> class for mocking. </summary>
+        /// <summary> Initializes a new instance of VmScaleSetLifecycleHookEventCollection for mocking. </summary>
         protected VmScaleSetLifecycleHookEventCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of the <see cref="VmScaleSetLifecycleHookEventCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="VmScaleSetLifecycleHookEventCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
-        /// <param name="id"> The identifier of the parent resource that is the target of operations. </param>
+        /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal VmScaleSetLifecycleHookEventCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute", VmScaleSetLifecycleHookEventResource.ResourceType.Namespace, Diagnostics);
-            TryGetApiVersion(VmScaleSetLifecycleHookEventResource.ResourceType, out string virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsApiVersion);
-            _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient = new VirtualMachineScaleSetLifeCycleHookEventsRestOperations(Pipeline, Diagnostics.ApplicationId, Endpoint, virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsApiVersion);
-#if DEBUG
-			ValidateResourceId(Id);
-#endif
+            TryGetApiVersion(VmScaleSetLifecycleHookEventResource.ResourceType, out string vmScaleSetLifecycleHookEventApiVersion);
+            _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute", VmScaleSetLifecycleHookEventResource.ResourceType.Namespace, Diagnostics);
+            _virtualMachineScaleSetLifeCycleHookEventsRestClient = new VirtualMachineScaleSetLifeCycleHookEvents(_virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics, Pipeline, Endpoint, vmScaleSetLifecycleHookEventApiVersion ?? "2025-11-01");
+            ValidateResourceId(id);
         }
 
+        /// <param name="id"></param>
+        [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
             if (id.ResourceType != VirtualMachineScaleSetResource.ResourceType)
-                throw new ArgumentException(string.Format(CultureInfo.CurrentCulture, "Invalid resource type {0} expected {1}", id.ResourceType, VirtualMachineScaleSetResource.ResourceType), nameof(id));
+            {
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, VirtualMachineScaleSetResource.ResourceType), nameof(id));
+            }
         }
 
         /// <summary>
         /// Gets a virtual machine scale set lifecycle hook event.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="lifecycleHookEventName"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="ArgumentNullException"> <paramref name="lifecycleHookEventName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         public virtual async Task<Response<VmScaleSetLifecycleHookEventResource>> GetAsync(string lifecycleHookEventName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(lifecycleHookEventName, nameof(lifecycleHookEventName));
 
-            using var scope = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Get");
+            using DiagnosticScope scope = _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Get");
             scope.Start();
             try
             {
-                var response = await _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.GetAsync(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _virtualMachineScaleSetLifeCycleHookEventsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<VmScaleSetLifecycleHookEventData> response = Response.FromValue(VmScaleSetLifecycleHookEventData.FromResponse(result), result);
                 if (response.Value == null)
+                {
                     throw new RequestFailedException(response.GetRawResponse());
+                }
                 return Response.FromValue(new VmScaleSetLifecycleHookEventResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -100,38 +107,42 @@ namespace Azure.ResourceManager.Compute
         /// Gets a virtual machine scale set lifecycle hook event.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="lifecycleHookEventName"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="ArgumentNullException"> <paramref name="lifecycleHookEventName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         public virtual Response<VmScaleSetLifecycleHookEventResource> Get(string lifecycleHookEventName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(lifecycleHookEventName, nameof(lifecycleHookEventName));
 
-            using var scope = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Get");
+            using DiagnosticScope scope = _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Get");
             scope.Start();
             try
             {
-                var response = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.Get(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _virtualMachineScaleSetLifeCycleHookEventsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<VmScaleSetLifecycleHookEventData> response = Response.FromValue(VmScaleSetLifecycleHookEventData.FromResponse(result), result);
                 if (response.Value == null)
+                {
                     throw new RequestFailedException(response.GetRawResponse());
+                }
                 return Response.FromValue(new VmScaleSetLifecycleHookEventResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -145,50 +156,50 @@ namespace Azure.ResourceManager.Compute
         /// Gets a list of virtual machine scale set lifecycle hook events created for a virtual machine scale set resource.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_List</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_List. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> An async collection of <see cref="VmScaleSetLifecycleHookEventResource"/> that may take multiple service requests to iterate over. </returns>
+        /// <returns> A collection of <see cref="VmScaleSetLifecycleHookEventResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual AsyncPageable<VmScaleSetLifecycleHookEventResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            HttpMessage FirstPageRequest(int? pageSizeHint) => _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.CreateListRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name);
-            HttpMessage NextPageRequest(int? pageSizeHint, string nextLink) => _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.CreateListNextPageRequest(nextLink, Id.SubscriptionId, Id.ResourceGroupName, Id.Name);
-            return GeneratorPageableHelpers.CreateAsyncPageable(FirstPageRequest, NextPageRequest, e => new VmScaleSetLifecycleHookEventResource(Client, VmScaleSetLifecycleHookEventData.DeserializeVmScaleSetLifecycleHookEventData(e)), _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics, Pipeline, "VmScaleSetLifecycleHookEventCollection.GetAll", "value", "nextLink", cancellationToken);
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<VmScaleSetLifecycleHookEventData, VmScaleSetLifecycleHookEventResource>(new VirtualMachineScaleSetLifeCycleHookEventsGetAllAsyncCollectionResultOfT(
+                _virtualMachineScaleSetLifeCycleHookEventsRestClient,
+                Id.SubscriptionId,
+                Id.ResourceGroupName,
+                Id.Name,
+                context,
+                "VmScaleSetLifecycleHookEventCollection.GetAll"), data => new VmScaleSetLifecycleHookEventResource(Client, data));
         }
 
         /// <summary>
         /// Gets a list of virtual machine scale set lifecycle hook events created for a virtual machine scale set resource.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_List</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_List. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -196,45 +207,67 @@ namespace Azure.ResourceManager.Compute
         /// <returns> A collection of <see cref="VmScaleSetLifecycleHookEventResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<VmScaleSetLifecycleHookEventResource> GetAll(CancellationToken cancellationToken = default)
         {
-            HttpMessage FirstPageRequest(int? pageSizeHint) => _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.CreateListRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name);
-            HttpMessage NextPageRequest(int? pageSizeHint, string nextLink) => _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.CreateListNextPageRequest(nextLink, Id.SubscriptionId, Id.ResourceGroupName, Id.Name);
-            return GeneratorPageableHelpers.CreatePageable(FirstPageRequest, NextPageRequest, e => new VmScaleSetLifecycleHookEventResource(Client, VmScaleSetLifecycleHookEventData.DeserializeVmScaleSetLifecycleHookEventData(e)), _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics, Pipeline, "VmScaleSetLifecycleHookEventCollection.GetAll", "value", "nextLink", cancellationToken);
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<VmScaleSetLifecycleHookEventData, VmScaleSetLifecycleHookEventResource>(new VirtualMachineScaleSetLifeCycleHookEventsGetAllCollectionResultOfT(
+                _virtualMachineScaleSetLifeCycleHookEventsRestClient,
+                Id.SubscriptionId,
+                Id.ResourceGroupName,
+                Id.Name,
+                context,
+                "VmScaleSetLifecycleHookEventCollection.GetAll"), data => new VmScaleSetLifecycleHookEventResource(Client, data));
         }
 
         /// <summary>
         /// Checks to see if the resource exists in azure.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="lifecycleHookEventName"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="ArgumentNullException"> <paramref name="lifecycleHookEventName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         public virtual async Task<Response<bool>> ExistsAsync(string lifecycleHookEventName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(lifecycleHookEventName, nameof(lifecycleHookEventName));
 
-            using var scope = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Exists");
+            using DiagnosticScope scope = _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Exists");
             scope.Start();
             try
             {
-                var response = await _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.GetAsync(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, cancellationToken: cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _virtualMachineScaleSetLifeCycleHookEventsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, context);
+                await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
+                Response result = message.Response;
+                Response<VmScaleSetLifecycleHookEventData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(VmScaleSetLifecycleHookEventData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((VmScaleSetLifecycleHookEventData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 return Response.FromValue(response.Value != null, response.GetRawResponse());
             }
             catch (Exception e)
@@ -248,36 +281,50 @@ namespace Azure.ResourceManager.Compute
         /// Checks to see if the resource exists in azure.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="lifecycleHookEventName"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="ArgumentNullException"> <paramref name="lifecycleHookEventName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         public virtual Response<bool> Exists(string lifecycleHookEventName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(lifecycleHookEventName, nameof(lifecycleHookEventName));
 
-            using var scope = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Exists");
+            using DiagnosticScope scope = _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.Exists");
             scope.Start();
             try
             {
-                var response = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.Get(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, cancellationToken: cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _virtualMachineScaleSetLifeCycleHookEventsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, context);
+                Pipeline.Send(message, context.CancellationToken);
+                Response result = message.Response;
+                Response<VmScaleSetLifecycleHookEventData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(VmScaleSetLifecycleHookEventData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((VmScaleSetLifecycleHookEventData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 return Response.FromValue(response.Value != null, response.GetRawResponse());
             }
             catch (Exception e)
@@ -291,38 +338,54 @@ namespace Azure.ResourceManager.Compute
         /// Tries to get details for this resource from the service.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="lifecycleHookEventName"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="ArgumentNullException"> <paramref name="lifecycleHookEventName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         public virtual async Task<NullableResponse<VmScaleSetLifecycleHookEventResource>> GetIfExistsAsync(string lifecycleHookEventName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(lifecycleHookEventName, nameof(lifecycleHookEventName));
 
-            using var scope = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.GetIfExists");
+            using DiagnosticScope scope = _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.GetIfExists");
             scope.Start();
             try
             {
-                var response = await _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.GetAsync(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, cancellationToken: cancellationToken).ConfigureAwait(false);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _virtualMachineScaleSetLifeCycleHookEventsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, context);
+                await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
+                Response result = message.Response;
+                Response<VmScaleSetLifecycleHookEventData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(VmScaleSetLifecycleHookEventData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((VmScaleSetLifecycleHookEventData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 if (response.Value == null)
+                {
                     return new NoValueResponse<VmScaleSetLifecycleHookEventResource>(response.GetRawResponse());
+                }
                 return Response.FromValue(new VmScaleSetLifecycleHookEventResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -336,38 +399,54 @@ namespace Azure.ResourceManager.Compute
         /// Tries to get details for this resource from the service.
         /// <list type="bullet">
         /// <item>
-        /// <term>Request Path</term>
-        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}</description>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{vmScaleSetName}/lifecycleHookEvents/{lifecycleHookEventName}. </description>
         /// </item>
         /// <item>
-        /// <term>Operation Id</term>
-        /// <description>VirtualMachineScaleSetLifeCycleHookEvents_Get</description>
+        /// <term> Operation Id. </term>
+        /// <description> VirtualMachineScaleSetLifeCycleHookEvents_Get. </description>
         /// </item>
         /// <item>
-        /// <term>Default Api Version</term>
-        /// <description>2025-11-01</description>
-        /// </item>
-        /// <item>
-        /// <term>Resource</term>
-        /// <description><see cref="VmScaleSetLifecycleHookEventResource"/></description>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-11-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="lifecycleHookEventName"> The name of the VMScaleSetLifecycleHookEvent. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="ArgumentNullException"> <paramref name="lifecycleHookEventName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="lifecycleHookEventName"/> is an empty string, and was expected to be non-empty. </exception>
         public virtual NullableResponse<VmScaleSetLifecycleHookEventResource> GetIfExists(string lifecycleHookEventName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(lifecycleHookEventName, nameof(lifecycleHookEventName));
 
-            using var scope = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.GetIfExists");
+            using DiagnosticScope scope = _virtualMachineScaleSetLifeCycleHookEventsClientDiagnostics.CreateScope("VmScaleSetLifecycleHookEventCollection.GetIfExists");
             scope.Start();
             try
             {
-                var response = _virtualMachineScaleSetLifecycleHookEventVirtualMachineScaleSetLifeCycleHookEventsRestClient.Get(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, cancellationToken: cancellationToken);
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _virtualMachineScaleSetLifeCycleHookEventsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, lifecycleHookEventName, context);
+                Pipeline.Send(message, context.CancellationToken);
+                Response result = message.Response;
+                Response<VmScaleSetLifecycleHookEventData> response = default;
+                switch (result.Status)
+                {
+                    case 200:
+                        response = Response.FromValue(VmScaleSetLifecycleHookEventData.FromResponse(result), result);
+                        break;
+                    case 404:
+                        response = Response.FromValue((VmScaleSetLifecycleHookEventData)null, result);
+                        break;
+                    default:
+                        throw new RequestFailedException(result);
+                }
                 if (response.Value == null)
+                {
                     return new NoValueResponse<VmScaleSetLifecycleHookEventResource>(response.GetRawResponse());
+                }
                 return Response.FromValue(new VmScaleSetLifecycleHookEventResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
@@ -387,6 +466,7 @@ namespace Azure.ResourceManager.Compute
             return GetAll().GetEnumerator();
         }
 
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
         IAsyncEnumerator<VmScaleSetLifecycleHookEventResource> IAsyncEnumerable<VmScaleSetLifecycleHookEventResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);

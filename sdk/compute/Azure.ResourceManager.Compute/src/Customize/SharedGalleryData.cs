@@ -8,8 +8,6 @@ using Azure.Core;
 
 namespace Azure.ResourceManager.Compute
 {
-    // we have this customization here to change its namespace to avoid breaking changes
-    [CodeGenType("SharedGalleryData")]
     public partial class SharedGalleryData
     {
         // we also must add back this property to avoid breaking changes, but its payload never have this property.

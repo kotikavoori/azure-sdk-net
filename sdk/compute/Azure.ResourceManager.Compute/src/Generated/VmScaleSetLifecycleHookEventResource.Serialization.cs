@@ -11,19 +11,29 @@ using System.Text.Json;
 
 namespace Azure.ResourceManager.Compute
 {
+    /// <summary></summary>
     public partial class VmScaleSetLifecycleHookEventResource : IJsonModel<VmScaleSetLifecycleHookEventData>
     {
-        private static VmScaleSetLifecycleHookEventData s_dataDeserializationInstance;
-        private static VmScaleSetLifecycleHookEventData DataDeserializationInstance => s_dataDeserializationInstance ??= new();
+        private static IJsonModel<VmScaleSetLifecycleHookEventData> s_dataDeserializationInstance;
 
+        private static IJsonModel<VmScaleSetLifecycleHookEventData> DataDeserializationInstance => s_dataDeserializationInstance ??= new VmScaleSetLifecycleHookEventData();
+
+        /// <param name="writer"> The writer to serialize the model to. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<VmScaleSetLifecycleHookEventData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<VmScaleSetLifecycleHookEventData>)Data).Write(writer, options);
 
-        VmScaleSetLifecycleHookEventData IJsonModel<VmScaleSetLifecycleHookEventData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => ((IJsonModel<VmScaleSetLifecycleHookEventData>)DataDeserializationInstance).Create(ref reader, options);
+        /// <param name="reader"> The reader for deserializing the model. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
+        VmScaleSetLifecycleHookEventData IJsonModel<VmScaleSetLifecycleHookEventData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
+        /// <param name="options"> The client options for reading and writing models. </param>
         BinaryData IPersistableModel<VmScaleSetLifecycleHookEventData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<VmScaleSetLifecycleHookEventData>(Data, options, AzureResourceManagerComputeContext.Default);
 
+        /// <param name="data"> The binary data to be processed. </param>
+        /// <param name="options"> The client options for reading and writing models. </param>
         VmScaleSetLifecycleHookEventData IPersistableModel<VmScaleSetLifecycleHookEventData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<VmScaleSetLifecycleHookEventData>(data, options, AzureResourceManagerComputeContext.Default);
 
-        string IPersistableModel<VmScaleSetLifecycleHookEventData>.GetFormatFromOptions(ModelReaderWriterOptions options) => ((IPersistableModel<VmScaleSetLifecycleHookEventData>)DataDeserializationInstance).GetFormatFromOptions(options);
+        /// <param name="options"> The client options for reading and writing models. </param>
+        string IPersistableModel<VmScaleSetLifecycleHookEventData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }
