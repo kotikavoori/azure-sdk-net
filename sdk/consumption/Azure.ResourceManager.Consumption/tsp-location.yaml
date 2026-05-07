@@ -1,0 +1,4 @@
+directory: specification/consumption/resource-manager/Microsoft.Consumption/Consumption
+commit: b7602f5d11e4f6b23580a1466aa9257cb84ed80b
+repo: Azure/azure-rest-api-specs
+emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json"
