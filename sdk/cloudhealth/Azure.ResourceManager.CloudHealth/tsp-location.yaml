@@ -1,4 +1,4 @@
 directory: specification/cloudhealth/CloudHealth.Management
-commit: 1edd56a14f5634b4b41e3d9bd12fd14ed65d0e7b
+commit: 15a69cbf59542086a86869bc57fe85a7f4ed8335
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json"
