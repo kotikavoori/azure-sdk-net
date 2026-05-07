@@ -41,9 +41,17 @@ namespace Azure.ResourceManager.NetApp
         /// <summary> Resource location. </summary>
         public AzureLocation Location { get; set; }
 
+        // Backward-compat: v1.15 exposed VolumeName on NetAppBackupData. Newer
+        // service API versions replaced it with VolumeResourceId, so there is no
+        // current TypeSpec property to document or rename. Keep the read-only
+        // property for binary compatibility; it will remain null for responses
+        // that no longer include the wire field.
         /// <summary> Volume name. </summary>
         public string VolumeName { get; }
 
+        // Backward-compat: the generated property is BackupPolicyArmResourceId
+        // because the TypeSpec property is an ARM resource identifier. v1.15 exposed
+        // the same value as a string named BackupPolicyResourceId, so keep this alias.
         /// <summary> ResourceId used to identify the backup policy. </summary>
         public string BackupPolicyResourceId
         {
