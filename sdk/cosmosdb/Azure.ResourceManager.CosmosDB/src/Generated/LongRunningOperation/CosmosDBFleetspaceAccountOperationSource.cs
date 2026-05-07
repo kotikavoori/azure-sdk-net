@@ -5,32 +5,45 @@
 
 #nullable disable
 
-using System.ClientModel.Primitives;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.CosmosDB
 {
-    internal class CosmosDBFleetspaceAccountOperationSource : IOperationSource<CosmosDBFleetspaceAccountResource>
+    /// <summary></summary>
+    internal partial class CosmosDBFleetspaceAccountOperationSource : IOperationSource<CosmosDBFleetspaceAccountResource>
     {
         private readonly ArmClient _client;
 
+        /// <summary></summary>
+        /// <param name="client"></param>
         internal CosmosDBFleetspaceAccountOperationSource(ArmClient client)
         {
             _client = client;
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         CosmosDBFleetspaceAccountResource IOperationSource<CosmosDBFleetspaceAccountResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<CosmosDBFleetspaceAccountData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
+            using JsonDocument document = JsonDocument.Parse(response.ContentStream);
+            CosmosDBFleetspaceAccountData data = CosmosDBFleetspaceAccountData.DeserializeCosmosDBFleetspaceAccountData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new CosmosDBFleetspaceAccountResource(_client, data);
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         async ValueTask<CosmosDBFleetspaceAccountResource> IOperationSource<CosmosDBFleetspaceAccountResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<CosmosDBFleetspaceAccountData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
-            return await Task.FromResult(new CosmosDBFleetspaceAccountResource(_client, data)).ConfigureAwait(false);
+            using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
+            CosmosDBFleetspaceAccountData data = CosmosDBFleetspaceAccountData.DeserializeCosmosDBFleetspaceAccountData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new CosmosDBFleetspaceAccountResource(_client, data);
         }
     }
 }

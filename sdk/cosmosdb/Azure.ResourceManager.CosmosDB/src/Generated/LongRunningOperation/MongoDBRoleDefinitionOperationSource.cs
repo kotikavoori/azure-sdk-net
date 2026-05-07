@@ -5,32 +5,45 @@
 
 #nullable disable
 
-using System.ClientModel.Primitives;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.CosmosDB
 {
-    internal class MongoDBRoleDefinitionOperationSource : IOperationSource<MongoDBRoleDefinitionResource>
+    /// <summary></summary>
+    internal partial class MongoDBRoleDefinitionOperationSource : IOperationSource<MongoDBRoleDefinitionResource>
     {
         private readonly ArmClient _client;
 
+        /// <summary></summary>
+        /// <param name="client"></param>
         internal MongoDBRoleDefinitionOperationSource(ArmClient client)
         {
             _client = client;
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         MongoDBRoleDefinitionResource IOperationSource<MongoDBRoleDefinitionResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<MongoDBRoleDefinitionData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
+            using JsonDocument document = JsonDocument.Parse(response.ContentStream);
+            MongoDBRoleDefinitionData data = MongoDBRoleDefinitionData.DeserializeMongoDBRoleDefinitionData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new MongoDBRoleDefinitionResource(_client, data);
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         async ValueTask<MongoDBRoleDefinitionResource> IOperationSource<MongoDBRoleDefinitionResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<MongoDBRoleDefinitionData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
-            return await Task.FromResult(new MongoDBRoleDefinitionResource(_client, data)).ConfigureAwait(false);
+            using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
+            MongoDBRoleDefinitionData data = MongoDBRoleDefinitionData.DeserializeMongoDBRoleDefinitionData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new MongoDBRoleDefinitionResource(_client, data);
         }
     }
 }

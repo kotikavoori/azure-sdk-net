@@ -5,32 +5,45 @@
 
 #nullable disable
 
-using System.ClientModel.Primitives;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.CosmosDB
 {
-    internal class CosmosDBSqlDatabaseOperationSource : IOperationSource<CosmosDBSqlDatabaseResource>
+    /// <summary></summary>
+    internal partial class CosmosDBSqlDatabaseOperationSource : IOperationSource<CosmosDBSqlDatabaseResource>
     {
         private readonly ArmClient _client;
 
+        /// <summary></summary>
+        /// <param name="client"></param>
         internal CosmosDBSqlDatabaseOperationSource(ArmClient client)
         {
             _client = client;
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         CosmosDBSqlDatabaseResource IOperationSource<CosmosDBSqlDatabaseResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<CosmosDBSqlDatabaseData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
+            using JsonDocument document = JsonDocument.Parse(response.ContentStream);
+            CosmosDBSqlDatabaseData data = CosmosDBSqlDatabaseData.DeserializeCosmosDBSqlDatabaseData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new CosmosDBSqlDatabaseResource(_client, data);
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         async ValueTask<CosmosDBSqlDatabaseResource> IOperationSource<CosmosDBSqlDatabaseResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<CosmosDBSqlDatabaseData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
-            return await Task.FromResult(new CosmosDBSqlDatabaseResource(_client, data)).ConfigureAwait(false);
+            using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
+            CosmosDBSqlDatabaseData data = CosmosDBSqlDatabaseData.DeserializeCosmosDBSqlDatabaseData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new CosmosDBSqlDatabaseResource(_client, data);
         }
     }
 }

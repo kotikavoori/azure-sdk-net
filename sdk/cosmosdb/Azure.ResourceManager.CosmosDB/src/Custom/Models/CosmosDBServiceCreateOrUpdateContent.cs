@@ -5,7 +5,6 @@
 
 namespace Azure.ResourceManager.CosmosDB.Models
 {
-    /// <summary> Parameters for Create or Update request for ServiceResource. </summary>
     public partial class CosmosDBServiceCreateOrUpdateContent
     {
         /// <summary> Instance type for the service. </summary>

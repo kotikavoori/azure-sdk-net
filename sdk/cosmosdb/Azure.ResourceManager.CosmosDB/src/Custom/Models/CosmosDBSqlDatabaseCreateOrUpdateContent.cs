@@ -1,31 +1,46 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-#nullable disable
-
-using System;
-using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.Models;
-
-// Custom code to restore the safeflattened property
+using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.CosmosDB.Models
 {
-    /// <summary> Parameters to create and update Cosmos DB SQL database. </summary>
-    public partial class CosmosDBSqlDatabaseCreateOrUpdateContent : TrackedResourceData
+    [CodeGenSuppress("Properties")]
+    [CodeGenSuppress("Resource")]
+    [CodeGenSuppress("Options")]
+    public partial class CosmosDBSqlDatabaseCreateOrUpdateContent
     {
-        /// <summary> Name of the Cosmos DB SQL database. </summary>
-        public string ResourceDatabaseName
+        [WirePath("properties")]
+        internal SqlDatabaseCreateUpdateProperties Properties { get; set; }
+
+        [WirePath("properties.resource")]
+        public CosmosDBSqlDatabaseResourceInfo Resource
         {
-            get => Resource is null ? default : Resource.DatabaseName;
+            get => Properties?.Resource;
+            set => Properties = new SqlDatabaseCreateUpdateProperties(value) { Options = Properties?.Options };
+        }
+
+        [WirePath("properties.options")]
+        public CosmosDBCreateUpdateConfig Options
+        {
+            get => Properties?.Options;
             set
             {
-                if (Resource is null)
-                    Resource = new CosmosDBSqlDatabaseResourceInfo(value);
-                else
-                    Resource.DatabaseName = value;
+                if (Properties == null && value != null)
+                {
+                    return;
+                }
+                if (Properties != null)
+                {
+                    Properties.Options = value;
+                }
             }
+        }
+        public string ResourceDatabaseName
+        {
+            get => Resource?.DatabaseName;
+            set => Resource = new CosmosDBSqlDatabaseResourceInfo(value);
         }
     }
 }

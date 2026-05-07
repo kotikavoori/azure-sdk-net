@@ -5,32 +5,45 @@
 
 #nullable disable
 
-using System.ClientModel.Primitives;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.CosmosDB
 {
-    internal class MongoDBDatabaseOperationSource : IOperationSource<MongoDBDatabaseResource>
+    /// <summary></summary>
+    internal partial class MongoDBDatabaseOperationSource : IOperationSource<MongoDBDatabaseResource>
     {
         private readonly ArmClient _client;
 
+        /// <summary></summary>
+        /// <param name="client"></param>
         internal MongoDBDatabaseOperationSource(ArmClient client)
         {
             _client = client;
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         MongoDBDatabaseResource IOperationSource<MongoDBDatabaseResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<MongoDBDatabaseData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
+            using JsonDocument document = JsonDocument.Parse(response.ContentStream);
+            MongoDBDatabaseData data = MongoDBDatabaseData.DeserializeMongoDBDatabaseData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new MongoDBDatabaseResource(_client, data);
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         async ValueTask<MongoDBDatabaseResource> IOperationSource<MongoDBDatabaseResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
-            var data = ModelReaderWriter.Read<MongoDBDatabaseData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default);
-            return await Task.FromResult(new MongoDBDatabaseResource(_client, data)).ConfigureAwait(false);
+            using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
+            MongoDBDatabaseData data = MongoDBDatabaseData.DeserializeMongoDBDatabaseData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new MongoDBDatabaseResource(_client, data);
         }
     }
 }

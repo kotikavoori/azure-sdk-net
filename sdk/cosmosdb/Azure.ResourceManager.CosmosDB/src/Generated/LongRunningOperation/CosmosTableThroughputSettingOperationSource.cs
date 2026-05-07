@@ -5,69 +5,45 @@
 
 #nullable disable
 
-using System.ClientModel.Primitives;
-using System.Collections.Generic;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure;
 using Azure.Core;
+using Azure.ResourceManager;
 
 namespace Azure.ResourceManager.CosmosDB
 {
-    internal class CosmosTableThroughputSettingOperationSource : IOperationSource<CosmosTableThroughputSettingResource>
+    /// <summary></summary>
+    internal partial class CosmosTableThroughputSettingOperationSource : IOperationSource<CosmosTableThroughputSettingResource>
     {
         private readonly ArmClient _client;
-        private readonly Dictionary<string, string> _idMappings = new Dictionary<string, string>()
-        {
-            { "subscriptionId", "Microsoft.Resources/subscriptions" },
-            { "resourceGroupName", "Microsoft.Resources/resourceGroups" },
-            { "accountName", "Microsoft.DocumentDB/databaseAccounts" },
-            { "tableName", "Microsoft.DocumentDB/databaseAccounts/tables" },
-        };
 
+        /// <summary></summary>
+        /// <param name="client"></param>
         internal CosmosTableThroughputSettingOperationSource(ArmClient client)
         {
             _client = client;
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         CosmosTableThroughputSettingResource IOperationSource<CosmosTableThroughputSettingResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
-            var data = ScrubId(ModelReaderWriter.Read<ThroughputSettingData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default));
+            using JsonDocument document = JsonDocument.Parse(response.ContentStream);
+            ThroughputSettingData data = ThroughputSettingData.DeserializeThroughputSettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new CosmosTableThroughputSettingResource(_client, data);
         }
 
+        /// <param name="response"> The response from the service. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns></returns>
         async ValueTask<CosmosTableThroughputSettingResource> IOperationSource<CosmosTableThroughputSettingResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
-            var data = ScrubId(ModelReaderWriter.Read<ThroughputSettingData>(response.Content, ModelReaderWriterOptions.Json, AzureResourceManagerCosmosDBContext.Default));
-            return await Task.FromResult(new CosmosTableThroughputSettingResource(_client, data)).ConfigureAwait(false);
-        }
-
-        private ThroughputSettingData ScrubId(ThroughputSettingData data)
-        {
-            if (data.Id.ResourceType == CosmosTableThroughputSettingResource.ResourceType)
-                return data;
-
-            var newId = CosmosTableThroughputSettingResource.CreateResourceIdentifier(
-                GetName("subscriptionId", data.Id),
-                GetName("resourceGroupName", data.Id),
-                GetName("accountName", data.Id),
-                GetName("tableName", data.Id));
-
-            return new ThroughputSettingData(
-                newId,
-                newId.Name,
-                newId.ResourceType,
-                data.SystemData,
-                data.Tags,
-                data.Location,
-                data.Resource,
-                null);
-        }
-
-        private string GetName(string param, ResourceIdentifier id)
-        {
-            while (id.ResourceType != _idMappings[param])
-                id = id.Parent;
-            return id.Name;
+            using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
+            ThroughputSettingData data = ThroughputSettingData.DeserializeThroughputSettingData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new CosmosTableThroughputSettingResource(_client, data);
         }
     }
 }
